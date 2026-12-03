@@ -203,8 +203,8 @@ Break these and he loses check-offs, or the program restarts under him.
 | Saturday | Own run inside the cap, then squat or deadlift 3×5 (alternating weeks) and heavy soleus raises | 70 |
 | Sunday | Range. Weekly shin check | — |
 
-- **PT days are his to set** on the Plan tab (default Tue and Thu). The week re-keys around them (`dayTypeOf`, `liftDays`, `bikeDay`).
-- With Tue/Thu PT the hard bike lands on Monday, the night before PT. The app tells him to swap it if Tuesday turns out to be the academy's hardest run.
+- **PT days are his to set** on the Plan tab. Default **Mon and Wed** since 3 Dec 2026 (Class 2701 schedule: PT Mon/Wed 15:30–17:30, defensive tactics Tue/Thu). The week re-keys around them (`dayTypeOf`, `liftDays`, `bikeDay`): Upper A Tue, Upper B Thu, hard bike Fri, own run + lower Sat.
+- With the old Tue/Thu default the hard bike landed on Monday, the night before PT.
 - **Weeks 13–14:** two sets per exercise, one easy ride, no running of his own.
 - **Every second Saturday** (even weeks from 16): a 60-second max of sit-ups and push-ups before the run. Skipped if the academy tested him in the last 10 days.
 - **Light weeks** (16, 20, 24, 28): his own running halves and is all easy. Lifting and the bike carry on.
@@ -229,7 +229,7 @@ Break these and he loses check-offs, or the program restarts under him.
 - Academy running is planned at 30 minutes per PT day until three academy weeks are logged, then at the highest of the last three logged weeks.
 - If the academy alone exceeds the cap, he adds nothing and Saturday becomes a second hard bike.
 - The quality run is one session of up to 20 running minutes; when the room is 21–31 minutes the extra is added to it as easy minutes (28 at most). An extra easy run appears once 12+ minutes of room is left after the quality run.
-- Time trials: Sat 20 Feb and Sat 17 Apr. Mock PFT: Sat 8 May. A 24-day graduation peak keys off the final assessment date (default Tue 1 Jun until he enters the real one).
+- Time trials: Sat 20 Feb and Sat 17 Apr. Mock PFT: Sat 8 May. A 24-day graduation peak keys off the final assessment date (default **Fri 28 May**, the Class 2701 final). The peak table was written for a Tuesday final; a Friday final maps each session to the weekday it was meant for (`FRI_T`): mock Sat 8 May, last full session Tue 11 May, obstacle rehearsal Sat 15 May, test-order rehearsal Tue 18 May, last heavy lower Sat 22 May, then bike / goal-pace touch / strides / prime Mon–Thu.
 
 ---
 
@@ -241,11 +241,13 @@ Break these and he loses check-offs, or the program restarts under him.
 | Fri 20 Nov | 60-second max | 32 | 39 | — | — |
 | Fri 4 and Sat 5 Dec | 60-second max, time trial | 34 | 42 | — | ≤12:35 |
 | Tue 22 Dec | Mock PFT, test order | 37 (stretch 40) | 44 (stretch 46) | ≤56 s | ≤12:30 (stretch 12:15) |
-| Academy assessment 1 | Date unknown | 37+ | 44+ | ≤56 s | ≤12:30 |
+| Tue 5 Jan | Upper Dublin written exam (academy day 2; clear the absence with MCCC) | — | — | — | — |
+| Mon 1 Feb | Academy initial assessment | 37+ | 44+ | ≤56 s | ≤12:30 |
 | Sat 20 Feb | Time trial | 40 | 46 | — | ≤12:15 |
+| Mon 8 Mar | Academy mid-term assessment | 40+ | 46+ | ≤56 s | ≤12:15 |
 | Sat 17 Apr | Time trial | 42 | 47 | — | ≤12:05 |
 | Sat 8 May | Mock PFT | 43 | 48 | ≤55 s | ≤12:00 |
-| Final assessment | Default Tue 1 Jun | 43+ | 48+ | ≤55 s | ≤12:00 |
+| Fri 28 May | Academy FINAL assessment | 43+ | 48+ | ≤55 s | ≤12:00 |
 
 These live in `TARGETS` and show on the Plan tab.
 
@@ -435,7 +437,7 @@ All in `src/blue-line-prep.html`. The engine is plain JS from `const STORE=` to 
 ## 10. Open items
 
 - **Sat 14 Nov:** first real 1.5-mile number since September. It resets every goal pace and decides whether 12:15 is live (§6).
-- **When MCCC publishes the schedule:** he sets PT days on the Plan tab and enters assessment dates. If the final assessment is not Tue 1 Jun, the graduation peak follows the date he enters.
+- **Done 3 Dec 2026 (v8, see below):** Class 2701 PT days and assessment dates are in the app. If the academy changes them, he edits them on the Plan tab.
 - **After three logged academy weeks:** check that the academy-running assumption (30 minutes per PT day) was close. If the academy runs far more, his own running will sit at zero and Saturday becomes the second hard bike. That is intended.
 - **If he gives his real bodyweight, age or shin status,** revisit the calorie numbers and the 30–39 bracket note.
 - **The Sunday shin check and the calf-capacity test** were not discussed with him. They were kept as weekly, not daily, items. Remove them only if he asks.
@@ -467,3 +469,15 @@ A visual redesign only. The engine (`const STORE=` to the icons section) is byte
 **Testing helpers** (`blue-line-prep/tools/`, not deployed)
 - `ui-seed.js` defines `window.__seed()`: realistic history up to yesterday (ticks from the app's own `trackKeys`, scores, lifts, weights, one swap, one partial day). The app saves when the page is left, so after seeding run `Storage.prototype.setItem=function(){}` and then reload, or the seed is overwritten.
 - `ui-shot.html?src=/src/blue-line-prep.html&tab=0-3&w=±weeks&d=0-6&open=1&expand=1&tick=n` loads the app in a 390 px frame with the seed, clicks to that tab, week and day, and sizes the frame to the whole page for a headless screenshot. `&text=1` prints every word on screen instead, which is how the wording was compared before and after.
+
+---
+
+## 12. What changed on 3 Dec 2026 (v8: Class 2701 schedule)
+
+Source: his Class 2701 Schedule PDF (PT Mon/Wed 15:30–17:30, DT Tue/Thu; assessments Mon 1 Feb, Mon 8 Mar, Fri 28 May 13:00–15:00). Weeks 1–12 build byte-identically (`check.sh HEAD 12`: 0 differences).
+- `PT_DAYS_DEFAULT` Tue/Thu → **Mon/Wed**. `GRAD_T_DEFAULT` Tue 1 Jun → **Fri 28 May**, with the `FRI_T` peak mapping above.
+- **One-time migration** (saved flag `mcc2701` in `snap()`): on first load, a saved Tue/Thu becomes Mon/Wed (he had no schedule to choose from), and the three assessment dates are added to `tests` unless that date is already there. After that his Plan-tab choices stand. Tested on seeded data: 131 ticks intact, a later Tue/Thu choice survives reload.
+- `TARGETS`: real dates, the mid-term row (targets taken from the 20 Feb time trial), and the Upper Dublin written exam (Tue 5 Jan) as a dated reminder with no targets.
+- Step floor text on the Today tab: a ramp of +1,000–2,000 a week to 8,000, matching the walking-library rule, instead of a flat 8,000 from day one (his Ultra 4 median was about 4,100).
+- `tools/spec.cjs`: Lower A's tib raise printed as "daily battery (v6)" from Week 5 on; it now prints as itself. The spec uses the new defaults.
+- **Not changed:** the 1.5-mile pass line stays 13:16 (§3: MCCC's own January 2027 application packet). The app has no bodyweight or age constant to update: bodyweight is his Fuel-tab entry, and Tanaka's max HR is 188 at age 28 or 29.

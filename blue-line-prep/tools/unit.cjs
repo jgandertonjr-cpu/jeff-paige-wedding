@@ -57,6 +57,17 @@ const harness=`
   // every day of every week builds and every item has a library entry, for 1–5 PT days
   let miss=0;for(const pt of [[1,3],[0,2,4],[2],[0,1,2,3],[0,1,2,3,4],[0,1]])for(let w=13;w<=35;w++)for(let d=0;d<7;d++){const p=buildDay(w,d,null,{...base,ptDays:pt});[...p.am,...p.pm].forEach(x=>{if(!LIBS[x.id])miss++;});}
   ok("academy weeks build for every PT-day pattern",miss===0);
+  // v8: Class 2701 defaults (PT Mon/Wed, final Fri 28 May) and the Friday-final peak mapping
+  ok("PT default is Mon/Wed",PT_DAYS_DEFAULT.join()==="0,2");
+  const fT={...base,ptDays:PT_DAYS_DEFAULT,gradT:parseISO("2027-05-28")};
+  const lbl=(w,d)=>buildDay(w,d,null,fT).label;
+  ok("Friday final → mock PFT on Sat 8 May",/MOCK PFT/.test(lbl(30,5)),lbl(30,5));
+  ok("Friday final → no mock on Tue 4 May",!/MOCK PFT/.test(lbl(30,1)),lbl(30,1));
+  ok("Friday final → obstacle rehearsal Sat 15 May, relabelled T−13",/^T−13 · Full Obstacle/.test(lbl(31,5)),lbl(31,5));
+  ok("Friday final → goal-pace touch Tue 25 May (not lost on a Sunday)",/^T−3 · Goal-Pace/.test(lbl(33,1)),lbl(33,1));
+  ok("Friday final → test day Fri 28 May",/FINAL ASSESSMENT/.test(lbl(33,4)),lbl(33,4));
+  const tT={...base,ptDays:PT_DAYS_DEFAULT,gradT:parseISO("2027-06-01")};
+  ok("Tuesday final unchanged → mock Sat 8 May",/MOCK PFT/.test(buildDay(30,5,null,tT).label));
   __result=out;
 })();`;
 const sandbox={console,Date,Math,JSON,Object,Array,String,Number,RegExp,isNaN,parseInt,parseFloat,__result:null};

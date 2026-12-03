@@ -2,7 +2,7 @@
 
 **GENERATED FILE — do not edit by hand.** Regenerate with `node blue-line-prep/tools/spec.cjs > blue-line-prep/PROGRAM_SPEC.md` after any change to `src/blue-line-prep.html`. It is produced by running the app's own `buildDay()` engine, so it is exactly what the app prescribes. The rationale, sources and decision rules are in [HANDOFF.md](HANDOFF.md).
 
-Inputs for this dump: push-up max 30, sit-up max 37, 1.5 mile 13:12, every lift e1RM set to **100 lb so each load reads as a % of e1RM**, no shin flags, academy PT on Tue/Thu at 30 running minutes per PT day, final assessment at the default Tue 1 Jun 2027.
+Inputs for this dump: push-up max 30, sit-up max 37, 1.5 mile 13:12, every lift e1RM set to **100 lb so each load reads as a % of e1RM**, no shin flags, academy PT on Mon/Wed (Class 2701 schedule) at 30 running minutes per PT day, final assessment Fri 28 May 2027.
 
 ## Calendar
 
@@ -14,7 +14,7 @@ Inputs for this dump: push-up max 30, sit-up max 37, 1.5 mile 13:12, every lift 
 | Mock PFT | Week 11 Tue = 2026-12-22 |
 | Academy starts (`ACADEMY_WK`) | Week 13 = 2027-01-04 |
 | Light running weeks (`DELOADS`) | 6, 16, 20, 24, 28 |
-| Final assessment default | 2027-06-01 |
+| Final assessment default | 2027-05-28 |
 | Calendar ends | Week 35 |
 
 ## Week summary
@@ -53,10 +53,10 @@ Running minutes are minutes of actual running. "Acad" is the planning assumption
 | 28 (light) | 2027-04-19 | C | 20 | 60 | 80 | 1 | 100 | 3 | 2 | 2 | 0 |
 | 29 | 2027-04-26 | C | 40 | 60 | 100 | 2 | 100 | 3 | 1 | 1 | 0 |
 | 30 | 2027-05-03 | C | 35 | 60 | 95 | 2 | 100 | 2 | 2 | 2 | 0 |
-| 31 | 2027-05-10 | C | 36 | 60 | 96 | 2 | 110 | 2 | 1 | 1 | 0 |
-| 32 | 2027-05-17 | C | 10 | 60 | 70 | 1 | 70 | 3 | 2 | 2 | 0 |
-| 33 | 2027-05-24 | C | 26 | 60 | 86 | 2 | 50 | 1 | 1 | 1 | 0 |
-| 34 | 2027-05-31 | C | 1 | 60 | 61 | 1 | 70 | 3 | 2 | 2 | 0 |
+| 31 | 2027-05-10 | C | 36 | 60 | 96 | 2 | 140 | 1 | 0 | 1 | 0 |
+| 32 | 2027-05-17 | C | 10 | 60 | 70 | 1 | 80 | 2 | 2 | 2 | 0 |
+| 33 | 2027-05-24 | C | 27 | 60 | 87 | 3 | 70 | 1 | 0 | 0 | 0 |
+| 34 | 2027-05-31 | C | 0 | 60 | 60 | 0 | 140 | 3 | 2 | 2 | 0 |
 | 35 | 2027-06-07 | C | 0 | 60 | 60 | 0 | 140 | 3 | 1 | 1 | 0 |
 
 ## Run caps, Weeks 5–12 (`RUN_CAPS7`)
@@ -181,9 +181,9 @@ Own run 47 min · academy 0 · bike/row 125 · run days 3 · lift days 4
   - then: Sit-Up Test-Pace Set — 1 set × 45 s at 46 a minute (≈35 reps) · full test form · rest only sitting up
 - **Tue 2026-11-10 — 4 × 4 Bike + Lower A**
   - first: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
-  - then: daily battery (v6)
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 4 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Tib Raises — Anterior Shin — 2 sets × 15–20 reps · 45 s rest · 3 s lowering
   - then: Duty-Boot Walk — 25 min brisk walk in duty boots, any time today · then wear them ~2 h (incl. 10 min marching) · any shin pain tonight or tomorrow morning → repeat last week's time
 - **Wed 2026-11-11 — Easy Run + Upper B** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
@@ -237,9 +237,9 @@ Own run 30 min · academy 0 · bike/row 110 · run days 3 · lift days 4
   - then: Sit-Up Test-Pace Set — 1 set × 45 s at 46 a minute (≈35 reps) · full test form · rest only sitting up
 - **Tue 2026-11-17 — Threshold Bike + Lower A**
   - first: Peloton Power Zone Intervals — 45 min · 10 min warm-up · 3 × 8 min at Power Zone 4 (about 90–95% of FTP, effort 7/10 — hard but steady), 3 min easy between · easy to finish
-  - then: daily battery (v6)
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 4 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Tib Raises — Anterior Shin — 2 sets × 15–20 reps · 45 s rest · 3 s lowering
   - then: Obstacle Block · MPO-245 — 5 min: duffel drag ~105 lb backwards 3 × 15 m · 25 lb plate carry 2 × 40 m
   - then: Duty-Boot Walk — 20 min brisk walk in duty boots, any time today · then wear them ~2 h (incl. 10 min marching) · any shin pain tonight or tomorrow morning → repeat last week's time
 - **Wed 2026-11-18 — Easy Run + Upper B** (impact)
@@ -296,9 +296,9 @@ Own run 52 min · academy 0 · bike/row 130 · run days 4 · lift days 4
   - then: Sit-Up Test-Pace Set — 1 set × 45 s at 46 a minute (≈35 reps) · full test form · rest only sitting up
 - **Tue 2026-11-24 — Threshold Bike + Lower A**
   - first: Peloton Power Zone Intervals — 50 min · 10 min warm-up · 3 × 10 min at Power Zone 4 (about 90–95% of FTP, effort 7/10 — hard but steady), 3 min easy between · easy to finish
-  - then: daily battery (v6)
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 4 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Tib Raises — Anterior Shin — 2 sets × 15–20 reps · 45 s rest · 3 s lowering
   - then: Duty-Boot Walk — 30 min brisk walk in duty boots, any time today · then wear them ~3 h (incl. 10 min marching) · any shin pain tonight or tomorrow morning → repeat last week's time
 - **Wed 2026-11-25 — Easy Run + Upper B** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
@@ -355,9 +355,9 @@ Own run 57 min · academy 0 · bike/row 130 · run days 4 · lift days 4
   - then: Sit-Up Test-Pace Set — 1 set × 45 s at 46 a minute (≈35 reps) · full test form · rest only sitting up
 - **Tue 2026-12-01 — 4 × 4 Bike + Lower A**
   - first: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
-  - then: daily battery (v6)
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 4 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Tib Raises — Anterior Shin — 2 sets × 15–20 reps · 45 s rest · 3 s lowering
   - then: Obstacle Block · MPO-245 — 5 min: duffel drag ~135 lb backwards 3 × 15 m · 25 lb plate carry 2 × 40 m
   - then: Duty-Boot Walk — 35 min brisk walk in duty boots, any time today · then wear them ~4 h (incl. 10 min marching) · any shin pain tonight or tomorrow morning → repeat last week's time
 - **Wed 2026-12-02 — PT Simulation + Easy Run + Upper B** (impact)
@@ -415,9 +415,9 @@ Own run 62 min · academy 0 · bike/row 155 · run days 4 · lift days 4
   - then: Sit-Up Test-Pace Set — 1 set × 45 s at 46 a minute (≈35 reps) · full test form · rest only sitting up
 - **Tue 2026-12-08 — Threshold Bike + Lower A**
   - first: Peloton Power Zone Intervals — 50 min · 10 min warm-up · 2 × 15 min at Power Zone 4 (about 90–95% of FTP, effort 7/10 — hard but steady), 3 min easy between · easy to finish
-  - then: daily battery (v6)
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 4 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Tib Raises — Anterior Shin — 2 sets × 15–20 reps · 45 s rest · 3 s lowering
   - then: Duty-Boot Walk — 40 min brisk walk in duty boots, any time today · then wear them ~5 h (incl. 10 min marching) · any shin pain tonight or tomorrow morning → repeat last week's time
 - **Wed 2026-12-09 — Easy Run + Upper B** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
@@ -475,9 +475,9 @@ Own run 66 min · academy 0 · bike/row 165 · run days 4 · lift days 4
   - then: Sit-Up Test-Pace Set — 1 set × 45 s at 46 a minute (≈35 reps) · full test form · rest only sitting up
 - **Tue 2026-12-15 — Threshold Bike + Lower A**
   - first: Peloton Power Zone Intervals — 60 min · 10 min warm-up · 2 × 20 min at Power Zone 4 (about 90–95% of FTP, effort 7/10 — hard but steady), 3 min easy between · easy to finish
-  - then: daily battery (v6)
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 4 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Tib Raises — Anterior Shin — 2 sets × 15–20 reps · 45 s rest · 3 s lowering
   - then: Obstacle Block · MPO-245 — 5 min: duffel drag 165 lb — the full obstacle-course drag backwards 3 × 15 m · 25 lb plate carry 2 × 40 m
   - then: Duty-Boot Walk — 40 min brisk walk in duty boots, any time today · then wear them ~5 h (incl. 10 min marching) · any shin pain tonight or tomorrow morning → repeat last week's time
 - **Wed 2026-12-16 — PT Simulation + Easy Run + Upper B** (impact)
@@ -623,27 +623,27 @@ Own run 60 min · academy 0 · bike/row 115 · run days 4 · lift days 3
 
 Own run 0 min · academy 60 · bike/row 30 · run days 0 · lift days 3
 
-- **Mon 2027-01-04 — Easy Ride**
-  - then: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147 · the one ride of the week while you learn the schedule
-- **Tue 2027-01-05 — Academy PT · Easy Evening**
+- **Mon 2027-01-04 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
-- **Wed 2027-01-06 — Upper A**
+- **Tue 2027-01-05 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 2 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
   - then: Dumbbell Lateral Raise — 2 sets × 12–20 reps · 60–90 s rest · leave 2 reps in every set
   - then: Lying Triceps Extension — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
-- **Thu 2027-01-07 — Academy PT · Easy Evening**
+- **Wed 2027-01-06 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
-- **Fri 2027-01-08 — Upper B**
+- **Thu 2027-01-07 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
   - then: Rear-Delt Raise — 2 sets × 15–20 reps · 60–90 s rest · leave 2 reps in every set
   - then: Curl — 2 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
   - then: Shrug — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
+- **Fri 2027-01-08 — Easy Ride**
+  - then: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147 · the one ride of the week while you learn the schedule
 - **Sat 2027-01-09 — Saturday · Light Lower**
   - then: Deadlift — 2 sets × 5 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set · after a week with grappling, make it a Romanian deadlift with 3 reps in hand
   - then: Soleus Raise – Bent Knee — 2 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
@@ -655,24 +655,22 @@ Own run 0 min · academy 60 · bike/row 30 · run days 0 · lift days 3
 
 Own run 6 min · academy 60 · bike/row 100 · run days 1 · lift days 3
 
-- **Mon 2027-01-18 — Hard Bike · 4 × 4**
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-01-19 — Academy PT · Easy Evening**
+- **Mon 2027-01-18 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Wed 2027-01-20 — Upper A**
+- **Tue 2027-01-19 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-01-21 — Academy PT · Easy Evening**
+- **Wed 2027-01-20 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-01-22 — Upper B**
+- **Thu 2027-01-21 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -680,6 +678,8 @@ Own run 6 min · academy 60 · bike/row 100 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-01-22 — Hard Bike · 4 × 4**
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-01-23 — Saturday · Own Run + Lower** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [6 run-min] — 6 min easy on the road + 4 × 20 s relaxed strides · the first running of your own inside the academy — easy only, at least 48 h after the academy's hardest run
@@ -693,24 +693,22 @@ Own run 6 min · academy 60 · bike/row 100 · run days 1 · lift days 3
 
 Own run 0 min · academy 60 · bike/row 130 · run days 0 · lift days 3
 
-- **Mon 2027-01-25 — Hard Bike · 4 × 4**
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-01-26 — Academy PT · Easy Evening**
+- **Mon 2027-01-25 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Wed 2027-01-27 — Upper A**
+- **Tue 2027-01-26 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-01-28 — Academy PT · Easy Evening**
+- **Wed 2027-01-27 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-01-29 — Upper B**
+- **Thu 2027-01-28 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -718,6 +716,8 @@ Own run 0 min · academy 60 · bike/row 130 · run days 0 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-01-29 — Hard Bike · 4 × 4**
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-01-30 — Saturday · Bike + Lower**
   - first: Sit-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · full test form: fingers interlocked behind the head, elbows to knees, shoulder blades to the floor, rest only sitting up · log it in Records · skip both if the academy tested you in the last 10 days
   - first: Push-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · 5 min after the sit-ups · chest to a fist, rest only at the top with arms locked · log it in Records — every push-up and sit-up dose rescales from these two numbers · skip both if the academy tested you in the last 10 days
@@ -732,24 +732,22 @@ Own run 0 min · academy 60 · bike/row 130 · run days 0 · lift days 3
 
 Own run 18 min · academy 60 · bike/row 100 · run days 1 · lift days 3
 
-- **Mon 2027-02-08 — Hard Bike · 4 × 4**
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-02-09 — Academy PT · Easy Evening**
+- **Mon 2027-02-08 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Wed 2027-02-10 — Upper A**
+- **Tue 2027-02-09 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-02-11 — Academy PT · Easy Evening**
+- **Wed 2027-02-10 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-02-12 — Upper B**
+- **Thu 2027-02-11 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -757,6 +755,8 @@ Own run 18 min · academy 60 · bike/row 100 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-02-12 — Hard Bike · 4 × 4**
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-02-13 — Saturday · Own Run + Lower** (impact)
   - first: Sit-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · full test form: fingers interlocked behind the head, elbows to knees, shoulder blades to the floor, rest only sitting up · log it in Records · skip both if the academy tested you in the last 10 days
   - first: Push-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · 5 min after the sit-ups · chest to a fist, rest only at the top with arms locked · log it in Records — every push-up and sit-up dose rescales from these two numbers · skip both if the academy tested you in the last 10 days
@@ -772,24 +772,22 @@ Own run 18 min · academy 60 · bike/row 100 · run days 1 · lift days 3
 
 Own run 24 min · academy 60 · bike/row 100 · run days 1 · lift days 3
 
-- **Mon 2027-02-15 — Hard Bike · 4 × 4**
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-02-16 — Academy PT · Easy Evening**
+- **Mon 2027-02-15 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Wed 2027-02-17 — Upper A**
+- **Tue 2027-02-16 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-02-18 — Academy PT · Easy Evening**
+- **Wed 2027-02-17 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-02-19 — Upper B**
+- **Thu 2027-02-18 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -797,6 +795,8 @@ Own run 24 min · academy 60 · bike/row 100 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-02-19 — Hard Bike · 4 × 4**
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-02-20 — Saturday · 1.5-Mile Time Trial** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: 1.5-Mile Run [24 run-min] — 24 min of running: ~5 min easy + 3 strides, then a 1.5-mile TIME TRIAL, fresh, outdoors on a track or flat measured course — even pace, empty the last 400 · target 12:15 or better · log it: every pace updates
@@ -810,26 +810,22 @@ Own run 24 min · academy 60 · bike/row 100 · run days 1 · lift days 3
 
 Own run 32 min · academy 60 · bike/row 100 · run days 2 · lift days 2
 
-- **Mon 2027-03-08 — Hard Bike · 4 × 4** (impact)
-  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - then: Easy Run [12 run-min] — 12 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-03-09 — Academy PT · Easy Evening**
+- **Mon 2027-03-08 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Wed 2027-03-10 — Upper A**
+- **Tue 2027-03-09 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-03-11 — Academy PT · Easy Evening**
+- **Wed 2027-03-10 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-03-12 — Upper B**
+- **Thu 2027-03-11 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -837,6 +833,10 @@ Own run 32 min · academy 60 · bike/row 100 · run days 2 · lift days 2
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-03-12 — Hard Bike · 4 × 4** (impact)
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Easy Run [12 run-min] — 12 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-03-13 — Saturday · Own Run + Lower** (impact)
   - first: Sit-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · full test form: fingers interlocked behind the head, elbows to knees, shoulder blades to the floor, rest only sitting up · log it in Records · skip both if the academy tested you in the last 10 days
   - first: Push-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · 5 min after the sit-ups · chest to a fist, rest only at the top with arms locked · log it in Records — every push-up and sit-up dose rescales from these two numbers · skip both if the academy tested you in the last 10 days
@@ -851,26 +851,22 @@ Own run 32 min · academy 60 · bike/row 100 · run days 2 · lift days 2
 
 Own run 38 min · academy 60 · bike/row 100 · run days 2 · lift days 3
 
-- **Mon 2027-03-29 — Hard Bike · 4 × 4** (impact)
-  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - then: Easy Run [18 run-min] — 18 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-03-30 — Academy PT · Easy Evening**
+- **Mon 2027-03-29 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Wed 2027-03-31 — Upper A**
+- **Tue 2027-03-30 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-04-01 — Academy PT · Easy Evening**
+- **Wed 2027-03-31 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-04-02 — Upper B**
+- **Thu 2027-04-01 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -878,6 +874,10 @@ Own run 38 min · academy 60 · bike/row 100 · run days 2 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-04-02 — Hard Bike · 4 × 4** (impact)
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Easy Run [18 run-min] — 18 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-04-03 — Saturday · Own Run + Lower** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 4 × 3 min at 8:32/mi, walk 2 min after each (walks don't count) · easy to 20 · then 2 × 150 m fast, about 28 s each, full walk-back. At least 48 h after the academy's hardest run. Fast minutes — yours plus academy sprints and timed runs — stay under a quarter of the week's running
@@ -891,26 +891,22 @@ Own run 38 min · academy 60 · bike/row 100 · run days 2 · lift days 3
 
 Own run 35 min · academy 60 · bike/row 100 · run days 2 · lift days 2
 
-- **Mon 2027-05-03 — Hard Bike · 4 × 4** (impact)
-  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - then: Easy Run [20 run-min] — 20 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-05-04 — Academy PT · Easy Evening**
+- **Mon 2027-05-03 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Wed 2027-05-05 — Upper A**
+- **Tue 2027-05-04 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-05-06 — Academy PT · Easy Evening**
+- **Wed 2027-05-05 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-05-07 — Upper B**
+- **Thu 2027-05-06 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -918,6 +914,10 @@ Own run 35 min · academy 60 · bike/row 100 · run days 2 · lift days 2
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-05-07 — Hard Bike · 4 × 4** (impact)
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Easy Run [20 run-min] — 20 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-05-08 — MOCK PFT · Full Test Order** (impact)
   - first: TEST DAY — Warm-Up Protocol — ~25 min warm-up, finishing 6–15 min before the first event
   - first: Sit-Ups — 60 s ALL OUT — Event 1 · 60 s ALL OUT · target 48 · log total + 15 s splits
@@ -930,29 +930,21 @@ Own run 35 min · academy 60 · bike/row 100 · run days 2 · lift days 2
 
 ### Week 31 · 2027-05-10 · phase C
 
-Own run 36 min · academy 60 · bike/row 110 · run days 2 · lift days 2
+Own run 36 min · academy 60 · bike/row 140 · run days 2 · lift days 1
 
-- **Mon 2027-05-10 — Hard Bike · 4 × 4** (impact)
-  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - then: Easy Run [20 run-min] — 20 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-05-11 — T−21 · Last Full Session** (impact)
-  - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
-  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - then: Goal-Pace Run [16 run-min] — 16 min of running: 6 min easy · 2 × 0.75 mile at 8:32/mi, 2 min walk between · easy to 16. On a PT day with running, move it to the nearest free day
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
-- **Wed 2027-05-12 — Upper A**
-  - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
-  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
-  - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
-  - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
-  - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
-  - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-05-13 — Academy PT · Easy Evening**
+- **Mon 2027-05-10 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-05-14 — Upper B**
+- **Tue 2027-05-11 — T−17 · Last Full Session** (impact)
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Goal-Pace Run [16 run-min] — 16 min of running: 6 min easy · 2 × 0.75 mile at 8:32/mi, 2 min walk between · easy to 16. On a PT day with running, move it to the nearest free day
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
+- **Wed 2027-05-12 — Academy PT · Easy Evening**
+  - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
+  - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
+  - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
+- **Thu 2027-05-13 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -960,7 +952,11 @@ Own run 36 min · academy 60 · bike/row 110 · run days 2 · lift days 2
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
-- **Sat 2027-05-15 — T−17 · Full Obstacle Rehearsal**
+- **Fri 2027-05-14 — Hard Bike · 4 × 4** (impact)
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Easy Run [20 run-min] — 20 min easy on the road + 4 × 20 s relaxed strides · before tonight's session, conversational
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
+- **Sat 2027-05-15 — T−13 · Full Obstacle Rehearsal**
   - first: Obstacle-Course Rehearsal — all six elements in order, ~70% effort
 - **Sun 2027-05-16 — Range Day · Checks Only**
   - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
@@ -968,36 +964,32 @@ Own run 36 min · academy 60 · bike/row 110 · run days 2 · lift days 2
 
 ### Week 32 · 2027-05-17 · phase C
 
-Own run 10 min · academy 60 · bike/row 70 · run days 1 · lift days 3
+Own run 10 min · academy 60 · bike/row 80 · run days 1 · lift days 2
 
-- **Mon 2027-05-17 — Hard Bike · 4 × 4**
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
-- **Tue 2027-05-18 — T−14 · Test-Order Rehearsal (sub-max)** (impact)
+- **Mon 2027-05-17 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
+  - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
+  - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
+- **Tue 2027-05-18 — T−10 · Test-Order Rehearsal (sub-max)** (impact)
   - then: Sit-Up Test-Pace Set — 1 set × 26 reps at 46 a minute · first, at least 90 min after waking
   - then: Speed-Endurance [1 run-min] — 300 m at ~58 s (90% — not a full effort) · 5 min after the sit-ups
   - then: Push-Up Test-Pace Set — 1 set × 21 reps at 35 a minute · 5 min after the 300
   - then: Goal-Pace Run [9 run-min] — 1 mile at 8:32/mi, 5 min after the push-ups · then stop. Own running is half or less for the rest of this week
-- **Wed 2027-05-19 — Upper A**
-  - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
-  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
-  - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
-  - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
-  - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
-  - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-05-20 — Academy PT · Easy Evening**
+- **Wed 2027-05-19 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-05-21 — Upper B**
-  - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
-  - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
-  - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
-  - then: Curl — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
-  - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
-  - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
-  - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
-- **Sat 2027-05-22 — T−10 · Last Heavy Lower**
+- **Thu 2027-05-20 — T−8 · Taper · Upper B, Light**
+  - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
+  - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
+  - then: Rear-Delt Raise — 2 sets × 15–20 reps · 60–90 s rest · leave 2 reps in every set
+  - then: Curl — 2 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
+  - then: Shrug — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
+- **Fri 2027-05-21 — T−7 · Taper · Half Volume**
+  - then: Push-Up Test-Pace Set — 1 set × 15 reps at 35 a minute · easy
+  - then: Sit-Up Test-Pace Set — 1 set × 19 reps at 46 a minute · easy
+  - then: Peloton Zone 2 — 20 min steady ride · heart rate 134–147 the whole time (steady work, not a spin)
+- **Sat 2027-05-22 — T−6 · Last Heavy Lower**
   - first: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
   - first: Deadlift — 2 sets × 5 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
   - first: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
@@ -1007,54 +999,50 @@ Own run 10 min · academy 60 · bike/row 70 · run days 1 · lift days 3
 
 ### Week 33 · 2027-05-24 · phase C
 
-Own run 26 min · academy 60 · bike/row 50 · run days 2 · lift days 1
+Own run 27 min · academy 60 · bike/row 70 · run days 3 · lift days 1
 
-- **Mon 2027-05-24 — T−8 · Taper · Half Volume**
-  - then: Push-Up Test-Pace Set — 1 set × 15 reps at 35 a minute · easy
-  - then: Sit-Up Test-Pace Set — 1 set × 19 reps at 46 a minute · easy
-  - then: Peloton Zone 2 — 20 min steady ride · heart rate 134–147 the whole time (steady work, not a spin)
-- **Tue 2027-05-25 — T−7 · Taper · Half Volume**
+- **Mon 2027-05-24 — T−4 · Bike Intensity**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
-  - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
-- **Wed 2027-05-26 — T−6 · Bike Intensity**
   - then: Peloton Power Zone Intervals — 30 min · 10 min warm-up · 4 × 2 min hard (Power Zone 5–6), 3 min easy between · easy to finish
-- **Thu 2027-05-27 — T−5 · Goal-Pace Touch** (impact)
-  - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
+- **Tue 2027-05-25 — T−3 · Goal-Pace Touch** (impact)
   - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - then: Goal-Pace Run [14 run-min] — 14 min of running: easy, with 3 × 90 s at 8:32/mi in the middle, 2 min walk between
-- **Fri 2027-05-28 — T−4 · Taper · Upper B, Light**
-  - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
-  - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Rear-Delt Raise — 2 sets × 15–20 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Curl — 2 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Shrug — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
-- **Sat 2027-05-29 — T−3 · Easy + Strides** (impact)
-  - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Easy Run [12 run-min] — 12 min easy, then 4 × 60 m at ~85%, full walk-back
+- **Wed 2027-05-26 — T−2 · Easy + Strides** (impact)
+  - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Easy Run [12 run-min] — 12 min easy, then 4 × 60 m at ~85%, full walk-back
+- **Thu 2027-05-27 — T−1 · Prime, Don't Rest** (impact)
+  - then: Strides [1 run-min] — 20 min easy walk with 2 × 20 s strides at ~80% in the middle · carbs 5–6 g/kg, low fibre, nothing new
+- **Fri 2027-05-28 — FINAL ASSESSMENT** (impact)
+  - first: TEST DAY — Warm-Up Protocol — Warm-up ~25 min if they allow it, finishing 6–15 min before the start. 2.5–3 h before: 110–160 g carbs + 25–30 g protein. Then the playbook on the Plan tab.
+- **Sat 2027-05-29 — Saturday · Bike + Lower**
+  - first: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · no room under the running cap this week, so the bike takes the work
+  - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · after a week with grappling, make it a Romanian deadlift with 3 reps in hand
+  - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
 - **Sun 2027-05-30 — Range Day · Checks Only**
   - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 34 · 2027-05-31 · phase C
 
-Own run 1 min · academy 60 · bike/row 70 · run days 1 · lift days 3
+Own run 0 min · academy 60 · bike/row 140 · run days 0 · lift days 3
 
-- **Mon 2027-05-31 — T−1 · Prime, Don't Rest** (impact)
-  - then: Strides [1 run-min] — 20 min easy walk with 2 × 20 s strides at ~80% in the middle · carbs 5–6 g/kg, low fibre, nothing new
-- **Tue 2027-06-01 — FINAL ASSESSMENT** (impact)
-  - first: TEST DAY — Warm-Up Protocol — Warm-up ~25 min if they allow it, finishing 6–15 min before the start. 2.5–3 h before: 110–160 g carbs + 25–30 g protein. Then the playbook on the Plan tab.
-- **Wed 2027-06-02 — Upper A**
+- **Mon 2027-05-31 — Academy PT · Easy Evening**
+  - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
+  - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
+  - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
+- **Tue 2027-06-01 — Upper A**
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Push-Up Test-Pace Set — 2 sets × 30 s at 35 a minute (≈18 reps) · 60 s rest · skip it in a week the academy gave you 150+ push-ups
-- **Thu 2027-06-03 — Academy PT · Easy Evening**
+- **Wed 2027-06-02 — Academy PT · Easy Evening**
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, DT minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 2 sets × 12–15 reps · 60 s rest · bodyweight or light, slow lowering · after a heavy academy day (hard PT plus an hour on the mats) this is the whole evening
   - then: Recovery Ride — 30 min easy spin · optional — leave it out after a heavy academy day
-- **Fri 2027-06-04 — Upper B**
+- **Thu 2027-06-03 — Upper B**
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
   - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
@@ -1062,6 +1050,8 @@ Own run 1 min · academy 60 · bike/row 70 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT, 45 s rest · skip it in a week the academy tested your sit-ups
+- **Fri 2027-06-04 — Hard Bike · 4 × 4**
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · if tomorrow is the academy's hardest run, ride easy tonight and do this on another free evening
 - **Sat 2027-06-05 — Saturday · Bike + Lower**
   - first: Sit-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · full test form: fingers interlocked behind the head, elbows to knees, shoulder blades to the floor, rest only sitting up · log it in Records · skip both if the academy tested you in the last 10 days
   - first: Push-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · 5 min after the sit-ups · chest to a fist, rest only at the top with arms locked · log it in Records — every push-up and sit-up dose rescales from these two numbers · skip both if the academy tested you in the last 10 days
