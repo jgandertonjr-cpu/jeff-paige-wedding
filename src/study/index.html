@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Let the reader's system text size setting scale the app (browsers without support ignore this). -->
+    <meta name="text-scale" content="scale" />
+    <!-- Both schemes are supported; the script below narrows this to the saved choice, and index.css follows it. -->
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#1e1b4b" />
     <meta
       name="description"
@@ -14,19 +18,21 @@
     <link rel="apple-touch-icon" href="/study/icons/icon-192.png" />
     <title>PA Act 120 Exam Prep (unofficial)</title>
     <script>
-      // Apply the saved theme before first paint to avoid a flash.
+      // Apply the saved theme before first paint to avoid a flash. Anything but "light" or "dark" means follow the system.
       try {
         var t = localStorage.getItem('act120.theme');
-        var dark = t === 'dark' || ((t === null || t === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var pinned = t === 'light' || t === 'dark';
+        if (pinned) document.querySelector('meta[name="color-scheme"]').content = t;
+        var dark = pinned ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (dark) document.documentElement.classList.add('dark');
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="/study/assets/index--fpCbf_Q.js"></script>
-    <link rel="modulepreload" crossorigin href="/study/assets/vendor-DNlgmZzz.js">
-    <link rel="modulepreload" crossorigin href="/study/assets/content-DjF2YsKu.js">
-    <link rel="modulepreload" crossorigin href="/study/assets/content-questions-Buqqn1Qy.js">
-    <link rel="modulepreload" crossorigin href="/study/assets/drills-CCfE5tgV.js">
-    <link rel="stylesheet" crossorigin href="/study/assets/index-9TLtDBc4.css">
+    <script type="module" crossorigin src="/study/assets/index-TFgdrans.js"></script>
+    <link rel="modulepreload" crossorigin href="/study/assets/vendor-e2RfRwdY.js">
+    <link rel="modulepreload" crossorigin href="/study/assets/content-DMkKjhS6.js">
+    <link rel="modulepreload" crossorigin href="/study/assets/content-questions-DEEhWxGh.js">
+    <link rel="modulepreload" crossorigin href="/study/assets/drills-BkyW-BWe.js">
+    <link rel="stylesheet" crossorigin href="/study/assets/index-1mmzlx_n.css">
   <link rel="manifest" href="/study/manifest.webmanifest"></head>
   <body class="h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
     <div id="root" class="min-h-full">
