@@ -539,11 +539,13 @@ const TARGETS=[
   {d:"Fri 20 Nov",t:"60-second max",pu:"32",su:"39"},
   {d:"Fri 4 · Sat 5 Dec",t:"60-second max · time trial",pu:"34",su:"42",run:"≤12:35"},
   {d:"Tue 22 Dec",t:"Mock PFT, test order",pu:"37 (stretch 40)",su:"44 (stretch 46)",m300:"≤56 s",run:"≤12:30 (stretch 12:15)"},
-  {d:"Academy assessment 1",t:"Date unknown",pu:"37+",su:"44+",m300:"≤56 s",run:"≤12:30"},
+  {d:"Tue 5 Jan",t:"Upper Dublin written exam (academy day 2 — clear the absence with MCCC)"},
+  {d:"Mon 1 Feb",t:"Academy initial assessment",pu:"37+",su:"44+",m300:"≤56 s",run:"≤12:30"},
   {d:"Sat 20 Feb",t:"Time trial",pu:"40",su:"46",run:"≤12:15"},
+  {d:"Mon 8 Mar",t:"Academy mid-term assessment",pu:"40+",su:"46+",m300:"≤56 s",run:"≤12:15"},
   {d:"Sat 17 Apr",t:"Time trial",pu:"42",su:"47",run:"≤12:05"},
   {d:"Sat 8 May",t:"Mock PFT",pu:"43",su:"48",m300:"≤55 s",run:"≤12:00"},
-  {d:"Final assessment",t:"Default Tue 1 Jun",pu:"43+",su:"48+",m300:"≤55 s",run:"≤12:00"},
+  {d:"Fri 28 May",t:"Academy FINAL assessment",pu:"43+",su:"48+",m300:"≤55 s",run:"≤12:00"},
 ];
 /* ── 1.5-mile pacing, driven by HIS logged times ─────────────────────────
    There is no 1.5-mile deadline — he is in. v6.0 paced every interval off a
@@ -701,13 +703,17 @@ const ACAD_ASSUME_DEFAULT=60;
 const RUN_CEIL={13:60,14:64,15:70,17:75,18:80,19:85,21:88,22:92,23:96,25:100,26:105,27:110,29:110,30:110,31:110};
 const LONG_CEIL={13:26,14:28,15:30,17:30,18:32,19:35,21:35,22:38};
 const longCeil=w=>LONG_CEIL[w]||(w>=23?40:30);
-/* Graduation: final assessment default Tue 1 Jun 2027 (Wk 34) until the
-   real date is entered; graduation ~Mon 7 Jun. */
-const GRAD_T_DEFAULT="2027-06-01";
-/* PT days (0=Mon … 4=Fri). Default Tue/Thu until MCCC publishes the real
-   schedule — set on the Plan tab. Template: 2 = up to 2 PT days, 3 = three,
+/* Graduation: final assessment Fri 28 May 2027 (Class 2701 schedule,
+   session 72/72, 13:00–15:00) unless he enters another date; graduation
+   ~Tue 8 Jun. Was the Tue 1 Jun guess until 3 Dec 2026. */
+const GRAD_T_DEFAULT="2027-05-28";
+/* PT days (0=Mon … 4=Fri). Class 2701's schedule (3 Dec 2026) puts PT on
+   Mon and Wed 15:30–17:30 and defensive tactics on Tue/Thu, so the default
+   is Mon/Wed (was a Tue/Thu guess). Still his to change on the Plan tab. Template: 2 = up to 2 PT days, 3 = three,
    4 = four or five (no own running at all). */
-const PT_DAYS_DEFAULT=[1,3];
+const PT_DAYS_DEFAULT=[0,2];
+/* Class 2701 assessment dates, added once to his saved tests (see MCC2701 in App). */
+const MCC2701_TESTS=[{date:"2027-02-01",label:"Academy initial assessment"},{date:"2027-03-08",label:"Academy mid-term assessment"},{date:"2027-05-28",label:"Academy FINAL assessment"}];
 const ptTemplateOf=(n,pick)=>pick&&pick!=="auto"?pick:(n>=4?"4":n===3?"3":"2");
 const dayTypeOf=(d,pt)=>pt.includes(d)?"pt":(d>0&&pt.includes(d-1))?"after":(d<4&&pt.includes(d+1))?"before":"free";
 /* The own easy run goes on the first weekday that never makes three run days
@@ -1968,7 +1974,7 @@ function buildDayRaw(week,dow,dTest,ctx){
     const liftDays=[...afterDays,...freeWd.filter(d=>!afterDays.includes(d))].slice(0,2).sort((a,b)=>a-b);
     const restWd=freeWd.filter(d=>!liftDays.includes(d));
 
-    /* ── GRADUATION PEAK (T = final assessment; default Tue 1 Jun 2027). The
+    /* ── GRADUATION PEAK (T = final assessment; default Fri 28 May 2027). The
        academy's PT runs regardless — only HIS work tapers. Volume −40% then
        −60%, intensity and frequency held, no max inside 10 days (Bosquet
        2007). ── */
@@ -1989,7 +1995,18 @@ function buildDayRaw(week,dow,dTest,ctx){
         1:{l:"T−1 · Prime, Don't Rest",impact:true,pm:[{id:"strides",rm:1,sr:"20 min easy walk with 2 × 20 s strides at ~80% in the middle · carbs 5–6 g/kg, low fibre, nothing new"}]},
         0:{l:"FINAL ASSESSMENT",strain:"high",impact:true,am:[{id:"testday",sr:"Warm-up ~25 min if they allow it, finishing 6–15 min before the start. 2.5–3 h before: 110–160 g carbs + 25–30 g protein. Then the playbook on the Plan tab."}]},
       };
-      const g=G[dG];
+      /* The table above was written for a Tuesday final. A Friday final (the
+         real one, 28 May) would put the mock on a Tuesday class evening and
+         drop T−5 onto a Sunday, so it maps each session to the day it was
+         meant to land on: mock Sat 8 May, last full session Tue 11 May,
+         obstacle rehearsal Sat 15 May, test-order rehearsal Tue 18 May,
+         last heavy lower Sat 22 May, then bike, goal-pace touch, strides,
+         prime on Mon–Thu. */
+      const FRI_T={20:24,17:21,13:17,10:14,6:10,4:6,3:5,2:3,1:1,0:0};
+      const fri=(gT.getDay()+6)%7===4;
+      const k=fri?FRI_T[dG]:dG;
+      const g0=k!=null?G[k]:null;
+      const g=g0&&fri&&k!==dG&&/^T−\d+/.test(g0.l)?{...g0,l:g0.l.replace(/^T−\d+/,`T−${dG}`)}:g0;
       if(g)return wk(dow===5&&!g.am?{...g,am:g.pm,pm:[]}:g);
       if(dG<=8){
         const lite=dow===5?{l:`T−${dG} · Easy`,am:[{id:"recov",sr:BIKE.recovery(20)}]}
@@ -2861,6 +2878,8 @@ function App(){
   /* v6.2: which weekdays are academy PT (0=Mon…4=Fri) and which template. */
   const[ptDays,setPtDays]=useState(PT_DAYS_DEFAULT);
   const[ptTemplate,setPtTemplate]=useState("auto");
+  /* v8: true once the Class 2701 schedule (PT Mon/Wed, assessment dates) has been applied to his saved settings. */
+  const[mcc2701,setMcc2701]=useState(false);
   /* v6.2: nightly readiness — "w-d" -> {sleep,rhr,sore}. */
   const[ready,setReady]=useState({});
   /* v6.3: per-day outcome — "w-d" -> done | partial | skipped | sick — and
@@ -2936,6 +2955,15 @@ function App(){
         if(d.built&&typeof d.built==="object"&&!Array.isArray(d.built))setBuilt(d.built);
         if(from)setMigNote(from);
       }
+      /* v8 (3 Dec 2026): MCCC published the Class 2701 schedule. Applied ONCE:
+         a saved Tue/Thu (the old default; he had no schedule to choose from)
+         becomes Mon/Wed, and the three assessment dates are added unless a
+         test on that date is already there. Afterwards his choices stand. */
+      if(!(d&&d.mcc2701)){
+        if(d&&Array.isArray(d.ptDays)&&d.ptDays.join()==="1,3")setPtDays([...PT_DAYS_DEFAULT]);
+        setTests(t=>[...t,...MCC2701_TESTS.filter(x=>!t.some(y=>y&&y.date===x.date))]);
+      }
+      setMcc2701(true);
       /* v5 restored the last-VIEWED day on open, which on a daily-use app
          means opening on the wrong day. v6 always opens on today. */
     }catch(e){console.warn("blp: load failed — saving disabled this session",e);setLoadErr(true);}
@@ -2944,7 +2972,7 @@ function App(){
 
   /* Everything that is saved, in one place — the autosave and the backup
      export both write exactly this. Add a field here and nowhere else. */
-  const snap=()=>({v:6,done,pmPain,pmShape,amPain,screen,subs,rtr,flags,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,ready,status,runAct,built});
+  const snap=()=>({v:6,done,pmPain,pmShape,amPain,screen,subs,rtr,flags,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,ready,status,runAct,built,mcc2701});
   /* writeNow saves the latest state if something is waiting to be saved.
      storage.set returns null when the phone refuses the write (storage full or
      blocked), and that must show as "save failed", never as "saved". */
@@ -2968,7 +2996,7 @@ function App(){
     clearTimeout(saveRef.current);
     saveRef.current=setTimeout(()=>writeNowRef.current(),600);
     return()=>clearTimeout(saveRef.current);
-  },[done,pmPain,pmShape,amPain,screen,subs,rtr,flags,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,ready,status,runAct,built,loaded,loadErr]);
+  },[done,pmPain,pmShape,amPain,screen,subs,rtr,flags,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,ready,status,runAct,built,mcc2701,loaded,loadErr]);
 
   /* A tick made just before closing the app or switching away used to be lost
      in the 600 ms wait. Save at once when the page is hidden or closed. */
@@ -3037,7 +3065,7 @@ function App(){
     return n<=win?n:null;
   },[testDates]);
   /* The graduation peak keys off the LAST entered test from 26 Apr on (the
-     final assessment), else the default Tue 1 Jun 2027. */
+     final assessment), else the default Fri 28 May 2027. */
   const gradT=useMemo(()=>{const f=[...testDates].reverse().find(t=>t.d>=dateOf(30,0));return f?f.d:parseISO(GRAD_T_DEFAULT);},[testDates]);
   const nextTest=useMemo(()=>{const t=todayMid();const nx=testDates.find(x=>x.d>=t);return nx?{...nx,days:daysBetween(t,nx.d)}:null;},[testDates]);
   const daysToTest=nextTest?nextTest.days:null;
@@ -3586,7 +3614,7 @@ function App(){
           {isNew(week)&&week<ACADEMY_WK&&!plan.rest&&dow===0&&(
             <div>
               <Note color="var(--ok)">
-                <strong className="k" style={{color:"var(--ok)"}}>Every day, rest days included: 8,000+ steps.</strong> The academy's long days on your feet in boots will be new load on 4 Jan. Bone needs that built gradually too — the boot walks build the boot part; the step floor builds the time on feet.
+                <strong className="k" style={{color:"var(--ok)"}}>Steps: build to 8,000+ a day, rest days included — 1,000–2,000 more a week than last week, not in one jump.</strong> From about 4,000 that is roughly 5k, 6k, 7k, then 8k by the mock. The academy's long days on your feet in boots will be new load on 4 Jan. Bone needs that built gradually too — the boot walks build the boot part; the step floor builds the time on feet.
               </Note>
             </div>
           )}
