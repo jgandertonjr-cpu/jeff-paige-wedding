@@ -869,7 +869,7 @@ const e1Of=x=>epley(+x.wt,+x.reps+(10-(x.rpe!=null&&x.rpe!==""?+x.rpe:10)));
    2 Nov 2026 a single session can raise it by at most 5%. Earlier entries
    are read exactly as before, so no logged history changes. */
 const E1_CAP_FROM="2026-11-02";
-/* v7: from Week 5 only the two mock/arrival weeks are "easy" for lifting.
+/* v7: from Week 5 only the taper weeks (TAPER_WKS) are "easy" for lifting.
    The light RUNNING weeks (6, and 16/20/24/28 in the academy) lift as
    normal — scheduled lifting deloads have no outcome evidence (Bell 2023;
    Coleman 2024) — so their logs count. Weeks 1–4 are read exactly as before. */
@@ -931,8 +931,8 @@ const solSr=(w,e1)=>{const e=e1&&e1.sol;const sets=easyLiftWk(w)?2:(w>=ACADEMY_W
      Squat, deadlift        3 × 5 at ~80%, two reps always left
      Accessories            3 sets in the 8–20 range, last set to failure
    Volume by week (vol7): "ramp" Weeks 5–6 (one set fewer, nothing to
-   failure — a new exercise list in a deficit), "full" Weeks 7–10, "lite"
-   the mock and arrival weeks and the first two academy weeks (about two-
+   failure — a new exercise list in a deficit), "full" Weeks 7–11, "lite"
+   Week 12 and the first two academy weeks (about two-
    thirds, nothing to failure), "acad" the rest of the academy (3 sets). */
 const LIFT7={bench:[4,6,.775],ohp:[4,6,.775],squat:[3,5,.80],dl:[3,5,.80]};
 const vol7=w=>isTaperWk(w)||(w>=ACADEMY_WK&&w<ACADEMY_WK+2)?"lite":w<=6?"ramp":w>=ACADEMY_WK?"acad":"full";
@@ -2169,7 +2169,7 @@ function acad9(week,dow,ctx,out,primer){
   if(sat&&cal.sat==="class")return fin({label:"Class Day",offMsg:"Class today. Nothing after it."});
   if(!am.length&&!pl.length)return fin({label:dow===5?"Day Off":label,offMsg:dow===5?"Day off. Walk if you like.":isPT?"Nothing after PT tonight.":"Nothing tonight. This is part of the plan."});
   const early=isMax&&week===19?"If Thursday's PT was 8/10 or harder, do these two maxes first thing on Saturday instead, and make the deadlift 2 × 5 with no knee raises.":null;
-  return fin({label:(sat?"Saturday · ":dG>=0&&dG<=12?T:"")+label,am,pm:pl,msg:early});
+  return fin({label:(!sat&&dG>=0&&dG<=12?T:"")+label,am,pm:pl,msg:early});
 }
 
 /* ── THE WEEK BEFORE AN ASSESSMENT (not the final) ────────────────────────
@@ -3061,7 +3061,11 @@ function moveTicks(b,have,rec,done){
     if(!done[key(x)])return;
     let j=Z.findIndex((z,n)=>!used.has(n)&&z.id===x.id&&z.s===x.s);
     if(j<0)j=Z.findIndex((z,n)=>!used.has(n)&&z.id===x.id);
-    if(j<0&&swap)j=Z.findIndex((z,n)=>!used.has(n)&&z.s===x.s&&!A.some(a=>a.id===z.id));
+    if(j<0&&swap){
+      const open=(z,n)=>!used.has(n)&&!A.some(a=>a.id===z.id);
+      j=Z.findIndex((z,n)=>open(z,n)&&RUNIDS.includes(z.id));       // swapped back: the ride becomes the run
+      if(j<0)j=Z.findIndex((z,n)=>open(z,n)&&z.s===x.s&&z.id!=="primer");
+    }
     if(j>=0){used.add(j);on.push(key(Z[j]));}
   });
   const o={...done};A.forEach(x=>{delete o[key(x)];});on.forEach(k=>{o[k]=true;});
@@ -4511,7 +4515,7 @@ function App(){
                         <span className="meter-l">ACADEMY RUNNING</span>
                         <span className="meter-v">{ws.acad} min</span>
                       </div>
-                      <div className="fine" style={{marginTop:6}}>{acadNow!=null?<>Logged so far this week: <strong style={{color:"var(--tx-2)"}}>{acadNow} min</strong>. </>:null}Expected {ap.acadExp} min: {ptOf9(week,ctx).length} PT session{ptOf9(week,ctx).length===1?"":"s"} at {ap.per} min, {Object.keys(acadLogged).filter(w=>+w<week&&ptOf9(+w,ctx).length>0).length>=3?"the highest you logged in your last three PT weeks":`the planning number until three PT weeks are logged`}. Ceiling this week: <strong style={{color:"var(--tx-2)"}}>{runCeil(week)!=null?`${runCeil(week)} min`:"set by the plan"}</strong>. Your own: {ap.own||ap.easy?`${ap.own} min${ap.easy?` + ${ap.easy} min easy`:""}`:ws.own>0?`${ws.own} min, written day by day`:"none this week, the bike carries it"}.</div>
+                      <div className="fine" style={{marginTop:6}}>{acadNow!=null?<>Logged so far this week: <strong style={{color:"var(--tx-2)"}}>{acadNow} min</strong>. </>:null}Expected {ap.acadExp} min: {ptOf9(week,ctx).length} PT session{ptOf9(week,ctx).length===1?"":"s"} at {ap.per} min, {Object.keys(acadLogged).filter(w=>+w<week&&ptOf9(+w,ctx).length>0).length>=3?"the highest you logged in your last three PT weeks":`the planning number until three PT weeks are logged`}. Ceiling this week: <strong style={{color:"var(--tx-2)"}}>{runCeil(week)!=null?`${runCeil(week)} min`:"set by the plan"}</strong>. Your own: {(ap.own||ap.easy)&&ws.own===0?`none for now (the plan had ${ap.own+(ap.easy||0)} min); your shin report took it off`:ap.own||ap.easy?`${ap.own} min${ap.easy?` + ${ap.easy} min easy`:""}`:ws.own>0?`${ws.own} min, written day by day`:"none this week, the bike carries it"}.</div>
                     </div>
                   )}
                   {(()=>{
@@ -4630,7 +4634,7 @@ function App(){
               {daysToAcademy>0?<><strong style={{color:"var(--tx)"}}>{daysToAcademy} days out.</strong> </>:null}
               The entrance test is behind you. The job now is to <strong style={{color:"var(--tx)"}}>hold every standard with real buffer for six months</strong> — the state requires the 30th percentile be maintained until completion, with a final fitness assessment and an obstacle course to graduate — and to arrive with shins that survive formation runs and drill in boots.<br/><br/>
               <strong style={{color:"var(--tx)"}}>Where you stand ({ENTRY_TEST.date}).</strong> Push-ups <strong style={{color:"var(--tx)"}}>{ENTRY_TEST.pu}</strong> and sit-ups <strong style={{color:"var(--tx)"}}>{ENTRY_TEST.su}</strong> — both stopped at the standard (a pass/fail test ends an event once you reach the number), so your real maxes are the ones you log. 300 m <strong style={{color:"var(--tx)"}}>{ENTRY_TEST.t300} s</strong> — already under the 56.0 goal. 1.5 mile <strong style={{color:"var(--tx)"}}>{ENTRY_TEST.run15}</strong> — 4 s inside the 13:16 standard, and the event with the thinnest margin. That is where the two hard bike sessions, the goal-pace running and the bodyweight go.
-              {(latest("pushups")!=null||latest("situps")!=null||latest("run15"))&&<><br/><br/><strong style={{color:"var(--ok)"}}>Latest logged:</strong> {latest("pushups")!=null&&<>PU <strong style={{color:"var(--tx)"}}>{latest("pushups")}</strong> · </>}{latest("situps")!=null&&<>SU <strong style={{color:"var(--tx)"}}>{latest("situps")}</strong> · </>}{latest("run15")&&<>1.5 mi <strong style={{color:"var(--tx)"}}>{latest("run15")}</strong> · </>}{latest("t300")&&<>300 m <strong style={{color:"var(--tx)"}}>{latest("t300")}</strong></>}</>}
+              {(latest("pushups")!=null||latest("situps")!=null||latest("run15"))&&<><br/><br/><strong style={{color:"var(--ok)"}}>Latest logged:</strong> {[["PU",latest("pushups")],["SU",latest("situps")],["1.5 mi",latest("run15")||null],["300 m",latest("t300")||null]].filter(x=>x[1]!=null).map((x,i)=><React.Fragment key={x[0]}>{i?" · ":""}{x[0]} <strong style={{color:"var(--tx)"}}>{x[1]}</strong></React.Fragment>)}</>}
             </div>
           </Fold>
           <Fold id="f8" f={F} sum={EVENTS.map(e=>e.pass).join(" · ")} title={<>MPOETC STANDARDS · MALE 18–29</>}>

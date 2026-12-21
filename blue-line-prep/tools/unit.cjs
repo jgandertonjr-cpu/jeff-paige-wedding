@@ -173,7 +173,8 @@ const harness=`
   ok("a removed item: the others keep their ticks",on(moveTicks("x",A,{am:[],pm:[{id:"bench"},{id:"chin"}],_sub:null},{"x-am-1":true,"x-pm-1":true,"y-am-0":true}))==="x-pm-0,y-am-0");
   ok("an item that changes list keeps its tick",on(moveTicks("x",A,{am:[{id:"bench"}],pm:[{id:"suIso"}],_sub:null},{"x-pm-1":true}))==="x-am-0");
   ok("a new exercise in an old slot is not ticked",on(moveTicks("x",A,{am:[{id:"primer"},{id:"quality"}],pm:A.pm,_sub:null},{"x-am-0":true,"x-am-1":true}))==="x-am-0");
-  ok("a swapped run stays ticked as the ride",on(moveTicks("x",A,{am:[{id:"z2"}],pm:A.pm,_sub:"bike"},{"x-am-1":true}))==="x-am-0");}
+  ok("a swapped run stays ticked as the ride",on(moveTicks("x",A,{am:[{id:"z2"}],pm:A.pm,_sub:"bike"},{"x-am-1":true}))==="x-am-0");
+  ok("swapped back, the tick returns to the run, not the primer",on(moveTicks("x",{am:[{id:"z2"}],pm:A.pm,_sub:"bike"},A,{"x-am-0":true}))==="x-am-1");}
   // the last month
   {const lbl=(w,d,c)=>day(w,d,c).label;
   ok("mock PFT on Sat 8 May, final on Fri 28 May",day(30,5).mock&&/FINAL ASSESSMENT/.test(lbl(33,4)),lbl(30,5));
