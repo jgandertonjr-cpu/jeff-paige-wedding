@@ -11,7 +11,7 @@ Inputs for this dump: push-up max 30, sit-up max 37, 1.5 mile 13:12, every lift 
 | Week 1 | Mon 12 Oct 2026 |
 | v7 starts (`V7_FROM`) | Week 5 = 2026-11-09 |
 | Time trials (`TT_WKS`) | Weeks 5, 8 (Saturdays) |
-| Mock PFT | Week 11 Tue = 2026-12-22 |
+| Mock PFT | Sat 8 May (the 22 Dec mock was dropped on 21 Dec) |
 | Academy starts (`ACADEMY_WK`) | Week 13 = 2027-01-04 |
 | Light running weeks (`DELOADS`) | 6, 16, 20, 24, 28 |
 | Final assessment default | 2027-05-28 |
@@ -33,7 +33,7 @@ Running minutes are minutes of actual running. "Acad" is the planning assumption
 | 8 | 2026-11-30 | A | 57 | 0 | 57 | 4 | 130 | 4 | 2 | 2 | 70 |
 | 9 | 2026-12-07 | A | 62 | 0 | 62 | 4 | 155 | 4 | 3 | 3 | 80 |
 | 10 | 2026-12-14 | A | 66 | 0 | 66 | 4 | 165 | 4 | 2 | 2 | 80 |
-| 11 | 2026-12-21 | B | 58 | 0 | 58 | 4 | 85 | 2 | 1 | 1 | 30 |
+| 11 | 2026-12-21 | B | 53 | 0 | 53 | 3 | 150 | 4 | 2 | 2 | 30 |
 | 12 | 2026-12-28 | B | 60 | 0 | 60 | 4 | 115 | 3 | 1 | 1 | 30 |
 | 13 | 2027-01-04 | C | 0 | 60 | 60 | 0 | 30 | 3 | 0 | 0 | 0 |
 | 14 | 2027-01-11 | C | 0 | 60 | 60 | 0 | 30 | 3 | 0 | 0 | 0 |
@@ -69,7 +69,7 @@ Running minutes are minutes of actual running. "Acad" is the planning assumption
 | 8 | 57 | 4 | 22 | 13 |
 | 9 | 62 | 4 | 24 | 12 |
 | 10 | 66 | 4 | 25 | 14 |
-| 11 | 58 | 4 | 22 | 14 |
+| 11 | 53 | 3 | 20 | 14 |
 | 12 | 60 | 4 | 26 | 0 |
 
 ## Academy run caps (`RUN_CEIL`, academy + own)
@@ -520,44 +520,59 @@ Own run 66 min · academy 0 · bike/row 165 · run days 4 · lift days 4
 
 ### Week 11 · 2026-12-21 · phase B
 
-Own run 58 min · academy 0 · bike/row 85 · run days 4 · lift days 2
+Own run 53 min · academy 0 · bike/row 150 · run days 3 · lift days 4
 
-- **Mon 2026-12-21 — Easy Day Before The Mock** (impact)
+- **Mon 2026-12-21 — Goal-Pace Run + Sit-Ups + Upper A** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Easy Run [6 run-min] — 6 min easy jog with 3 relaxed strides at the end. Nothing else today — no pressing, no push-ups, no sit-ups.
-- **Tue 2026-12-22 — MOCK PFT · Full Test Order** (impact)
-  - first: TEST DAY — Warm-Up Protocol — ~25 min warm-up (8–10 min easy jog, drills, a few builds), finishing 6–15 min before the first event
-  - first: Sit-Ups — 60 s ALL OUT — Event 1 · 60 s ALL OUT, full test position · target 44 · log total + 15 s splits
-  - first: 300 m — FULL EFFORT [2 run-min] — Event 2 · 300 m FULL EFFORT, 5+ min after the sit-ups · through 200 m in ~36 s, then hold form · target 56 s or better
-  - first: Push-Ups — 60 s ALL OUT — Event 3 · 60 s ALL OUT, 5+ min after the 300 · target 37 · log total + 15 s splits
-  - first: 1.5-Mile Run [22 run-min] — Event 4 · 1.5 mi FULL EFFORT, 5+ min after the push-ups · outdoors, as the academy runs it · check your watch at the half-mile: aim for 4:16 (8:32/mile, the pace you've been training) · on pace at the mile? empty the tank · target 12:30 or better, stretch 12:15
-- **Wed 2026-12-23 — Recovery · Spin + Boots**
-  - then: Recovery Ride — 25 min easy spin · heart rate 113–134 · recovery, not training.
-  - then: Duty-Boot Walk — 30 min easy walk in duty boots, then keep them on for ~2–3 h — the bridge to Saturday's long day, so it is not a jump from nothing.
-- **Thu 2026-12-24 — Easy Run + Upper A + Light Lower** (impact)
+  - first: Goal-Pace Run [20 run-min] — 20 min run on a track or flat path: 5 min easy · 3 × 4 min, then 1 × 2 min, at 8:32/mile, walk 2 min after each (walking doesn't count) · 1 min easy
+  - then: Sit-Up Test-Pace Set — 2 sets × 30 s at 43 a minute (≈22 reps) · 60 s rest · FIRST, while you are fresh · full test form
+  - then: Bench Press — 4 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
+  - then: Pull-Ups / Chin-Ups — 4 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
+  - then: Incline Dumbbell Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
+  - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · 60–90 s rest · last set to failure
+  - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
+  - then: Push-Up Test-Pace Set — 2 sets × 45 s at 35 a minute (≈26 reps) · 90 s rest · rest only at the top, arms locked
+- **Tue 2026-12-22 — Threshold Bike + Lower A + Core**
+  - first: Peloton Power Zone Intervals — 50 min · 10 min warm-up · 2 × 15 min at Power Zone 4 (about 90–95% of FTP, effort 7/10 — hard but steady), 3 min easy between · easy to finish
+  - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Soleus Raise – Bent Knee — 4 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Tib Raises — Anterior Shin — 2 sets × 15–20 reps · 45 s rest · 3 s lowering
+  - then: Side Plank — 2 sets × 30 s · each side · 30 s rest
+  - then: Dead Bug — 2 sets × 8 reps · each side · slow, low back stays down
+  - then: Duty-Boot Walk — 30 min easy walk in duty boots, any time today, then keep them on for ~3 h — the bridge to Saturday's long day, so it is not a jump from nothing.
+- **Wed 2026-12-23 — Easy Run + Sit-Ups + Upper B** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Easy Run [8 run-min] — 8 min run on grass: 7 min easy jog, then 3 × 20 s relaxed strides, walk back between
+  - first: Easy Run [13 run-min] — 13 min run on grass or track: about 12 min easy jog, then 4 × 20 s fast-but-relaxed strides, walk back between (walking back doesn't count toward the 13)
   - first: Jump Prep · Pogos, Jacks, Burpees — 2 sets × 15 pogo hops · 2 sets × 20 jumping jacks · 60 s rest · count every jump as one rep (jacks as half) · stop on any shin pain
-  - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
-  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
-  - then: Incline Dumbbell Press — 2 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Dumbbell Lateral Raise — 2 sets × 12–20 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Lying Triceps Extension — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
-  - then: Soleus Raise – Bent Knee — 2 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
-  - then: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147 · spin the legs out
-- **Fri 2026-12-25 — Christmas · Nothing Required**
-  - first: Continuous Walk — Optional 20–40 min walk. That is the whole list.
-- **Sat 2026-12-26 — Easy Run + Full Day In Boots + Upper B** (impact)
+  - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · FIRST, before the lifting · aim for 12 or more full reps each
+  - then: Overhead Press — 4 sets × 6 reps @ 80 lb · 2–3 min rest · last set: as many clean reps as you can, stopping 1 short of failure (5–8 is the range) · log that set (weight, reps, reps left)
+  - then: Barbell Row — 4 sets × 8–12 reps · 60–90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip today · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
+  - then: Rear-Delt Raise — 3 sets × 15–20 reps · 60–90 s rest · last set to failure
+  - then: Curl — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
+  - then: Shrug — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
+  - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · after the pressing · LAST set: keep going to failure
+- **Thu 2026-12-24 — 4 × 4 Bike + Lower B + Knee Raises**
+  - first: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
+  - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Split Squat (front foot on a step) — 2 sets × 8 reps / leg · 60–90 s rest
+  - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering · add 5–10 lb when you get 3 × 12
+  - then: Hanging Knee Raise — 3 sets × 10–15 reps · 60 s rest
+- **Fri 2026-12-25 — Christmas · Easy Ride + Core, 40 Min**
+  - first: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147 · any time today, or leave it if the day is full
+  - first: Side Plank — 2 sets × 30 s · each side · 30 s rest
+  - first: Dead Bug — 2 sets × 8 reps · each side · slow, low back stays down
+- **Sat 2026-12-26 — Easy Run + Full Day In Boots + Upper C** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Long Run [20 run-min] — 20 min easy on grass or the TrueForm — NOT the road: four days after a max 1.5 and on the same day as six hours in boots, the surface is the one load you can take out
+  - first: Long Run [20 run-min] — 20 min easy on grass or the TrueForm — NOT the road: it is the same day as six hours in boots, and the surface is the one load you can take out
   - first: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147 · straight off the run
   - first: Duty-Boot Walk — LONG DAY IN BOOTS — the rehearsal: wear them INSTEAD of your normal shoes for ~6 h after the run (standing, errands, 10 min marching at ~120 steps/min, stairs). It is here, not on Jan 2, so a sore spot has a week to settle.
-  - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set this week · log the last set
-  - then: Barbell Row — 3 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Rear-Delt Raise — 2 sets × 15–20 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Curl — 2 sets × 8–12 reps · 60–90 s rest · leave 2 reps in every set
-  - then: Shrug — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
+  - then: Dumbbell Shoulder Press — 3 sets × 8–12 reps · 60–90 s rest · last set to failure
+  - then: DB Row — 3 sets × 8–12 reps · 60–90 s rest · last set to failure · per arm
+  - then: Dumbbell Lateral Raise — 4 sets × 12–20 reps · 60–90 s rest · last set to failure
+  - then: Curl — 3 sets × 10–15 reps · 60–90 s rest · last set to failure · back and forth with the triceps
+  - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
+  - then: Loaded Carry — 3 sets × 40 m · 60 s rest · heaviest dumbbells you can hold without your grip opening
 - **Sun 2026-12-27 — Rest + Checks**
   - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab

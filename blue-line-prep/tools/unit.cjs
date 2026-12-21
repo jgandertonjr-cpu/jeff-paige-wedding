@@ -25,7 +25,7 @@ const harness=`
     const[tot,days,longest,fast]=RUN_CAPS7[w];let t=0,dn=0,lg=0,fm=0;
     for(let d=0;d<7;d++){const p=buildDay(w,d,null,base);let dm=0;[...p.am,...p.pm].forEach(x=>{if(RUNIDS.includes(x.id)){dm+=x.rm||0;if((x.rm||0)>lg)lg=x.rm;}});
       if(dm){dn++;t+=dm;}
-      [...p.am,...p.pm].forEach(x=>{if(x.id==="quality"){const g=GP_REPS[w],gx=GP_EXTRA[w];fm+=g?g[0]*g[1]+(gx?gx[0]*gx[1]:0):0;}if(x.id==="check15")fm+=13;if(x.id==="ttRun")fm+=13;if(x.id==="t300")fm+=1;});}
+      [...p.am,...p.pm].forEach(x=>{if(x.id==="quality"){const g=w===11?[3,4]:GP_REPS[w],gx=w===11?[1,2]:GP_EXTRA[w];fm+=g?g[0]*g[1]+(gx?gx[0]*gx[1]:0):0;}if(x.id==="check15")fm+=13;if(x.id==="ttRun")fm+=13;if(x.id==="t300")fm+=1;});}
     ok("W"+w+" total "+t+" = cap "+tot,t===tot);ok("W"+w+" run days "+dn+" = "+days,dn===days);ok("W"+w+" longest "+lg+" ≤ "+longest,lg<=longest);ok("W"+w+" fast "+fm+" ≤ "+fast,fm<=fast);
   }
   // longest-run rule: no single run >10% longer than the longest of the previous 30 days (Weeks 5–12, default plan)
@@ -33,8 +33,8 @@ const harness=`
   let worst=0;runs.filter(r=>r.w>=5).forEach(r=>{const prev=runs.filter(q=>q.t<r.t&&q.t>=r.t-30).map(q=>q.dm);const mx=Math.max(...prev);const ratio=r.dm/mx;if(ratio>worst)worst=ratio;if(ratio>1.12)out.push("FAIL long-run spike W"+r.w+" d"+r.d+" "+r.dm+" vs "+mx);});
   ok("no run more than ~10% longer than the longest of the prior 30 days",worst<=1.12,"worst ratio "+worst.toFixed(3));
   // a shin flag (trend>0) removes fast running, time trials and jumps in Weeks 5–10
-  let bad=0;for(let w=5;w<=10;w++)for(let d=0;d<7;d++){const p=buildDay(w,d,null,{...base,trend:1});[...p.am,...p.pm].forEach(x=>{if(["quality","check15","pogo"].includes(x.id))bad++;});}
-  ok("shin flag removes goal-pace reps, time trials and jumps (Weeks 5–10)",bad===0,"left "+bad);
+  let bad=0;for(let w=5;w<=11;w++)for(let d=0;d<7;d++){const p=buildDay(w,d,null,{...base,trend:1});[...p.am,...p.pm].forEach(x=>{if(["quality","check15","pogo"].includes(x.id))bad++;});}
+  ok("shin flag removes goal-pace reps, time trials and jumps (Weeks 5–11)",bad===0,"left "+bad);
   // ... and takes own running out in the academy
   let own=0;for(let w=15;w<=29;w++)for(let d=0;d<7;d++){const p=buildDay(w,d,null,{...base,trend:1});[...p.am,...p.pm].forEach(x=>{if(RUNIDS.includes(x.id))own+=x.rm||0;});}
   ok("shin flag removes own running in the academy",own===0,"left "+own);
@@ -52,8 +52,16 @@ const harness=`
   const sick={...base,today:new Date(2026,11,7),status:{"8-5":"skipped","9-0":"sick","9-1":"sick","9-2":"sick","9-3":"sick"}};
   const s9=buildDay(9,5,null,sick);
   ok("first week back after 4 sick days → no time trial, relabelled",!s9.am.some(x=>x.id==="check15")&&/First Week Back/.test(s9.label),s9.label);
+  // 21 Dec 2026: no mock in Week 11 — full training, sit-ups twice and first, core three times
+  const W11=[0,1,2,3,4,5].map(d=>buildDay(11,d,null,base)), has=(p,L)=>[...p.am,...p.pm].some(x=>L.includes(x.id));
+  ok("Week 11 has no mock, max or time trial",!W11.some(p=>p.mock||has(p,["testday","t300","ttRun","check15","suAmrap","puAmrap"])));
+  ok("Week 11 sit-ups twice, first in the second list",[0,2].every(d=>SU_IDS.includes(W11[d].pm[0].id)));
+  ok("Week 11 core on Tue, Thu, Fri",[1,3,4].every(d=>has(W11[d],["sidePlank","deadbug","kneeRaise"])));
+  const m11=(st,d)=>buildDay(11,d,null,{...base,today:new Date(2026,11,21),status:st});
+  ok("Week 11 missed Monday → bench on Tuesday, no mock",has(m11({"11-0":"skipped"},1),["bench"])&&!m11({"11-1":"skipped"},2).mock);
+  ok("Week 11 missed Wednesday → overhead press on Saturday",has(m11({"11-2":"skipped"},5),["ohp"]));
   // lift log classification: Week 6 logs now count; taper logs do not; Week 4 unchanged
-  ok("Week 6 lift log counts",isEasyLog({week:6})===false);ok("Week 11 lift log is easy",isEasyLog({week:11})===true);ok("Week 4 lift log counts",isEasyLog({week:4})===false);
+  ok("Week 6 lift log counts",isEasyLog({week:6})===false);ok("Week 11 lift log counts",isEasyLog({week:11})===false);ok("Week 12 lift log is easy",isEasyLog({week:12})===true);ok("Week 4 lift log counts",isEasyLog({week:4})===false);
   // every day of every week builds and every item has a library entry, for 1–5 PT days
   let miss=0;for(const pt of [[1,3],[0,2,4],[2],[0,1,2,3],[0,1,2,3,4],[0,1]])for(let w=13;w<=35;w++)for(let d=0;d<7;d++){const p=buildDay(w,d,null,{...base,ptDays:pt});[...p.am,...p.pm].forEach(x=>{if(!LIBS[x.id])miss++;});}
   ok("academy weeks build for every PT-day pattern",miss===0);
