@@ -112,7 +112,7 @@ const harness=`
     ok(nm+" test: no sit-ups or push-ups the day after",!L.some(x=>x.n===-1&&hasAny(x.p,[...SU_IDS,...PU_IDS])));
   }
   // sit-ups
-  {let low=[],over=[];for(let sm=30;sm<=48;sm++)for(let w=12;w<=29;w++){if(w===16||w===21)continue;const x=su9(w,sm,MAX_FRI.includes(w));if(x.reps>suCeil9(w))over.push(w+":"+sm+"="+x.reps);if(!x.c&&x.n<2)low.push(w);}
+  {let low=[],over=[];for(let sm=30;sm<=48;sm++)for(let w=12;w<=29;w++){if(w===16||w===21)continue;const x=su9(w,sm,MAX_FRI.includes(w)||w===MAX_MON);if(x.reps>suCeil9(w))over.push(w+":"+sm+"="+x.reps);if(!x.c&&x.n<2&&w!==MAX_MON)low.push(w);}
   ok("own sit-ups under the weekly ceiling for every max from 30 to 48",over.length===0,over.slice(0,6).join(" "));ok("two or three paced sets always stay",low.length===0);
   const line=(w,d,sm)=>(items(day(w,d,{...c0,suMax:sm})).find(x=>x.id==="suIso")||{}).sr;
   ok("the paced sit-up line follows his max (30, 37, 44)",new Set([30,37,44].map(m=>line(19,1,m))).size===3,line(19,1,37));
@@ -165,16 +165,81 @@ const harness=`
   const T={week:17,dow:5},k="17-5",ri=bl[k].am.findIndex(x=>RUNIDS.includes(x.id)),pain={pmPain:{[k]:4}};
   ok("pain before the run removes it today",trendFor(H(pain),17,5,T)>0);
   ok("pain after the run is ticked waits until tomorrow",ri>=0&&trendFor(H({...pain,done:{[k+"-am-"+ri]:true}}),17,5,T)===0&&trendFor(H({...pain,done:{[k+"-am-"+ri]:true}}),17,6,T)>0);
-  ok("a warning sign counts today either way",trendFor(H({...pain,done:{[k+"-am-"+ri]:true},flags:{[k+"-f2"]:true}}),17,5,T)>0);
+  ok("a warning sign after the run is ticked keeps the run on record, and counts tomorrow",trendFor(H({...pain,done:{[k+"-am-"+ri]:true},flags:{[k+"-f2"]:true}}),17,5,T)===0&&trendFor(H({...pain,done:{[k+"-am-"+ri]:true},flags:{[k+"-f2"]:true}}),17,6,T)>0);
+  const T2={week:30,dow:5};bl["30-5"]=JSON.parse(JSON.stringify(day(30,5)));const i3=bl["30-5"].am.findIndex(x=>x.id==="t300"),ir=bl["30-5"].am.findIndex(x=>x.id==="ttRun"),pn={pmPain:{"30-5":4}};
+  ok("mock: pain after the 300 still takes the 1.5 mile out; after both, tomorrow",trendFor(H({...pn,done:{["30-5-am-"+i3]:true}}),30,5,T2)>0&&trendFor(H({...pn,done:{["30-5-am-"+i3]:true,["30-5-am-"+ir]:true}}),30,5,T2)===0);
+  ok("a flag covers the same weekday a week later (his run is weekly)",trendFor(H(pain),18,5,T)>0&&trendFor(H(pain),18,6,T)===0&&trendFor(H({pmPain:{"10-5":4}}),11,5,T)===0);
+  /* simulate: pain on the day of each own run, then build his next run days */
+  {const bad=[];const all={};for(let w=11;w<=33;w++)for(let d=0;d<7;d++)all[w+"-"+d]=JSON.parse(JSON.stringify(day(w,d)));
+  const runDays=Object.keys(all).filter(q=>runM(all[q])>0).map(q=>q.split("-").map(Number)).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+  runDays.filter(([w])=>w>=13).forEach(([w,d],ix)=>{const q=w+"-"+d,nx=runDays[runDays.findIndex(r=>r[0]===w&&r[1]===d)+1];if(!nx)return;
+    const HH=H({built:all,pmPain:{[q]:6}}),t0=dateOf(nx[0],nx[1]),c={...c0,today:t0,trend:trendFor(HH,nx[0],nx[1],{week:nx[0],dow:nx[1]}),...runHistory9(HH,t0)};
+    const p=day(nx[0],nx[1],c);if(hasAny(p,["quality","ttRun","t300","speedEnd"]))bad.push(q+"→"+nx.join("-")+" "+p.label);});
+  ok("shin pain on any own-run day: his next run is off or easy, never fast",bad.length===0,bad.join(" | "));}
   ok("a flag ages out for a day more than a week later",trendFor(H(pain),19,1,T)===0);}
   // ticks follow the exercises
   {const A={am:[{id:"primer"},{id:"easyRun"}],pm:[{id:"suIso"},{id:"bench"},{id:"chin"}],_sub:null},on=k=>Object.keys(k).filter(x=>k[x]).sort().join();
   ok("same list → ticks untouched",moveTicks("x",A,JSON.parse(JSON.stringify(A)),{"x-am-0":true})===null);
   ok("a removed item: the others keep their ticks",on(moveTicks("x",A,{am:[],pm:[{id:"bench"},{id:"chin"}],_sub:null},{"x-am-1":true,"x-pm-1":true,"y-am-0":true}))==="x-pm-0,y-am-0");
   ok("an item that changes list keeps its tick",on(moveTicks("x",A,{am:[{id:"bench"}],pm:[{id:"suIso"}],_sub:null},{"x-pm-1":true}))==="x-am-0");
-  ok("a new exercise in an old slot is not ticked",on(moveTicks("x",A,{am:[{id:"primer"},{id:"quality"}],pm:A.pm,_sub:null},{"x-am-0":true,"x-am-1":true}))==="x-am-0");
+  ok("a run that turns into another kind of run stays ticked",on(moveTicks("x",A,{am:[{id:"primer"},{id:"quality"}],pm:A.pm,_sub:null},{"x-am-0":true,"x-am-1":true}))==="x-am-0,x-am-1");
+  ok("a new exercise in an old slot is not ticked",on(moveTicks("x",A,{am:A.am,pm:[{id:"suIso"},{id:"ohp"},{id:"chin"}],_sub:null},{"x-pm-1":true}))==="");
+  ok("only the primer ticked, then a swap: the ride is not ticked",on(moveTicks("x",A,{am:[{id:"z2"}],pm:A.pm,_sub:"bike"},{"x-am-0":true}))==="");
+  {let lost=[];for(let w=11;w<=33;w++)for(let d=0;d<7;d++)for(const sub of ["bike","row","walk"]){const p={...day(w,d),_sub:null},q={...day(w,d,{...c0,sub}),_sub:sub};const L=[...p.am.map((x,i)=>["am",i,x.id]),...p.pm.map((x,i)=>["pm",i,x.id])].filter(x=>RUNIDS.includes(x[2]));if(!L.length)continue;const z=L[L.length-1],key="k-"+z[0]+"-"+z[1];
+    const a=moveTicks("k",p,q,{[key]:true})||{[key]:true},b=moveTicks("k",q,p,a)||a;if(on(b)!==key)lost.push(w+"-"+d+sub);}
+  ok("swap on, then off: the run's tick comes back, Weeks 11–33",lost.length===0,lost.slice(0,6).join(" "));}
   ok("a swapped run stays ticked as the ride",on(moveTicks("x",A,{am:[{id:"z2"}],pm:A.pm,_sub:"bike"},{"x-am-1":true}))==="x-am-0");
   ok("swapped back, the tick returns to the run, not the primer",on(moveTicks("x",{am:[{id:"z2"}],pm:A.pm,_sub:"bike"},A,{"x-am-0":true}))==="x-am-1");}
+  // ── what the six reviewers found (21 Dec) ──
+  {const c=(o)=>({...c0,...o});
+  // the cap counts what PT has really run this week
+  const L={};for(let w=14;w<=18;w++)L[w]={run:calOf(w).pt.length*30,per:30,days:calOf(w).pt.length};
+  const P=(w,run,days)=>academyWeeks9({logged:{...L,...(w>19?Object.fromEntries([19,20,21,22,23,24,25,26,27,28].filter(x=>x<w&&calOf(x).pt.length).map(x=>[x,{run:calOf(x).pt.length*30,per:30,days:calOf(x).pt.length}])):{}),[w]:{run,per:run/days,days}},ownPre:OWN,nowW:w});
+  const bad=[];[[17,85,2],[19,90,2],[22,100,2],[23,90,1],[27,110,2],[29,110,2],[19,45,1]].forEach(([w,r,n])=>{const x=P(w,r,n)[w];if(x.total>ceil9(w)&&x.own+x.easy>0)bad.push(w+": "+r+"+"+x.own+">"+ceil9(w));});
+  ok("PT that ran long this week takes his own run out",bad.length===0,bad.join(" | "));
+  ok("no 14 min trial with less than 14 min of room",P(27,98,2)[27].own===0,P(27,98,2)[27].own+"");
+  ok("a log with no running minutes does not teach the app that PT has none",acadLoggedOf({"17-0":[{type:"Defensive tactics",run:0}],"17-2":[{type:"PT / calisthenics",run:null}]})[17]===undefined);
+  const bh={};for(let w=17;w<=22;w++)for(let d=0;d<7;d++)bh[w+"-"+d]=JSON.parse(JSON.stringify(day(w,d,c({acadPlan:{},trend:1}))));
+  ok("unlogged PT counts as 20 min in the longest run",runHistory9({built:bh,status:{},acad:{}},dateOf(22,5)).longest===20,JSON.stringify(runHistory9({built:bh,status:{},acad:{}},dateOf(22,5))));
+  // sick before the mock, before a test, before the final
+  const sk=(w,d,st)=>day(w,d,c({today:dateOf(w,d),status:st}));
+  const m=sk(30,5,{"29-4":"sick","29-5":"sick"});ok("two sick days before the mock: one easy run, no mock",!m.mock&&/First Week Back/.test(m.label)&&items(m).filter(x=>RUNIDS.includes(x.id)).length===1&&!hasAny(m,["testday","t300","ttRun"]),m.label);
+  const rh=sk(32,3,{"31-5":"sick","31-6":"sick"});ok("… and the rehearsal keeps one easy run",items(rh).filter(x=>RUNIDS.includes(x.id)).length===1&&runM(rh)<=9,runM(rh)+"");
+  ok("a test day and the final carry no re-entry note",!sk(17,0,{"16-3":"sick","16-4":"sick"}).adjust&&!sk(33,4,{"32-5":"sick","32-6":"sick"}).adjust);
+  const t1=sk(33,3,{"33-1":"sick","33-2":"sick"});ok("the day before the final never turns into a run",runM(t1)<=1,t1.label+" "+runM(t1));
+  const more=[];for(let w=13;w<=33;w++)for(let d=0;d<6;d++){const a=runM(day(w,d)),st={},x=dayOf(new Date(+dateOf(w,d)-864e5*2+432e5)),y=dayOf(new Date(+dateOf(w,d)-864e5+432e5));st[x.w+"-"+x.d]="sick";st[y.w+"-"+y.d]="sick";const p=sk(w,d,st);if(runM(p)>a)more.push(w+"-"+d+" "+a+"→"+runM(p));
+    if(/Hard/.test(p.label)&&!hasAny(p,["pz"]))more.push(w+"-"+d+" "+p.label);if(/later week/.test(JSON.stringify(p)))more.push(w+"-"+d+" later week");}
+  ok("coming back from sick never adds running or keeps a hard-ride title",more.length===0,more.slice(0,6).join(" | "));
+  // hard PT, second ride, three PT days
+  const s2=day(19,5,c({mock15:775,acadHardWk:{19:2}}));ok("all PT hard: the second ride is easy too",!hasAny(s2,["pz"])&&!/Hard/.test(s2.label),s2.label);
+  const e3={19:[0,2,3],23:[0,2,3]};ok("three PT days: one hard ride on Saturday, not two",[19,23].every(w=>items(day(w,5,c({mock15:790,last15:790,acadPT:e3}))).filter(x=>x.id==="pz").length<=1));
+  // hard days never back to back, swaps included
+  const hb=[];for(let w=13;w<=33;w++)for(let d=1;d<6;d++)if(hasAny(day(w,d-1),["pz"])&&(hasAny(day(w,d),["pz","quality"])||hasAny(day(w,d,c({sub:"bike"})),["pz"])))if(!(w===33&&d===1))hb.push(w+"-"+d);ok("no hard ride or fast run the day after a hard ride, swapped or not (the short T−4 and T−3 sharpeners aside)",hb.length===0,hb.join(" "));
+  // ladder
+  const ld=[];for(let r=1;r<=8;r++)for(let w=13;w<=33;w++){let prev=false;for(let d=0;d<7;d++){const p=day(w,d,c({rtr:r})),q=runM(p),a=runM(day(w,d));if(q>Math.max(a,4))ld.push(r+": "+w+"-"+d+" "+a+"→"+q);if(q&&prev)ld.push(r+": "+w+"-"+d+" back to back");prev=q>0;}}
+  ok("the ladder never runs him longer than the plan, or on two days running",ld.length===0,ld.slice(0,6).join(" | "));
+  ok("no ladder run the day before the mock or the final",runM(day(30,4,c({rtr:8})))===0&&runM(day(33,3,c({rtr:8})))===0);
+  // shin flag: no impact left anywhere
+  const im=[];[[22,5],[31,5]].forEach(([w,d])=>{for(const o of [{trend:1},{rtr:3}]){const x=items(day(w,d,c(o))).find(x=>x.id==="obRun");if(!x||!/no jumps/.test(x.sr))im.push(w+"-"+d);}});
+  [0,1,2,3,4,5].forEach(d=>{const p=day(12,d,c({trend:1}));if(/jumping jacks ·|step-back burpees ·|relaxed strides|on the road/.test(p.label+JSON.stringify(items(p).map(x=>x.sr))))im.push("12-"+d);});
+  ok("shin flag: obstacle practice at a walk, Week 12 without jacks, strides or the road run",im.length===0,im.join(" "));
+  const w12=day(12,5,c({trend:1}));ok("shin flag: Sat 2 Jan is a ride",runM(w12)===0&&hasAny(w12,["z2"]));
+  // back after a gap, last month
+  const g=[[30,5],[32,3],[33,1],[33,2],[33,3]].filter(([w,d])=>{const p=day(w,d,c({today:dateOf(w,d),comeback:8,backDays:20,backShin:true}));return hasAny(p,["t300","ttRun","quality","speedEnd","strides"])||runM(p)>8;});ok("back after a shin gap: no fast running in the last month",g.length===0,JSON.stringify(g));
+  const tb=day(27,5,c({today:dateOf(27,5),comeback:11,backDays:21}));ok("back after 14+ days: 17 Apr is easy and no longer than the last run",hasAny(tb,["easyRun"])&&runM(tb)===11,runM(tb)+"");
+  const ts=day(27,5,c({today:dateOf(27,5),comeback:20,backDays:10,backShin:true}));ok("a shin gap drops the 17 Apr trial",!hasAny(ts,["ttRun"]));
+  ok("Wed+Thu+Fri PT: no own run on Saturday",[23,27].every(w=>{const a={[w]:[2,3,4]};return runM(day(w,5,c({acadPT:a,acadPlan:academyWeeks9({ownPre:OWN,ctx:{acadPT:a}})})))===0;}));
+  // the added max, sit-ups, back work
+  ok("Mon 18 Jan has both 60-second maxes and no other sit-ups or push-ups",["suAmrap","puAmrap"].every(x=>ids(day(15,0)).includes(x))&&!hasAny(day(15,0),["suIso","suLadder","puIso","puClust"]),day(15,0).label);
+  const mv=sk(15,3,{"15-0":"skipped"});ok("… missed, they move to Thursday",ids(mv).includes("suAmrap")&&!ids(mv).includes("puIso"));
+  ok("a missed Mon 3 May does not put near-limit work before the mock",(()=>{const p=sk(30,2,{"30-0":"skipped"});return !hasAny(p,[...SU_IDS,...PU_IDS])&&!/1 short of failure|to failure/.test(JSON.stringify(items(p)));})());
+  ok("no-class Fridays from Week 19 have a third back exercise",[19,22,23,24,25,27].every(w=>ids(day(w,4)).includes("chin")));
+  // moved finals: exactly one mock, 18 to 24 days out
+  const fin=[];for(let n=0;n<22;n++){const f=new Date(2027,4,24+n);if(f.getDay()%6===0||isoOf(f)>"2027-06-08"||n===4)continue;const iso=isoOf(f),cc=mk({T:[...TESTS.slice(0,2),{date:iso,label:"Academy FINAL assessment",d:parseISO(iso)}]});const mk1=[];for(let w=29;w<=35;w++)for(let d=0;d<7;d++){const p=day(w,d,cc);if(p.mock)mk1.push(daysBetween(dateOf(w,d),f));if(!p.rest&&!items(p).length&&!p.offMsg)fin.push(iso+" empty "+w+"-"+d);if(/· Core$/.test(p.label)&&!hasAny(p,CORE_IDS))fin.push(iso+" "+p.label);}if(mk1.length!==1||mk1[0]<16||mk1[0]>24)fin.push(iso+" mocks "+mk1);}
+  ok("a moved final has exactly one mock, 16 to 24 days before",fin.length===0,fin.slice(0,6).join(" | "));
+  // tests a week apart
+  const T3=[{date:"2027-02-01",d:parseISO("2027-02-01"),label:"a"},{date:"2027-02-08",d:parseISO("2027-02-08"),label:"b"},TESTS[2]];ok("no sit-ups or push-ups the day after a test, even with another a week later",!hasAny(day(17,1,mk({T:T3})),[...SU_IDS,...PU_IDS]));
+  ok("carbs add up with 4 or 5 PT days too",[4,5].every(n=>{const x=carbDays9(n);return Math.abs((n===5?6:n+1)*x.hi+x.sun+(5-n)*x.other)<=30;}));}
   // the last month
   {const lbl=(w,d,c)=>day(w,d,c).label;
   ok("mock PFT on Sat 8 May, final on Fri 28 May",day(30,5).mock&&/FINAL ASSESSMENT/.test(lbl(33,4)),lbl(30,5));
