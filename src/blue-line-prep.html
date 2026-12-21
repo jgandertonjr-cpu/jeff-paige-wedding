@@ -3929,7 +3929,7 @@ function App(){
      is what the academy does and the second is the evening. */
   const acd=isAcademy(week)&&!plan.rest, anyTime=acd&&plan.cls==="off"&&dow<5;
   const amName=acd&&plan.taper===0?"TEST":acd&&plan.cls==="pt"?"ACADEMY PT":plan.pm.length?"FIRST":"TODAY";
-  const pmName=acd&&dow<5&&!anyTime?"EVENING":plan.am.length?"THEN":"TODAY";
+  const pmName=acd&&/before noon/.test(plan.msg||"")?(plan.am.length?"THEN":"BEFORE NOON"):acd&&dow<5&&!anyTime?"EVENING":plan.am.length?"THEN":"TODAY";
   /* Three academy weeks in a row where every logged PT was 8/10 or harder. */
   const hard3=isAcademy(week)&&[0,1,2].every(i=>acadHardWk[week-i]===2);
 
@@ -4087,7 +4087,7 @@ function App(){
             </div>
           )}
 
-          {daysToTest!=null&&daysToTest>=0&&daysToTest<=21&&plan.taper==null&&(
+          {daysToTest!=null&&daysToTest>=(isV9(week)?8:0)&&daysToTest<=21&&plan.taper==null&&(
             <div>
               <Note>
                 <strong className="k" style={{color:"var(--test)"}}>{nextTest.label} in {daysToTest} days ({fmtDate(nextTest.d)}).</strong> The taper fires {nextTest.d>=dateOf(ACADEMY_WK,0)?`${ACAD_TAPER_WINDOW}`:`${TAPER_WINDOW}`} days out on its own. Until then, train as written — and no max effort of any event inside 10 days.
