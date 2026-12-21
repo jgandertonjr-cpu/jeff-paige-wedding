@@ -52,8 +52,8 @@ Running minutes are minutes of actual running. "Acad" is the planning assumption
 | 26 | 2027-04-05 | C | 40 | 0 | 40 | 2 | 40 | 3 | 2 | 2 | 2 | 0 |
 | 27 | 2027-04-12 | C | 20 | 60 | 80 | 1 | 40 | 3 | 2 | 2 | 2 | 0 |
 | 28 (light) | 2027-04-19 | C | 0 | 60 | 60 | 0 | 40 | 2 | 2 | 2 | 2 | 0 |
-| 29 | 2027-04-26 | C | 20 | 60 | 80 | 1 | 40 | 2 | 1 | 2 | 2 | 0 |
-| 30 | 2027-05-03 | C | 21 | 30 | 51 | 2 | 40 | 2 | 2 | 2 | 0 | 0 |
+| 29 | 2027-04-26 | C | 20 | 60 | 80 | 1 | 40 | 2 | 2 | 2 | 2 | 0 |
+| 30 | 2027-05-03 | C | 21 | 30 | 51 | 2 | 40 | 2 | 2 | 2 | 1 | 0 |
 | 31 | 2027-05-10 | C | 0 | 90 | 90 | 0 | 40 | 3 | 2 | 2 | 2 | 0 |
 | 32 | 2027-05-17 | C | 10 | 60 | 70 | 1 | 20 | 2 | 2 | 2 | 1 | 0 |
 | 33 | 2027-05-24 | C | 27 | 0 | 27 | 3 | 30 | 0 | 1 | 1 | 0 | 0 |
@@ -161,7 +161,7 @@ Own run 46 min · academy 0 · bike/row 61 · run days 3 · lift days 2
   - first: daily battery (v6)
   - first: Long Run [17 run-min] — 17 min continuous, easy · surface: first 5 min on asphalt, the rest on grass or track. Run the easy part to a metronome app set a little quicker than your normal steps (about 5–7% more steps a minute, e.g. 160 → 170).
 - **Sun 2026-11-08 — Rest + Checks**
-  - first: Posteromedial Tenderness Map — Weekly re-measure — compare against your baseline photo. An INCREASE in length is a flare trigger on its own.
+  - first: Shin Press Check — Weekly re-measure — compare against your baseline photo. An INCREASE in length is a flare trigger on its own.
   - first: Single-Leg Hop Screen — 10 hops per leg — must be pain-free
   - first: Calf Capacity Test — Single-leg heel raises to fatigue at 30/min, each leg — target 25–30+ and within 10% side to side by Dec 13. Update the Baseline Screen with the numbers.
 
@@ -219,7 +219,7 @@ Own run 47 min · academy 0 · bike/row 125 · run days 3 · lift days 4
   - first: 1.5-Mile Time Trial [19 run-min] — 19 min of running: warm up 10 min on the bike first (that keeps this run inside the single-run cap), then ~4 min easy jog with 3 strides, then a 1.5-mile TIME TRIAL outdoors on a track or flat measured course — even pace, first lap (400 m) no faster than 2:08, empty the tank over the last lap · jog a minute to finish. Target 12:55 or better. Log the time in Records: every goal pace updates from it.
   - first: Recovery Ride — 25 min easy spin after the time trial · heart rate under 134 · it clears the legs
 - **Sun 2026-11-15 — Full Rest**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 6 · 2026-11-16 · phase A · light running week
@@ -276,7 +276,7 @@ Own run 30 min · academy 0 · bike/row 110 · run days 3 · lift days 4
   - first: Long Run [12 run-min] — 12 min continuous, easy · surface: first 6 min on the road, the rest on grass or track · on the watch afterwards: under about 165 steps a minute, shorten the stride a touch next time
   - first: Peloton Zone 2 — 30 min easy on the bike or rower, straight off the run · heart rate 134–147 · the long aerobic session without the impact
 - **Sun 2026-11-22 — Rest + Checks**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
   - first: Calf Capacity Test — Single-leg heel raises to fatigue at 30 a minute, each leg — aim for 30+ and the two legs within 10% of each other. Put the numbers in the Baseline Screen on the Records tab.
 
@@ -336,7 +336,7 @@ Own run 52 min · academy 0 · bike/row 130 · run days 4 · lift days 4
   - first: Long Run [20 run-min] — 20 min continuous: 9 min easy on grass or track, then 11 min on the road — easy at first, and the last 6 min STEADY at ~10:00/mile (a typical formation-run pace: comfortably hard, not a race) · on the watch afterwards: under about 165 steps a minute, shorten the stride a touch next time
   - first: Peloton Zone 2 — 40 min easy on the bike or rower, straight off the run · heart rate 134–147 · the long aerobic session without the impact
 - **Sun 2026-11-29 — Full Rest**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 8 · 2026-11-30 · phase A
@@ -395,7 +395,7 @@ Own run 57 min · academy 0 · bike/row 130 · run days 4 · lift days 4
   - first: 1.5-Mile Time Trial [22 run-min] — 22 min of running: warm up 10 min on the bike first (that keeps this run inside the single-run cap), then ~4 min easy jog with 3 strides, then a 1.5-mile TIME TRIAL outdoors on a track or flat measured course — even pace, first lap (400 m) no faster than 2:05, empty the tank over the last lap · jog a minute to finish. Target 12:35 or better. Log the time in Records: every goal pace updates from it.
   - first: Recovery Ride — 25 min easy spin after the time trial · heart rate under 134 · it clears the legs
 - **Sun 2026-12-06 — Rest + Checks**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
   - first: Calf Capacity Test — Single-leg heel raises to fatigue at 30 a minute, each leg — aim for 30+ and the two legs within 10% of each other. Put the numbers in the Baseline Screen on the Records tab.
 
@@ -456,7 +456,7 @@ Own run 62 min · academy 0 · bike/row 155 · run days 4 · lift days 4
   - first: Long Run [24 run-min] — 24 min continuous: 7 min easy on grass or track, then 17 min on the road — easy at first, and the last 8 min STEADY at ~10:00/mile (a typical formation-run pace: comfortably hard, not a race) · on the watch afterwards: under about 165 steps a minute, shorten the stride a touch next time
   - first: Peloton Zone 2 — 40 min easy on the bike or rower, straight off the run · heart rate 134–147 · the long aerobic session without the impact
 - **Sun 2026-12-13 — Full Rest**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 10 · 2026-12-14 · phase A
@@ -516,7 +516,7 @@ Own run 66 min · academy 0 · bike/row 165 · run days 4 · lift days 4
   - first: Long Run [25 run-min] — 25 min continuous: 2 min easy on grass or track, then 23 min on the road — easy at first, and the last 10 min STEADY at ~10:00/mile (a typical formation-run pace: comfortably hard, not a race) · on the watch afterwards: under about 165 steps a minute, shorten the stride a touch next time
   - first: Peloton Zone 2 — 40 min easy on the bike or rower, straight off the run · heart rate 134–147 · the long aerobic session without the impact
 - **Sun 2026-12-20 — Full Rest**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 11 · 2026-12-21 · phase B
@@ -575,7 +575,7 @@ Own run 53 min · academy 0 · bike/row 150 · run days 3 · lift days 4
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · 60–90 s rest · last set to failure
   - then: Loaded Carry — 3 sets × 40 m · 60 s rest · heaviest dumbbells you can hold without your grip opening
 - **Sun 2026-12-27 — Rest + Checks**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
   - first: Calf Capacity Test — Single-leg heel raises to fatigue at 30 a minute, each leg — aim for 30+ and the two legs within 10% of each other. Put the numbers in the Baseline Screen on the Records tab.
 
@@ -630,10 +630,10 @@ Own run 50 min · academy 0 · bike/row 65 · run days 3 · lift days 3
   - first: Continuous Walk (optional) — Optional · 20–30 min walk. Nothing is required today, and no boots.
 - **Sat 2027-01-02 — Formation Rehearsal · 26 Min On The Road** (impact)
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Long Run [26 run-min] — 26 min on the road in your academy PT shoes, starting at 07:30 (academy start time): 16 min easy, then 10 min at 10:30–11:00/mile, at least 10 min of it in step behind a partner, holding their stride · if your longest run since 3 Dec was under 24 min, run that plus 2 min instead · if your shins have flagged anything this week, run 22 min easy on grass instead
+  - first: Long Run [26 run-min] — 26 min on the road in your academy PT shoes, starting at 07:50 (roll-call time on Monday): 16 min easy, then 10 min at 10:30–11:00/mile, at least 10 min of it in step behind a partner, holding their stride · if your longest run since 3 Dec was under 24 min, run that plus 2 min instead
   - first: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147 · straight off the run
 - **Sun 2027-01-03 — Full Rest**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 13 · 2027-01-04 · phase C
@@ -673,7 +673,7 @@ Own run 10 min · academy 0 · bike/row 30 · run days 1 · lift days 3
   - then: Side Plank — 2 sets × 30 s · each side · 30 s rest
   - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
 - **Sun 2027-01-10 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 14 · 2027-01-11 · phase C
@@ -681,7 +681,7 @@ Own run 10 min · academy 0 · bike/row 30 · run days 1 · lift days 3
 Own run 0 min · academy 60 · bike/row 35 · run days 0 · lift days 3
 
 - **Mon 2027-01-11 — Upper A, Light** · class
-  - then: Sit-Up Sets — 3 sets × 15 reps · 60 s rest · comfortable, smooth, no clock
+  - then: Sit-Up Test-Pace Set — 2 sets × 30 s · 43 a minute (≈22 reps) · 60 s rest · full test form
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set · log the last set
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Push-Up Test-Pace Set — 2 sets × 30 s · 35 a minute (≈18 reps) · 60 s rest · rest only at the top, arms locked
@@ -713,18 +713,18 @@ Own run 0 min · academy 60 · bike/row 35 · run days 0 · lift days 3
   - then: Side Plank — 2 sets × 30 s · each side · 30 s rest
   - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
 - **Sun 2027-01-17 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 15 · 2027-01-18 · phase C
 
 Own run 6 min · academy 30 · bike/row 40 · run days 1 · lift days 3
 
-- **Mon 2027-01-18 — Upper A** · no class
-  - then: Sit-Up Test-Pace Set — 2 sets × 30 s · 43 a minute (≈22 reps) · 60 s rest · full test form
+- **Mon 2027-01-18 — 60-Second Maxes + Upper A** · no class
+  - then: Sit-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · FIRST, at least 90 min after waking · full test form: fingers interlocked behind the head, elbows to knees, shoulder blades to the floor, rest only sitting up · log it in Records with the 15-second splits
+  - then: Push-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · 5 min after the sit-ups · chest to a fist, rest only at the top with arms locked · log it in Records: every dose rescales from these two numbers
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
-  - then: Push-Up Test-Pace Set — 3 sets × 30 s · 35 a minute (≈18 reps) · 60 s rest · rest only at the top, arms locked
   - then: Incline Dumbbell Press — 2 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · back and forth with the triceps extensions, 75 s rest after both · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · paired with the lateral raises · last set to failure
@@ -747,13 +747,14 @@ Own run 6 min · academy 30 · bike/row 40 · run days 1 · lift days 3
   - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
 - **Sat 2027-01-23 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Easy Run [6 run-min] — 6 min easy on the road
+  - first: Easy Run [6 run-min] — 6 min easy on the road + 4 × 20 s relaxed strides
   - then: Push-Up Sets — 3 sets × 20 reps · 60 s rest · leave 2 reps
   - then: Deadlift — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 2 sets × 8 reps · 60 s rest
 - **Sun 2027-01-24 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - note: Roll call moves to 06:50 from tomorrow, an hour earlier. Set the alarm tonight.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 16 · 2027-01-25 · phase C · light running week
@@ -783,7 +784,7 @@ Own run 0 min · academy 60 · bike/row 30 · run days 0 · lift days 1
   - then: Sit-Up Sets — 1 set × 20 reps · 43 a minute · easy
   - then: Push-Up Sets — 2 sets × 18 reps · 90 s rest · 5 min after the sit-ups · easy
 - **Sun 2027-01-31 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 17 · 2027-02-01 · phase C
@@ -791,8 +792,8 @@ Own run 0 min · academy 60 · bike/row 30 · run days 0 · lift days 1
 Own run 6 min · academy 60 · bike/row 40 · run days 1 · lift days 3
 
 - **Mon 2027-02-01 — TEST DAY** (impact) · PT day
-  - Nothing after the test. No sit-ups or push-ups tomorrow either.
-  - first: TEST DAY — Warm-Up Protocol — The assessment runs in the afternoon PT block. Main meal 2.5–3 h before, a banana 45 min before. Warm-up ~25 min if they allow it, finishing 6–15 min before the start. Then the playbook on the Plan tab.
+  - Nothing after the test. No sit-ups or push-ups tomorrow either. When you log it: if they stopped you at the pass number, leave that event blank. It is not your max.
+  - first: TEST DAY — Warm-Up Protocol — The assessment is 15:30–17:30, right after class. Lunch at 11:00 is your main meal (110–160 g carbs, 25–30 g protein). Pack a carb snack for an afternoon break and a banana for about 14:45. Warm-up as long as they allow, finishing 6–15 min before the start. Then the playbook on the Plan tab.
 - **Tue 2027-02-02 — Upper A** · class
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
@@ -817,13 +818,13 @@ Own run 6 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Neck Raises — 1 set × 10–12 reps · face up, then face down · no plate yet
 - **Sat 2027-02-06 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Easy Run [6 run-min] — 6 min easy on the road
+  - first: Easy Run [6 run-min] — 6 min easy on the road + 4 × 20 s relaxed strides
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
   - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-02-07 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 18 · 2027-02-08 · phase C
@@ -860,12 +861,12 @@ Own run 0 min · academy 90 · bike/row 40 · run days 0 · lift days 3
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
 - **Sat 2027-02-13 — Hard Bike + Squat + Core** · no class
   - first: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
-  - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
   - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-02-14 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 19 · 2027-02-15 · phase C
@@ -893,11 +894,12 @@ Own run 12 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Side Plank — 2 sets × 45 s · each side · 30 s rest
   - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
 - **Fri 2027-02-19 — 60-Second Maxes + Upper B** · no class
-  - note: If Thursday's PT was 8/10 or harder, do these two maxes first thing on Saturday instead, and make the deadlift 2 × 5 with no knee raises.
+  - note: If Thursday's PT was 8/10 or harder, do these two maxes on Saturday instead, before anything else and at least 90 min after waking. Then skip the knee raises and do 2 × 5 on the deadlift.
   - then: Sit-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · FIRST, at least 90 min after waking · full test form: fingers interlocked behind the head, elbows to knees, shoulder blades to the floor, rest only sitting up · log it in Records with the 15-second splits
   - then: Push-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · 5 min after the sit-ups · chest to a fist, rest only at the top with arms locked · log it in Records: every dose rescales from these two numbers
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 4 sets × 8–12 reps · 90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Push-Up Sets — 2 sets × 20 reps · 60 s rest · stop with 2 reps left
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
@@ -912,7 +914,7 @@ Own run 12 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
   - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-02-21 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 20 · 2027-02-22 · phase C · light running week
@@ -920,6 +922,7 @@ Own run 12 min · academy 60 · bike/row 40 · run days 1 · lift days 3
 Own run 0 min · academy 60 · bike/row 40 · run days 0 · lift days 2
 
 - **Mon 2027-02-22 — Calves + Neck** · PT day
+  - note: Class ends at 18:30 today.
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, mat minutes, push-ups, jumps, how hard (1–10)
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Neck Holds — 2 rounds × 15 s · front, back, left, right · hard
@@ -953,7 +956,7 @@ Own run 0 min · academy 60 · bike/row 40 · run days 0 · lift days 2
 - **Sat 2027-02-27 — Day Off** · no class
   - Day off. Walk if you like.
 - **Sun 2027-02-28 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 21 · 2027-03-01 · phase C
@@ -961,6 +964,7 @@ Own run 0 min · academy 60 · bike/row 40 · run days 0 · lift days 2
 Own run 0 min · academy 60 · bike/row 30 · run days 0 · lift days 1
 
 - **Mon 2027-03-01 — T−7 · Core Only** · PT day
+  - note: Class ends at 18:30 today.
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, mat minutes, push-ups, jumps, how hard (1–10)
   - then: Side Plank — 2 sets × 45 s · each side · 30 s rest
   - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
@@ -983,7 +987,7 @@ Own run 0 min · academy 60 · bike/row 30 · run days 0 · lift days 1
   - then: Sit-Up Sets — 1 set × 20 reps · 43 a minute · easy
   - then: Push-Up Sets — 2 sets × 18 reps · 90 s rest · 5 min after the sit-ups · easy
 - **Sun 2027-03-07 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 22 · 2027-03-08 · phase C
@@ -991,8 +995,8 @@ Own run 0 min · academy 60 · bike/row 30 · run days 0 · lift days 1
 Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 2
 
 - **Mon 2027-03-08 — TEST DAY** (impact) · PT day
-  - Nothing after the test. No sit-ups or push-ups tomorrow either.
-  - first: TEST DAY — Warm-Up Protocol — The assessment runs in the afternoon PT block. Main meal 2.5–3 h before, a banana 45 min before. Warm-up ~25 min if they allow it, finishing 6–15 min before the start. Then the playbook on the Plan tab.
+  - Nothing after the test. No sit-ups or push-ups tomorrow either. When you log it: if they stopped you at the pass number, leave that event blank. It is not your max.
+  - first: TEST DAY — Warm-Up Protocol — The assessment is 15:30–17:30, right after class. Lunch at 11:00 is your main meal (110–160 g carbs, 25–30 g protein). Pack a carb snack for an afternoon break and a banana for about 14:45. Warm-up as long as they allow, finishing 6–15 min before the start. Then the playbook on the Plan tab.
 - **Tue 2027-03-09 — Upper A** · class
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop with 2 good reps left. 8 or more and the weight goes up next week · log weight, reps, reps left
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
@@ -1009,19 +1013,20 @@ Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 2
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each · did PT already give you 100+ sit-ups this week? Do 2 sets
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 4 sets × 8–12 reps · 90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · last set: keep going to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-  - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
+  - then: Neck Raises — 2 sets × 12–15 reps · face up, then face down · no plate yet · leave 2 reps · skip it if the mats cranked your neck
 - **Sat 2027-03-13 — Own Run + Obstacle Practice + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [20 run-min] — 20 min easy on the road + 4 × 20 s relaxed strides
-  - first: Obstacle-Course Rehearsal — all six elements in order, ~70% effort
+  - first: Obstacle-Course Rehearsal — ~12 min · belted car exit × 3 · low step-overs with turns · over the bench 3 times · drag 165 lb 2 × 15 m · carry 25 lb 40 m · no wall at home, leave it out · about 70% effort
   - then: Hanging Knee Raise — 2 sets × 8 reps · 60 s rest
 - **Sun 2027-03-14 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 23 · 2027-03-15 · phase C
@@ -1050,21 +1055,22 @@ Own run 22 min · academy 30 · bike/row 40 · run days 1 · lift days 3
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each · did PT already give you 100+ sit-ups this week? Do 2 sets
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 4 sets × 8–12 reps · 90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · last set: keep going to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-  - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
+  - then: Neck Raises — 2 sets × 12–15 reps · face up 2.5 lb, then face down 2.5 lb · leave 2 reps
 - **Sat 2027-03-20 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Goal-Pace Run [22 run-min] — 22 min of running: 6 min easy · 3 × 4 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 22 · then 2 × 150 m fast, about 28 s each, full walk-back · at least 48 h after the academy's hardest run
-  - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
+  - then: Deadlift — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore? Do 1 set and stop
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
   - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-03-21 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 24 · 2027-03-22 · phase C · light running week
@@ -1084,31 +1090,33 @@ Own run 11 min · academy 30 · bike/row 40 · run days 1 · lift days 3
   - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
   - then: Neck Holds — 2 rounds × 15 s · front, back, left, right · hard
   - then: Recovery Ride (optional) — 30 min easy spin · optional · leave it out if PT was 8/10 or harder
-- **Wed 2027-03-24 — Hard Bike** · class
-  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
-- **Thu 2027-03-25 — Core** · class
+- **Wed 2027-03-24 — Core** · class
+  - note: Class ends at 18:30 today.
   - then: Side Plank — 2 sets × 30 s · each side · top leg lifted · 30 s rest
   - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
+- **Thu 2027-03-25 — Hard Bike** · class
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
 - **Fri 2027-03-26 — 60-Second Maxes + Upper B** · no class
   - then: Sit-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · FIRST, at least 90 min after waking · full test form: fingers interlocked behind the head, elbows to knees, shoulder blades to the floor, rest only sitting up · log it in Records with the 15-second splits
   - then: Push-Ups — 60 s ALL OUT — 1 set · 60 seconds, max reps · 5 min after the sit-ups · chest to a fist, rest only at the top with arms locked · log it in Records: every dose rescales from these two numbers
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 4 sets × 8–12 reps · 90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Push-Up Sets — 2 sets × 20 reps · 60 s rest · stop with 2 reps left
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-  - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
+  - then: Neck Raises — 2 sets × 12–15 reps · face up 2.5 lb, then face down 2.5 lb · leave 2 reps · skip it if the mats cranked your neck
 - **Sat 2027-03-27 — Own Run + Squat + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [11 run-min] — 11 min easy on the road + 4 × 20 s relaxed strides
-  - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
   - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-03-28 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 25 · 2027-03-29 · phase C
@@ -1139,12 +1147,13 @@ Own run 38 min · academy 30 · bike/row 40 · run days 2 · lift days 3
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each · did PT already give you 100+ sit-ups this week? Do 2 sets
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 4 sets × 8–12 reps · 90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · last set: keep going to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-  - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
+  - then: Neck Raises — 2 sets × 12–15 reps · face up 5 lb, then face down 5 lb · leave 2 reps · skip it if the mats cranked your neck
 - **Sat 2027-04-03 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 4 × 3 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · then 2 × 150 m fast, about 28 s each, full walk-back · at least 48 h after the academy's hardest run
@@ -1153,7 +1162,7 @@ Own run 38 min · academy 30 · bike/row 40 · run days 2 · lift days 3
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
   - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-04-04 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 26 · 2027-04-05 · phase C
@@ -1182,7 +1191,8 @@ Own run 40 min · academy 0 · bike/row 40 · run days 2 · lift days 3
   - note: Class is 15:00–23:30 today, so train before noon.
   - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
 - **Fri 2027-04-09 — Upper B, Short** · class
-  - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each · did PT already give you 100+ sit-ups this week? Do 2 sets
+  - note: Class ended at 23:30 last night and started at 08:00 today. Slept under 6.5 hours? Do the first three items, then stop.
+  - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 3 sets × 8–12 reps · 90 s rest · last set to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
@@ -1191,13 +1201,13 @@ Own run 40 min · academy 0 · bike/row 40 · run days 2 · lift days 3
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
 - **Sat 2027-04-10 — Own Run + Squat + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 3 × 4 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · at least 48 h after the academy's hardest run
+  - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 3 × 4 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · on fresh legs
   - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · leave 2 reps
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
 - **Sun 2027-04-11 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 27 · 2027-04-12 · phase C
@@ -1210,6 +1220,7 @@ Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Neck Holds — 2 rounds × 15 s · front, back, left, right · hard
   - then: Recovery Ride (optional) — 30 min easy spin · optional · leave it out if PT was 8/10 or harder
 - **Tue 2027-04-13 — Upper A** · class
+  - note: Class ends at 18:30 today.
   - then: Sit-Up Test-Pace Set — 3 sets × 30 s · 43 a minute (≈22 reps) · 30 s rest · full test form
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop with 2 good reps left. 8 or more and the weight goes up next week · log weight, reps, reps left
   - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · overhand or neutral grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
@@ -1227,21 +1238,22 @@ Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each · did PT already give you 100+ sit-ups this week? Do 2 sets
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 4 sets × 8–12 reps · 90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
   - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · last set: keep going to failure
   - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-  - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
+  - then: Neck Raises — 2 sets × 12–15 reps · face up 5 lb, then face down 5 lb · leave 2 reps · skip it if the mats cranked your neck
 - **Sat 2027-04-17 — 1.5-Mile Time Trial + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - first: 1.5-Mile Run [20 run-min] — 20 min of running: ~5 min easy + 3 strides, then a 1.5-mile TIME TRIAL, fresh, outdoors on a track or flat measured course — even pace, empty the last 400 · target 12:05 or better · log it: every pace updates
+  - first: 1.5-Mile Run [20 run-min] — 20 min of running: ~5 min easy + 3 strides, then a 1.5-mile TIME TRIAL, fresh, outdoors on a track or flat measured course · hold 8:32/mile (finish about 12:48), empty the last 400 · season target 12:05 · log it: every pace updates
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
   - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-04-18 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 28 · 2027-04-19 · phase C · light running week
@@ -1280,7 +1292,7 @@ Own run 0 min · academy 60 · bike/row 40 · run days 0 · lift days 2
 - **Sat 2027-04-24 — Day Off** · no class
   - Day off. Walk if you like.
 - **Sun 2027-04-25 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 29 · 2027-04-26 · phase C
@@ -1308,8 +1320,9 @@ Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 2
   - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
 - **Fri 2027-04-30 — Own Run + Deadlift + Core** (impact) · no class
   - then: Sit-Up Sets — 4 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each · did PT already give you 100+ sit-ups this week? Do 2 sets
+  - then: Push-Up Sets — 2 sets × 20 reps · 60 s rest · stop with 2 reps left
   - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
-  - then: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 3 × 4 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · then 2 × 150 m fast, about 28 s each, full walk-back · at least 48 h after the academy's hardest run
+  - then: Easy Run [20 run-min] — 20 min easy on the road + 4 × 20 s relaxed strides
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
@@ -1317,7 +1330,7 @@ Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 2
 - **Sat 2027-05-01 — Class Day** · class
   - Class today. Nothing after it.
 - **Sun 2027-05-02 — Active assault class · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 30 · 2027-05-03 · phase C
@@ -1332,8 +1345,10 @@ Own run 21 min · academy 30 · bike/row 40 · run days 2 · lift days 2
   - then: Incline Dumbbell Press — 2 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · back and forth with the triceps extensions, 75 s rest after both · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · paired with the lateral raises · last set to failure
-- **Tue 2027-05-04 — Hard Bike** · class
+- **Tue 2027-05-04 — Hard Bike + Core** · class
   - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
+  - then: Side Plank — 2 sets × 30 s · each side · top leg lifted · 30 s rest
+  - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
 - **Wed 2027-05-05 — Upper B, Light** · class
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set · log the last set
   - then: Chest-Down Dumbbell Row — 3 sets × 8–12 reps · 90 s rest · leave 2 reps in every set
@@ -1351,9 +1366,9 @@ Own run 21 min · academy 30 · bike/row 40 · run days 2 · lift days 2
   - first: Sit-Ups — 60 s ALL OUT — Event 1 · 60 s ALL OUT · target 48 · log total + 15 s splits
   - first: 300 m — FULL EFFORT [2 run-min] — Event 2 · 300 m FULL EFFORT, 5+ min after the sit-ups · target 55 s or better
   - first: Push-Ups — 60 s ALL OUT — Event 3 · 60 s ALL OUT, 5+ min after the 300 · target 43 · log total + 15 s splits
-  - first: 1.5-Mile Run [13 run-min] — Event 4 · 1.5 mi FULL EFFORT, 5+ min after the push-ups · half-mile split at goal pace (8:32/mi) · target 12:00 or better
+  - first: 1.5-Mile Run [13 run-min] — Event 4 · 1.5 mi FULL EFFORT, 5+ min after the push-ups · hold 8:32/mi (finish about 12:48), empty the last 400 · season target 12:00
 - **Sun 2027-05-09 — Range Day · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 31 · 2027-05-10 · phase C
@@ -1381,9 +1396,10 @@ Own run 0 min · academy 90 · bike/row 40 · run days 0 · lift days 3
 - **Fri 2027-05-14 — Hard Bike + Squat** · no class
   - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
   - then: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Soleus Raise – Bent Knee — 2 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
 - **Sat 2027-05-15 — Obstacle Practice + Upper B, Light + Core** · no class
-  - first: Obstacle-Course Rehearsal — all six elements in order, ~70% effort
-  - then: Sit-Up Sets — 2 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each
+  - first: Obstacle-Course Rehearsal — ~12 min · belted car exit × 3 · low step-overs with turns · over the bench 3 times · drag 165 lb 2 × 15 m · carry 25 lb 40 m · no wall at home, leave it out · about 70% effort
+  - then: Sit-Up Test-Pace Set — 2 sets × 30 s · 43 a minute (≈22 reps) · 60 s rest · full test form
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set · log the last set
   - then: Chest-Down Dumbbell Row — 3 sets × 8–12 reps · 90 s rest · leave 2 reps in every set
   - then: Push-Up Sets — 3 sets × 18 reps · 60 s rest · leave 2 reps
@@ -1392,7 +1408,7 @@ Own run 0 min · academy 90 · bike/row 40 · run days 0 · lift days 3
   - then: Shrug — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
   - then: Hanging Knee Raise — 2 sets × 8 reps · 60 s rest
 - **Sun 2027-05-16 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 32 · 2027-05-17 · phase C
@@ -1415,7 +1431,7 @@ Own run 10 min · academy 60 · bike/row 20 · run days 1 · lift days 2
   - Nothing after PT tonight.
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, mat minutes, push-ups, jumps, how hard (1–10)
 - **Thu 2027-05-20 — T−8 · Test-Order Rehearsal (sub-max)** (impact) · no class
-  - then: Sit-Up Test-Pace Set — 1 set × 36 s · 43 a minute (≈26 reps) · first, at least 90 min after waking · not all-out
+  - then: Sit-Up Test-Pace Set — 1 set × 36 s · 43 a minute (≈26 reps) · first, after a 15 min warm-up: 10 min brisk walk, leg swings, 15 calf raises, 3 build-ups over 60 m · at least 90 min after waking · not all-out
   - then: Speed-Endurance [1 run-min] — 300 m at ~58 s (90%, not a full effort) · 5 min after the sit-ups
   - then: Push-Up Test-Pace Set — 1 set × 21 reps · 35 a minute · 5 min after the 300
   - then: Goal-Pace Run [9 run-min] — 1 mile at 8:32/mi, 5 min after the push-ups · then stop
@@ -1425,7 +1441,7 @@ Own run 10 min · academy 60 · bike/row 20 · run days 1 · lift days 2
   - then: Deadlift — 2 sets × 3 reps @ 80 lb · 2–3 min rest · stop every set with 3 reps left · log the last set · the last heavy lift before the final
   - then: Soleus Raise – Bent Knee — 2 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
 - **Sun 2027-05-23 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 33 · 2027-05-24 · phase C
@@ -1445,11 +1461,11 @@ Own run 27 min · academy 0 · bike/row 30 · run days 3 · lift days 0
 - **Thu 2027-05-27 — T−1 · Prime, Don't Rest** (impact) · class
   - then: Strides [1 run-min] — 20 min easy walk with 2 × 20 s strides at ~80% in the middle · carbs up today, low fibre, nothing new
 - **Fri 2027-05-28 — FINAL ASSESSMENT** · class
-  - first: TEST DAY — Warm-Up Protocol — The test is 13:00–15:00. Main meal 2.5–3 h before (110–160 g carbs, 25–30 g protein), a banana 45 min before. Warm-up ~25 min if they allow it, finishing 6–15 min before the start. Then the playbook on the Plan tab.
+  - first: TEST DAY — Warm-Up Protocol — The test is 13:00–15:00, right after class (08:00–12:00) and written Test 24 (12:00–12:45). No lunch break is scheduled, so breakfast is your main meal: 110–160 g carbs, 25–30 g protein. Pack a bagel or oats for a mid-morning break and a banana for noon, before the written test. You get about 15 min to change and warm up: easy jog, leg swings, 3 build-ups. Then the playbook on the Plan tab.
 - **Sat 2027-05-29 — Day Off** · no class
   - Day off. Walk if you like.
 - **Sun 2027-05-30 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 34 · 2027-05-31 · phase C
@@ -1482,7 +1498,7 @@ Own run 0 min · academy 0 · bike/row 30 · run days 0 · lift days 3
   - first: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
 - **Sun 2027-06-06 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 35 · 2027-06-07 · phase C
@@ -1498,15 +1514,15 @@ Own run 0 min · academy 0 · bike/row 0 · run days 0 · lift days 1
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · back and forth with the triceps extensions, 75 s rest after both · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · paired with the lateral raises · last set to failure
 - **Tue 2027-06-08 — Program Complete** · class
-  - The program ends here. You graduated.
+  - The program ends here. Last day of class is Tue 8 June.
 - **Wed 2027-06-09 — Program Complete** · no class
-  - The program ends here. You graduated.
+  - The program ends here. Last day of class is Tue 8 June.
 - **Thu 2027-06-10 — Program Complete** · no class
-  - The program ends here. You graduated.
+  - The program ends here. Last day of class is Tue 8 June.
 - **Fri 2027-06-11 — Program Complete** · no class
-  - The program ends here. You graduated.
+  - The program ends here. Last day of class is Tue 8 June.
 - **Sat 2027-06-12 — Program Complete** · no class
-  - The program ends here. You graduated.
+  - The program ends here. Last day of class is Tue 8 June.
 - **Sun 2027-06-13 — Rest · Checks Only**
-  - first: Posteromedial Tenderness Map — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
+  - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab

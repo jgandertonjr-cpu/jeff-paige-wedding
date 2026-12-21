@@ -546,9 +546,9 @@ Every week from 13 to 35 carries the PDF's PT, mat (`dt`), no-class (`off`), Sat
 - No run is more than 10% longer than his longest of the last 30 days, his or the academy's (`runHistory9`).
 - Seven or more days without a run: the next is easy and no longer than the last he finished. This also holds in the last month. A gap that began with a shin flag, or 14+ days, drops the 17 Apr trial.
 - A shin flag takes his own runs out for a week, the same weekday included, because he runs once a week on the same day (`shinScanOf`, `late`). A flag entered after every run of the day is ticked starts tomorrow; before that, today's run comes off.
-- The first run back after a shin stop or flag is easy, no longer than his last run, and says "only if you have been cleared", however long the gap. Nothing fast for the two weeks after it. A jog the day before does not end the gap. Missed-day text never replaces that warning.
-- Week 12 follows the same rule: a flag turns the 28 and 30 Dec runs into easy rides, and 2 Jan is one easy run or a ride.
-- Weeks 29–33: if he moves PT days, his own run comes off when PT is that day or when it would make four impact days in a row.
+- The first run back after a shin stop or flag is easy, no longer than his last run, and says "only if you have been cleared", however long the gap. Nothing fast for the two weeks after it (`ctx.soft`): that covers the 17 Apr trial, the mock's 300 and 1.5 mile, and the last weeks' strides. A jog the day before does not end the gap. Missed-day text never replaces that warning.
+- Week 12 follows the same rule: a flag turns the 28 and 30 Dec runs into easy rides, and 2 Jan is one easy run or a ride. Week 11 can still show an easy run inside a flag, so any flag in the last 13 days counts even if he ran after it (`runHistory9`).
+- Weeks 29–33: if he moves PT days, his own run comes off when PT is that day, when it would make four impact days in a row, or when PT has used up the week's ceiling (`noRoom`). A moved final (`peakMoved9`) follows the same rules, and a comeback day there is an easy run, not a spin.
 - Own runs grow by at least a minute from a short one. No 17 Apr trial if he has not run 12 minutes in one go in the last 30 days.
 - A PT day marked Skipped or Sick counts as 0 minutes.
 - "Swap my next runs" looks 28 days ahead for two runs and 60 for four. It never touches a past day, or today once today's run is ticked.
@@ -577,7 +577,7 @@ Carbs are split by day from Week 12 (`carbDays9`): more on PT days and Saturday,
 ### Ticks and saved data
 - New saved field: `acadPT`. Nothing was removed or renamed.
 - **Today's ticks now follow the exercise** when today's list changes (`moveTicks`): a swap, a swap back, a shin report. The run is matched first, by kind, so a run that becomes a ride (or another kind of run) keeps its tick. Past days are never touched.
-- **A finished day stays finished** (`closed` in `App`): once today's run and hard ride, or the whole list, are ticked, late entries (a PT log, a new 1.5-mile time, a missed day) change the coming days only. A swap he sets himself still rebuilds today.
+- **A finished day stays finished** (`closed` in `App`): once today's run and hard ride, or the whole list, are ticked, late entries (a PT log, a new 1.5-mile time, a missed day) change the coming days only. A ticked run never leaves the list or gets shorter, even with the hard ride still open (`liveDay`). A swap he sets himself still rebuilds today, and undoing it on a finished day brings the run back, shin flag or not (`trendFor`).
 - Items marked `opt` can be ticked but do not count toward the day (`dayKeys`).
 
 ### Small fixes that also touch Week 11

@@ -1753,7 +1753,8 @@ function missAdapt(week,dow,p,ctx){
     const r0=reentryOf(missStreakBefore(st,day)), noMx=!!(r0&&r0.noMax);
     const sl=slotsOf9(week,ctx), find=re=>sl.findIndex(t=>re.test(t)), ua=find(/\bUA[LT]?\b/), ub=find(/\bUB(S|L0?)?\b/);
     const until=testGap9(day,ctx).until, safe=!(until!=null&&until<=4)&&!(dow===5&&calOf(week).sat==="class"), e1=ctx.e1||{}, pmx=ctx.puMax||PU_BASE, smx=ctx.suMax||SU_BASE;
-    if(safe&&ua>=0&&ub>ua&&dow===ub&&isMiss(sOf(week,ua))){
+    const uaT=ua>=0?testGap9(dateOf(week,ua),ctx).until:null;      // a taper day in that slot was not Upper A
+    if(safe&&ua>=0&&ub>ua&&dow===ub&&isMiss(sOf(week,ua))&&!(uaT!=null&&uaT<=7)){
       /* The last month stays light, and nothing hard for sit-ups or push-ups
          goes in front of the mock. */
       const last=week>=30, mode=week<15||last?"easy":calOf(week).dt.includes(dow)?"mat":"full";
@@ -1764,14 +1765,14 @@ function missAdapt(week,dow,p,ctx){
       if(mon)q={...q,retest:true,label:"60-Second Maxes + "+p.label};
     }
     const lastFri=week-1;
-    if(safe&&!noMx&&dow===4&&MAX_FRI.includes(lastFri)&&isMiss(sOf(lastFri,4))&&calOf(week).off.includes(4)&&!ptOf9(week,ctx).includes(4)&&!pm.some(x=>x.id==="suAmrap")&&!(until!=null&&until<=9)&&week!==29){
+    if(safe&&!noMx&&dow===4&&MAX_FRI.includes(lastFri)&&/\bmax\b/.test(slotsOf9(lastFri,ctx)[4]||"")&&maxFri9(lastFri,4,ctx)&&isMiss(sOf(lastFri,4))&&calOf(week).off.includes(4)&&!ptOf9(week,ctx).includes(4)&&!pm.some(x=>x.id==="suAmrap")&&!(until!=null&&until<=9)&&week!==29){
       pm=[...maxes9(),...pm.filter(x=>!SU_IDS.includes(x.id)&&!PU_IDS.includes(x.id))];q={...q,retest:true,label:"60-Second Maxes + "+p.label};
       notes.push("Last Friday's 60-second maxes are first today, in place of the usual sit-ups and push-ups.");
     }
   }
   /* An assessment is taken as it comes: no re-entry scaling on its day. */
   const re=isV9(week)&&!p.mock&&[...am,...pm].some(x=>x.id==="testday")?null:reentryOf(missStreakBefore(st,day));
-  const b9=re&&isV9(week)?back9(day,ctx):null, bk9=b9&&b9.shin?b9:null, sh9=!!bk9||(isV9(week)&&ctx.trend>0);
+  const b9=re&&isV9(week)?back9(day,ctx):null, bk9=b9&&b9.shin?b9:null, sh9=!!bk9||(isV9(week)&&(ctx.trend>0||!!ctx.soft));
   if(re&&re.noMax&&p.v9&&p.mock){
     const m=Math.max(6,Math.round(13*re.run)), run=p.am.some(x=>RUNIDS.includes(x.id));
     return{...p,...q,mock:false,retest:false,reentry:re,strain:"easy",impact:run,label:"First Week Back · Easy "+(run?"Run":"Ride"),
@@ -1792,10 +1793,10 @@ function missAdapt(week,dow,p,ctx){
       if(isV9(week)&&RUNIDS.includes(x.id)){
         if(main9&&x!==main9)return null;
         const rm=x.rm||0;if(rm<6)return x;
-        const m=Math.min(rm,Math.max(6,Math.round(rm*re.run)));
-        if(bk9){const n=Math.min(m,bk9.m);return{id:"easyRun",rm:n,sr:`${n} min easy${backCue(bk9)}`};}
+        const m=Math.min(rm,Math.max(6,Math.round(rm*re.run))), skip=(/ · if the academy ran[^·]*$/.exec(x.sr||"")||[""])[0];
+        if(bk9){const n=Math.min(m,bk9.m);return{id:"easyRun",rm:n,sr:`${n} min easy${backCue(bk9)}${skip}`};}
         if(re.noQuality&&x.id==="ttRun")return{id:"easyRun",rm:m,sr:`${m} min easy · no time trial in your first week back. The next full 1.5 mile is the mock${isGrad9(ctx)?" on Sat 8 May":""}`};
-        return re.noQuality?{id:"easyRun",rm:m,sr:`${m} min easy${re.sick||sh9?"":" + 4 × 20 s relaxed strides"} · first week back (${Math.round(re.run*100)}% of the written run)`}:{...x,rm:m};
+        return re.noQuality?{id:"easyRun",rm:m,sr:`${m} min easy${re.sick||sh9?"":" + 4 × 20 s relaxed strides"} · first week back (${Math.round(re.run*100)}% of the written run)${skip}`}:{...x,rm:m};
       }
       if(isV9(week)&&re.noMax&&x.id==="suAmrap")return suEasyItem(2,15);   // the max drops, the sit-ups do not
       if(RUNIDS.includes(x.id)){
@@ -1827,7 +1828,7 @@ function missAdapt(week,dow,p,ctx){
     if(isV9(week)&&re.noQuality)q={...q,label:String(q.label||p.label).replace(/Goal-Pace Touch|Easy \+ Strides|1\.5-Mile Time Trial|Formation Rehearsal · 26 Min On The Road/,"Easy Run")};
     q={...q,reentry:re,impact:(q.impact!=null?q.impact:p.impact)&&[...am,...(isV9(week)?pm:[])].some(y=>RUNIDS.includes(y.id)||y.id==="pogo"),
       ...(re.noMax&&/RETEST/.test(p.label)?{label:"First Week Back · Full-Body A",retest:false}:{}),
-      ...(re.noMax&&/Time Trial|60-Second Maxes/.test(q.label||p.label)?{label:"First Week Back · "+(/Time Trial/.test(q.label||p.label)?"Easy Run":isAcademy(week)?(week===MAX_MON&&dow===0?"Upper A":"Upper B"):"Upper C"),retest:false,strain:"easy"}:{})};
+      ...(re.noMax&&/Time Trial|60-Second Maxes/.test(q.label||p.label)?{label:"First Week Back · "+(/Time Trial/.test(q.label||p.label)?"Easy Run":isAcademy(week)?(pm.some(y=>y.id==="ohp")?"Upper B":"Upper A"):"Upper C"),retest:false,strain:"easy"}:{})};
   }
   if(!notes.length)return p;
   return{...p,...q,am,pm,adjust:notes,...(p.v9?{pmOff:!pm.length}:{})};
@@ -1862,7 +1863,7 @@ function overlay9(week,dow,dTest,p,rtr,sub,ctx){
     x={strain:hard?"mod":"easy",substituted:sub,label:String(p.label).replace("Formation Rehearsal · 26 Min On The Road","Road Run")+" — substituted"};
   }
   let n=-1;
-  const fix=L=>{const o=[];L.forEach(y=>{n++;if(n===i)o.push(put);else if(!RUNIDS.includes(y.id)&&y.id!=="pogo"&&!(sub&&y.id==="primer"))o.push(noJacks9(y));});return o;};
+  const fix=L=>{const o=[];L.forEach(y=>{n++;if(n===i)o.push(put);else if(!RUNIDS.includes(y.id)&&y.id!=="pogo"&&!(sub&&y.id==="primer")){const z=noJacks9(y);o.push(sub&&z.sr?{...z,sr:z.sr.replace(/(straight (?:after|off|into)|go straight into) the run/,"$1 the "+(sub==="walk"?"walk":sub==="row"?"row":"ride"))}:z);}});return o;};
   const had3=all.some(y=>y.id==="t300"||y.id==="speedEnd"), no3=L=>had3?L.map(y=>PU_IDS.includes(y.id)&&y.sr?{...y,sr:y.sr.replace("Event 3","Event 2").replace("after the 300","after the sit-ups")}:y):L;
   const am=no3(fix(p.am)), pm=no3(fix(p.pm));
   return{...p,...x,am,pm,impact:[...am,...pm].some(y=>RUNIDS.includes(y.id))};
@@ -2105,15 +2106,15 @@ function ownRun9(week,dow,ctx,kind,ride2){
   let own=kind==="e"?(ap?ap.easy:0):(ap?ap.own:(OWN9[week]||0));
   if(own<=0)return null;
   const day=dateOf(week,dow), ahead=daysBetween((ctx&&ctx.today)||todayMid(),day), near=ahead>=0&&ahead<7;
-  const back=back9(day,ctx), noTT=near&&!!ctx&&ctx.longest!==undefined&&(ctx.longest||0)<12, isTT=week===27&&kind!=="e"&&!noTT&&!(back&&back.bigGap);
+  const back=back9(day,ctx), noTT=near&&!!ctx&&ctx.longest!==undefined&&(ctx.longest||0)<12, soft=near&&!!(ctx&&ctx.soft), isTT=week===27&&kind!=="e"&&!noTT&&!soft&&!(back&&back.bigGap);
   if(near&&ctx&&ctx.longest!==undefined&&!isTT)own=Math.min(own,Math.max(6,ctx.longest==null?20:Math.max(ctx.longest+1,Math.floor(1.1*ctx.longest))));
   if(back&&!isTT)own=Math.min(own,back.m);
   if(ride2)own=Math.min(own,12);
   if(isTT)return{id:"ttRun",rm:own>=20?20:14,sr:(own>=20?"20 min of running: ~5 min easy + 3 strides, then":"14 min of running: warm up with 10 min of walking and drills, then")
     +` a 1.5-mile TIME TRIAL, fresh, outdoors on a track or flat measured course · hold ${rep} (finish about ${rp.nextT}), empty the last 400 · season target 12:05 · log it: every pace updates`};
   const lv=(ctx&&ctx.acadHardWk&&+ctx.acadHardWk[week])||0;
-  const soft=near&&!!(ctx&&ctx.soft), easyOnly=kind==="e"||own<20||soft||week===22||week===29||ride2||back||lv>=2||!!(ap&&ap.easyOnly);
-  if(easyOnly)return{id:"easyRun",rm:own,sr:`${own} min easy on the road${own>=6&&!back&&!soft?" + 4 × 20 s relaxed strides":""}${kind==="e"?" · conversational pace · before the core block":""}${back?backCue(back):soft?" · nothing fast for two weeks after a shin comeback":lv>=2?" · every PT this week was 8/10 or harder, so no fast reps":week===13?" · if the academy ran at all this week, skip the run":week===27&&noTT?" · no time trial today: you have not run 12 min in one go in the last 30 days":""}`};
+  const easyOnly=kind==="e"||own<20||soft||week===22||week===29||ride2||back||lv>=2||!!(ap&&ap.easyOnly);
+  if(easyOnly)return{id:"easyRun",rm:own,sr:`${own} min easy on the road${own>=6&&!back&&!soft?" + 4 × 20 s relaxed strides":""}${kind==="e"?" · conversational pace · before the core block":""}${back?backCue(back):soft?" · nothing fast for two weeks after a shin comeback":lv>=2?" · every PT this week was 8/10 or harder, so no fast reps":week===27&&noTT?" · no time trial today: you have not run 12 min in one go in the last 30 days":""}${week===13?" · if the academy ran at all this week, skip the run":""}`};
   const [reps]=[["5 × 2 min",10],["4 × 3 min",12],["3 × 4 min",12]][week===19?1:week%3];
   return{id:"quality",rm:own,hard:true,sr:`${own} min of running: 6 min easy · ${reps} at ${rep}, walk 2 min after each (walks don't count) · easy to ${own}${week%2===1&&week!==19?" · then 2 × 150 m fast, about 28 s each, full walk-back":""} · ${week===19&&ptOf9(week,ctx).includes(3)?"start at 17:30 or later, 48 h after Thursday's PT":ptOf9(week,ctx).length?"at least 48 h after the academy's hardest run":"on fresh legs"}`};
 }
@@ -2153,16 +2154,18 @@ function acad9(week,dow,ctx,out,primer){
   /* The last month's runs obey the same rules as every other: none with a shin
      flag; after a gap, or on the return-to-run ladder, one easy run instead of
      the fast work (the ladder then puts its own stage there). */
-  const bk=back9(day,ctx), rtr=!!(ctx&&ctx.rtr), noRun=flag||rtr, gentle=!!bk||rtr;
+  const bk=back9(day,ctx), rtr=!!(ctx&&ctx.rtr), noRun=flag||rtr, ahead=daysBetween((ctx&&ctx.today)||todayMid(),day), soft=!!(ctx&&ctx.soft)&&ahead>=0&&ahead<7, gentle=!!bk||rtr||soft;
   /* Weeks 30–33 are fixed by date: his run comes off when PT is that day, or
-     would make four impact days in a row (the jog also leaves room for the mock). */
-  const hadPT=n=>dow-n>=0&&pt.includes(dow-n), crowd=isPT||(hadPT(1)&&hadPT(2)&&(week===30||hadPT(3)));
-  const easy1=(m,cue)=>{const n=bk?Math.min(m,bk.m):m;return{id:"easyRun",rm:n,sr:`${n} min easy${cue?" · "+cue:""}${bk?backCue(bk):""}`};};
+     would make four impact days in a row, or has used up the week's ceiling
+     (the jog also leaves room for the mock). */
+  const wk0=ctx&&ctx.acadPlan&&ctx.acadPlan[week], room=wk0?ceil9(week)-wk0.acad:99, noRoom=week===30?room<6||(room>=15&&room<21):room<10;
+  const hadPT=n=>dow-n>=0&&pt.includes(dow-n), crowd=isPT||(hadPT(1)&&hadPT(2)&&(week===30||hadPT(3)))||noRoom;
+  const easy1=(m,cue)=>{const n=bk?Math.min(m,bk.m):m;return{id:"easyRun",rm:n,sr:`${n} min easy${cue?" · "+cue:""}${bk?backCue(bk):soft?" · nothing fast for two weeks after a shin comeback":""}`};};
   const dG=daysBetween(day,(ctx&&ctx.gradT)||parseISO(GRAD9));
   const fin=x=>{const am=[...base.am,...(x.am||[])], pmL=x.pm||[], all=[...am,...pmL];
     return{...base,...x,am,pm:pmL,pmOff:!pmL.length,label:x.label,impact:all.some(y=>RUNIDS.includes(y.id)),strain:x.strain||(all.some(y=>y.id==="pz"||y.id==="quality"||y.id==="ttRun")?"mod":"easy"),
       mock:!!x.mock,retest:all.some(y=>y.id==="suAmrap")&&!x.mock,msg:x.msg||base.msg};};
-  if(!isGrad9(ctx)&&week>=30){const g=peakMoved9(week,dow,ctx,dG,{e1,pm,sm,rep,isPT,primer,flag:noRun||!!bk});if(g)return fin(g);}
+  if(!isGrad9(ctx)&&week>=30){const g=peakMoved9(week,dow,ctx,dG,{e1,pm,sm,rep,isPT,primer,flag:noRun,gentle,easy1,pt3:hadPT(1)&&hadPT(2)&&hadPT(3),crowd:crowd||(hadPT(1)&&hadPT(2)&&pt.includes(dow+1))});if(g)return fin(g);}
   /* The final moved more than 24 days away: these weeks are ordinary ones. */
   const slot=(!isGrad9(ctx)&&week>=30&&week<=33&&dG>24?slots9(week,ctx):slotsOf9(week,ctx))[dow]||"-", tok=slot.split(" ").filter(t=>t&&t!=="-"), has=t=>tok.includes(t);
 
@@ -2174,19 +2177,19 @@ function acad9(week,dow,ctx,out,primer){
   if(has("mock")){
     /* PT on the three days before, or no room left under the ceiling: no runs either. */
     const wk=ctx&&ctx.acadPlan&&ctx.acadPlan[week], full=!noRun&&((hadPT(1)&&hadPT(2)&&hadPT(3))||(!!wk&&wk.acad+15>ceil9(week)));
-    const off=noRun||full||!!(bk&&bk.bigGap);
+    const off=noRun||full||soft||!!(bk&&bk.bigGap);
     return fin({label:"MOCK PFT · Full Test Order",strain:"high",mock:true,am:[{id:"testday",sr:"~25 min warm-up, finishing 6–15 min before the first event"},{id:"suAmrap",sr:"Event 1 · 60 s ALL OUT · target 48 · log total + 15 s splits"},
       ...(off?[]:[{id:"t300",rm:2,sr:"Event 2 · 300 m FULL EFFORT, 5+ min after the sit-ups · target 55 s or better"}]),{id:"puAmrap",sr:`Event ${off?2:3} · 60 s ALL OUT, 5+ min after the ${off?"sit-ups":"300"} · target 43 · log total + 15 s splits`},
       ...(noRun||full?[]:off?[easy1(13,"5+ min after the push-ups")]:[{id:"ttRun",rm:13,sr:`Event 4 · 1.5 mi FULL EFFORT, 5+ min after the push-ups · hold ${rep} (finish about ${rp.nextT}), empty the last 400 · season target 12:00`}])],
-      msg:flag?"A shin flag in the last week: the 300 and the 1.5 mile are off this mock. Sit-ups and push-ups stay.":rtr?"You are on the return-to-run ladder: the 300 and the 1.5 mile are off this mock. Sit-ups and push-ups stay.":full?"PT has used this week's running, so the 300 and the 1.5 mile are off this mock. Sit-ups and push-ups stay.":off?"You have been off running too long for an all-out 300 and 1.5 mile today. One easy run instead. Sit-ups and push-ups stay.":null});
+      msg:flag?"A shin flag in the last week: the 300 and the 1.5 mile are off this mock. Sit-ups and push-ups stay.":rtr?"You are on the return-to-run ladder: the 300 and the 1.5 mile are off this mock. Sit-ups and push-ups stay.":full?"PT has used this week's running, so the 300 and the 1.5 mile are off this mock. Sit-ups and push-ups stay.":soft&&!(bk&&bk.bigGap)?"You are in the two weeks after a shin comeback, so no all-out 300 or 1.5 mile today. One easy run instead. Sit-ups and push-ups stay.":off?"You have been off running too long for an all-out 300 and 1.5 mile today. One easy run instead. Sit-ups and push-ups stay.":null});
   }
   if(has("rehearsal"))return fin({label:T+"Test-Order Rehearsal (sub-max)",pm:[suPaceItem(1,Math.max(20,Math.round(0.7*sm/suRate9(sm)*60)),suRate9(sm),0,(flag||gentle?"first":"first, after a 15 min warm-up: 10 min brisk walk, leg swings, 15 calf raises, 3 build-ups over 60 m")+" · at least 90 min after waking · not all-out"),
     ...(flag||gentle||crowd?[]:[{id:"speedEnd",rm:1,sr:"300 m at ~58 s (90%, not a full effort) · 5 min after the sit-ups"}]),{id:"puIso",sr:`1 set × ${Math.max(6,Math.round(.7*pm))} reps · ${puRate(pm)} a minute · 5 min after the ${flag||gentle||crowd?"sit-ups":"300"}`},
-    flag||crowd?spin(20,flag?"A shin flag in the last week, so no running.":"PT ran you today or the last three days, so no running of your own."):gentle?easy1(9,"5 min after the push-ups"):{id:"quality",rm:9,sr:`1 mile at ${rep}, 5 min after the push-ups · then stop`}]});
+    flag||crowd?spin(20,flag?"A shin flag in the last week, so no running.":"PT has run you enough today or this week, so no running of your own."):gentle?easy1(9,"5 min after the push-ups"):{id:"quality",rm:9,sr:`1 mile at ${rep}, 5 min after the push-ups · then stop`}]});
   if(has("bike42"))return fin({label:T+"Short Hard Bike",pm:[{id:"pz",sr:"30 min · 10 min warm-up · 4 × 2 min hard (Power Zone 5–6), 3 min easy between · easy to finish · sore or beaten up from the practicals? 20 min easy spin instead"}]});
   if(has("touch"))return fin({label:T+(flag||crowd?"Easy Spin + Pattern Touch":gentle?"Easy Run + Pattern Touch":"Goal-Pace Touch"),pm:[{id:"suLadder",sr:"1 set × 20 reps · at test pace, easy"},{id:"puIso",sr:"1 set × 15 reps · easy"},
     ...(flag||crowd?[spin(20)]:gentle?[...primer,easy1(14)]:[...primer,{id:"quality",rm:14,sr:`14 min of running: easy, with 3 × 90 s at ${rep} in the middle, 2 min walk between · sore or beaten up from the practicals? 20 min easy spin instead`}])]});
-  if(has("strides"))return fin({label:T+(noRun||crowd?"Easy Spin":bk?"Easy Run":"Easy + Strides"),pm:noRun||crowd?[spin(20)]:bk?[...primer,easy1(12,"if the academy ran today, skip this")]:[...primer,{id:"easyRun",rm:12,sr:"12 min easy, then 4 × 60 m at ~85%, full walk-back · if the academy ran today, skip this"}]});
+  if(has("strides"))return fin({label:T+(noRun||crowd?"Easy Spin":gentle?"Easy Run":"Easy + Strides"),pm:noRun||crowd?[spin(20)]:gentle?[...primer,easy1(12,"if the academy ran today, skip this")]:[...primer,{id:"easyRun",rm:12,sr:"12 min easy, then 4 × 60 m at ~85%, full walk-back · if the academy ran today, skip this"}]});
   if(has("prime"))return fin({label:T+"Prime, Don't Rest",pm:[flag||gentle||crowd?{id:"walk",sr:"20 min easy walk · carbs up today, low fibre, nothing new"}:{id:"strides",rm:1,sr:"20 min easy walk with 2 × 20 s strides at ~80% in the middle · carbs up today, low fibre, nothing new"}]});
   if(has("final"))return fin({label:"FINAL ASSESSMENT",strain:"high",am:[{id:"testday",sr:isGrad9(ctx)?"The test is 13:00–15:00, right after class (08:00–12:00) and written Test 24 (12:00–12:45). No lunch break is scheduled, so breakfast is your main meal: 110–160 g carbs, 25–30 g protein. Pack a bagel or oats for a mid-morning break and a banana for noon, before the written test. You get about 15 min to change and warm up: easy jog, leg swings, 3 build-ups. Then the playbook on the Plan tab.":TEST_FOOD9}],offMsg:null});
 
@@ -2228,7 +2231,7 @@ function acad9(week,dow,ctx,out,primer){
     else if(t==="spin")put({id:"recov",opt:true,sr:"30 min easy spin · optional"+(isPT?" · leave it out if PT was 8/10 or harder":"")});
     else if(t==="spin20")put(spin(20));
     else if(t==="easy30")(sat?am:pl).push(easyRide9(30));
-    else if(t==="jog6")put(...(noRun||crowd?[spin(20,"The mock is tomorrow, so nothing else today.")]:[...primer,{id:"easyRun",rm:6,sr:`6 min easy jog${bk?"":" with 3 relaxed strides"}. Nothing else today: the mock is tomorrow.${bk?backCue(bk):""}`}]));
+    else if(t==="jog6")put(...(noRun||crowd?[spin(20,"The mock is tomorrow, so nothing else today.")]:[...primer,{id:"easyRun",rm:6,sr:`6 min easy jog${gentle?"":" with 3 relaxed strides"}. Nothing else today: the mock is tomorrow.${bk?backCue(bk):soft?" · nothing fast for two weeks after a shin comeback":""}`}]));
     else if(t==="bike"||t==="bike43"){
       const hard=t==="bike43"&&!!(ctx&&ctx.acadHardAny);
       const it=am.some(x=>x.id==="ttRun"||x.id==="quality")?easyRide9(20,"straight after the run, to loosen the legs"):lv>=2||hard?easyRide9(30,hard?"PT has been 8/10 or harder, so easy is the session":"every PT this week was 8/10 or harder, so easy is the session")
@@ -2289,27 +2292,31 @@ function pre9(week,dow,dTest,ctx,out){
 /* ── IF THE FINAL MOVES off Fri 28 May: the v7 countdown, written for a
    Tuesday test and re-mapped for a Friday one. ── */
 function peakMoved9(week,dow,ctx,dG,q){
-  const{e1,pm,sm,rep,isPT,primer,flag}=q, ap=ctx.acadPlan&&ctx.acadPlan[week], over=!flag&&!!ap&&ap.acad+15>ceil9(week), off=flag||over;
+  const{e1,pm,sm,rep,isPT,primer,flag,gentle,easy1,crowd,pt3}=q, ap=ctx.acadPlan&&ctx.acadPlan[week], over=!flag&&(pt3||(!!ap&&ap.acad+15>ceil9(week))), off=flag||gentle||over;
   if(dG<0)return{label:"Day Off",offMsg:"The final is done. Walk if you like."};
   if(dG>24||dow===6)return null;
   /* The mock sits on the Saturday 18 to 24 days out, whatever weekday the
      final lands on, so there is always exactly one. A final in the first days
      of Week 33 or before takes it on Sat 8 May, the first one here. */
-  const sc=suRate9(sm),pc=puRate(pm),r=f=>Math.max(6,Math.round(f*pm)),spin={id:"recov",sr:BIKE.recovery(20)},no=x=>flag?[spin]:x;
+  const sc=suRate9(sm),pc=puRate(pm),r=f=>Math.max(6,Math.round(f*pm)),spin={id:"recov",sr:BIKE.recovery(20)};
+  /* His own run: a spin with a shin flag, or when PT has run him enough; one
+     easy run while he is coming back; otherwise as written. */
+  const own=m=>!flag&&!crowd&&!(ap&&ap.acad+m>ceil9(week)), rmOf=x=>x.reduce((a,y)=>a+(y.rm||0),0);
+  const no=x=>flag?[spin]:!own(rmOf(x))?[{id:"recov",sr:BIKE.recovery(20)+" PT has run you enough today or this week, so no running of your own."}]:gentle?[...primer,easy1(rmOf(x))]:x;
   const G={
-    24:{label:"MOCK PFT · Full Test Order",strain:"high",mock:true,msg:flag?"No 300 and no 1.5 mile today: a shin flag, or too long off running. Sit-ups and push-ups stay.":undefined,am:[{id:"testday",sr:"~25 min warm-up, finishing 6–15 min before the first event"},{id:"suAmrap",sr:"Event 1 · 60 s ALL OUT · target 48 · log total + 15 s splits"},
+    24:{label:"MOCK PFT · Full Test Order",strain:"high",mock:true,msg:flag||gentle?"No 300 and no 1.5 mile today: a shin flag, a comeback, or too long off running. Sit-ups and push-ups stay.":undefined,am:[{id:"testday",sr:"~25 min warm-up, finishing 6–15 min before the first event"},{id:"suAmrap",sr:"Event 1 · 60 s ALL OUT · target 48 · log total + 15 s splits"},
       ...(off?[]:[{id:"t300",rm:2,sr:"Event 2 · 300 m FULL EFFORT, 5+ min after the sit-ups · target 55 s or better"}]),{id:"puAmrap",sr:"60 s ALL OUT, 5+ min after the event before · target 43 · log total + 15 s splits"},
-      ...(off?[]:[{id:"ttRun",rm:13,sr:`Event 4 · 1.5 mi FULL EFFORT, 5+ min after the push-ups · hold ${rep}, empty the last 400 · season target 12:00`}])],
+      ...(flag||over?[]:gentle?[easy1(13,"5+ min after the push-ups")]:[{id:"ttRun",rm:13,sr:`Event 4 · 1.5 mi FULL EFFORT, 5+ min after the push-ups · hold ${rep}, empty the last 400 · season target 12:00`}])],
       ...(over?{msg:"PT has used this week's running, so the 300 and the 1.5 mile are off this mock. Sit-ups and push-ups stay."}:{})},
     21:{label:"T−21 · Hard Bike",pm:[{id:"pz",sr:BK7.v44}]},
     17:{label:"T−17 · Full Obstacle Rehearsal",am:[{id:"obRun"}]},
     14:{label:"T−14 · Test-Order Rehearsal (sub-max)",pm:[{id:"suIso",sr:`1 set × ${Math.round(.7*sm)} reps · ${sc} a minute · first, at least 90 min after waking`},{id:"puIso",sr:`1 set × ${r(.7)} reps · ${pc} a minute · 5 min after`},...no([{id:"quality",rm:9,sr:`1 mile at ${rep}, 5 min after the push-ups · then stop`}])]},
     10:{label:"T−10 · Last Heavy Lower",pm:[{id:"dl",sr:leg9("dl",e1,2,3)},{id:"calfSol",sr:sol7(e1,2)}]},
     6:{label:"T−6 · Bike Intensity",pm:[{id:"pz",sr:"30 min · 10 min warm-up · 4 × 2 min hard (Power Zone 5–6), 3 min easy between · easy to finish"}]},
-    5:{label:flag?"T−5 · Easy Spin":"T−5 · Goal-Pace Touch",pm:no([...primer,{id:"quality",rm:14,sr:`14 min of running: easy, with 3 × 90 s at ${rep} in the middle, 2 min walk between`}])},
-    3:{label:flag?"T−3 · Easy Spin":"T−3 · Easy + Strides",pm:no([...primer,{id:"easyRun",rm:12,sr:"12 min easy, then 4 × 60 m at ~85%, full walk-back"}])},
+    5:{label:!own(14)?"T−5 · Easy Spin":gentle?"T−5 · Easy Run":"T−5 · Goal-Pace Touch",pm:no([...primer,{id:"quality",rm:14,sr:`14 min of running: easy, with 3 × 90 s at ${rep} in the middle, 2 min walk between`}])},
+    3:{label:!own(12)?"T−3 · Easy Spin":gentle?"T−3 · Easy Run":"T−3 · Easy + Strides",pm:no([...primer,{id:"easyRun",rm:12,sr:"12 min easy, then 4 × 60 m at ~85%, full walk-back"}])},
     2:{label:(ctx.gradT.getDay()+6)%7===2?"T−2 · Easy Touch":"T−2 · Spin Only",pm:[spin]},
-    1:{label:"T−1 · Prime, Don't Rest",pm:[flag?{id:"walk",sr:"20 min easy walk"}:{id:"strides",rm:1,sr:"20 min easy walk with 2 × 20 s strides at ~80% in the middle · carbs up, low fibre, nothing new"}]},
+    1:{label:"T−1 · Prime, Don't Rest",pm:[flag||gentle||crowd?{id:"walk",sr:"20 min easy walk"}:{id:"strides",rm:1,sr:"20 min easy walk with 2 × 20 s strides at ~80% in the middle · carbs up, low fibre, nothing new"}]},
     0:{label:"FINAL ASSESSMENT",strain:"high",am:[{id:"testday",sr:"Main meal 2.5–3 h before (110–160 g carbs, 25–30 g protein), a banana 45 min before. Warm-up ~25 min if they allow it, finishing 6–15 min before the start. Then the playbook on the Plan tab."}]},
   };
   const gT=ctx.gradT, fri=(gT.getDay()+6)%7===4, k=fri?{20:24,17:21,13:17,10:14,6:10,4:6,3:5,2:3,1:1,0:0}[dG]:dG, g=k!=null?G[k]:null;
@@ -2322,8 +2329,8 @@ function peakMoved9(week,dow,ctx,dG,q){
   if(g&&k!==24)return fri&&k!==dG?{...g,label:g.label.replace(/^T−\d+/,`T−${dG}`)}:g;
   const lift=!isPT&&dow<5;
   /* Upper B and A take turns over the lifting evenings, B first, whatever weekdays they fall on. */
-  const kOf=n=>fri?{20:24,17:21,13:17,10:14,6:10,4:6,3:5,2:3,1:1,0:0}[n]:n, eve=n=>{const i=week*7+dow-(n-dG),d=i%7;return d<5&&!G[kOf(n)]&&!ptOf9(Math.floor(i/7),ctx).includes(d);};
-  let nth=0;for(let n=23;n>dG;n--)if(eve(n))nth++;
+  const kOf=n=>fri?{20:24,17:21,13:17,10:14,6:10,4:6,3:5,2:3,1:1,0:0}[n]:n, eve=n=>{const i=week*7+dow-(n-dG),d=i%7;return d<5&&(n===24||!G[kOf(n)])&&!ptOf9(Math.floor(i/7),ctx).includes(d);};
+  let nth=0;for(let n=24;n>dG;n--)if(eve(n))nth++;
   const ab=nth%2?"A":"B";
   if(dG>8)return lift?{label:`T−${dG} · Upper ${ab}, Light`,pm:upper9(ab,e1,"easy",{su:[suEasyItem(2,15)],pu:[puA9(week,pm,true)],rounds:2,light:true})}:dG>10?{label:`T−${dG} · Core`,pm:trunk9(week)}:{label:`T−${dG} · ${isPT?"PT Only":"Day Off"}`,offMsg:isPT?"Nothing after PT tonight.":"Day off. Walk if you like."};
   return{label:`T−${dG} · Easy`,pm:dG>=4&&lift?[{id:"suIso",sr:`1 set × ${Math.round(.5*sm)} reps · ${sc} a minute · easy`},{id:"puIso",sr:`1 set × ${r(.5)} reps · ${pc} a minute · easy`},spin]:[spin]};
@@ -2454,20 +2461,21 @@ function buildDayRaw(week,dow,dTest,ctx){
        short of failure instead of two. */
     const wake="From today, get up at your academy alarm time.";
     const push=L=>L.map(x=>({...x,sr:(x.sr||"").replace("leave 2 reps in every set","last set 1 rep short of failure")}));
-    const x12=su9(12,_sm,false), why="a shin flag in the last week", bk12=back9(dateOf(week,dow),ctx);
+    const x12=su9(12,_sm,false), why="a shin flag in the last week", bk12=back9(dateOf(week,dow),ctx), soft12=!!bk12||!!(ctx&&ctx.soft), cue12="nothing fast for two weeks after a shin flag";
     const W12=[
       {l:(trendClean?"Easy Run":"Easy Ride")+" + Obstacle Practice + Upper A",msg:wake,am:[...(trendClean?[...primer,{id:"easyRun",rm:12,sr:`12 min easy jog, at a pace you could talk at${bk12?backCue(bk12):""}`}]:[easyZ(20,why+", so no run")]),
         {id:"ob",sr:trendClean?"~12 min, straight after the run · belted car exit × 3 · low step-overs with turns · over the bench 3 times · drag 165 lb 2 × 15 m · carry 25 lb 40 m · no wall at home, leave it out · if you never did the 165 lb drag, use 135":`~10 min · walk the order only, no jumps: ${why} · belted car exit × 3 · step-overs · drag 135 lb 2 × 15 m · carry 25 lb 40 m`}],
        pm:[suPaceItem(x12.n,30,x12.pace,60),...push(upper7("A",e1,vol)),puA9(12,_pm,true),neck9(1)],impact:trendClean},
       {l:"4 × 3 Bike + Last Lower Before Day One + Core",msg:"About 67 min, plus a 30 min boot walk any time today.",am:[{id:"pz",sr:BK7.v43+" · the engine stays sharp; the legs stay fresh"}],
        pm:[{id:"squat",sr:liftSr7("squat",e1,vol)},{id:"dl",sr:liftSr7("dl",e1,vol,"your last barbell lower-body session before day one")},{id:"calfSol",sr:sol7(e1,2)},...trunk9(12),{...boot(week),sr:boot(week).sr+" · day 1 of 3 in a row in boots"}],strain:"mod"},
-      {l:`PT Simulation + ${trendClean?"Easy Run":"Easy Ride"} + Upper B`,am:[...(trendClean?primer:[]),{id:"ptSim",sr:`Push-ups 60 (4 × 15) · ab work 60 (20 sit-ups + 40 flutter-kick four-counts) · ${trendClean&&!bk12?"40 jumping jacks · 10 step-back burpees":"no jacks or burpees: "+(trendClean?"you are just back from a shin flag or a gap":why)} · to a called cadence, then walk 3 min and go straight into the ${trendClean?"run":"ride"}`},trendClean?{id:"easyRun",rm:12,sr:bk12?`12 min easy on grass, no strides${backCue(bk12)}`:"12 min run on grass: easy, with 4 × 20 s relaxed strides at the end, walk back between"}:easyZ(20,why+", so no run")],
+      {l:`PT Simulation + ${trendClean?"Easy Run":"Easy Ride"} + Upper B`,am:[...(trendClean?primer:[]),{id:"ptSim",sr:`Push-ups 60 (4 × 15) · ab work 60 (20 sit-ups + 40 flutter-kick four-counts) · ${trendClean&&!soft12?"40 jumping jacks · 10 step-back burpees":"no jacks or burpees: "+(trendClean?"you are just back from a shin flag or a gap":why)} · to a called cadence, then walk 3 min and go straight into the ${trendClean?"run":"ride"}`},trendClean?{id:"easyRun",rm:12,sr:bk12?`12 min easy on grass, no strides${backCue(bk12)}`:soft12?`12 min easy on grass, no strides · ${cue12}`:"12 min run on grass: easy, with 4 × 20 s relaxed strides at the end, walk back between"}:easyZ(20,why+", so no run")],
        pm:[...push(upper7("B",e1,vol)),{id:"bootWalk",sr:"Wear the duty boots ~3 h today (standing, errands) — day 2 of 3 in a row"}],impact:trendClean},
       {l:"Sit-Ups + Upper C + Core · Last Lifting Before Day One",am:[],
        pm:[suSprintItem(x12.s,x12.sp),...upper7("C",e1,vol).slice(0,-1),{id:"kneeRaise",sr:"3 sets × 10 reps · 60 s rest"},...upper7("C",e1,vol).slice(-1),neck9(1),{id:"bootWalk",sr:"Wear the duty boots ~3 h today (standing, errands) — day 3 of 3 in a row. The academy is five days running; this is the rehearsal for the next-day recovery."}]},
       {l:"New Year's Day · Nothing Required",am:[{id:"walk",opt:true,sr:"Optional · 20–30 min walk. Nothing is required today, and no boots."}],pm:[],off:true},
       !trendClean?{l:"Easy Ride · No Road Run",am:[easyZ(45,why+", so the road run is off")],pm:[],off:true}
       :bk12?{l:"Easy Run · First Run Back",impact:true,am:[...primer,{id:"easyRun",rm:Math.min(26,bk12.m),sr:`${Math.min(26,bk12.m)} min easy on grass${backCue(bk12)}`}],pm:[],off:true}
+      :soft12?{l:"Easy Road Run",impact:true,am:[...primer,{id:"easyRun",rm:20,sr:`20 min easy on the road in your academy PT shoes, starting at 07:50 (roll-call time on Monday) · ${cue12}`},easyZ(30,"straight off the run")],pm:[],off:true}
       :{l:"Formation Rehearsal · 26 Min On The Road",impact:true,am:[...primer,{id:"longRun",rm:26,sr:"26 min on the road in your academy PT shoes, starting at 07:50 (roll-call time on Monday): 16 min easy, then 10 min at 10:30–11:00/mile, at least 10 min of it in step behind a partner, holding their stride · if your longest run since 3 Dec was under 24 min, run that plus 2 min instead"},easyZ(30,"straight off the run")],pm:[],off:true},
     ];
     const m=(week===11?W11:W12)[dow];
@@ -3125,6 +3133,7 @@ function runHistory9(H,today){
       if(r&&i>1)last={i,m:r};
       else if(p&&((isMiss((H.status||{})[k])&&runMinOf(p)>0)||p.substituted))lost=true;
     }
+    if(i<=13&&painOn(H,k)){soft=true;if(last!=null){lost=shin=true;if(stopOn(k))stop=true;}}   // Week 11 can still show an easy run inside a flag
   }
   const back=!!last&&last.i>=7&&lost;
   return{longest,comeback:back?last.m:null,backDays:back?last.i:null,backShin:back&&shin,backStop:back&&stop,soft};
@@ -3165,7 +3174,9 @@ function trendFor(H,w,d,today){
   const k=B(w,d),f=H.built&&H.built[k];
   const runs=f?["am","pm"].flatMap(s=>(f[s]||[]).map((x,i)=>RUNIDS.includes(x.id)?`${k}-${s}-${i}`:null)).filter(Boolean):[];
   const ran=runs.length>0&&runs.every(x=>(H.done||{})[x]);
-  const skip=isV9(w)&&w===today.week&&d===today.dow&&ran;
+  /* Undoing a swap whose ride is ticked puts the run he did back, flag or not. */
+  const L=f&&f._sub&&!(H.subs||{})[k]?["am","pm"].flatMap(s=>(f[s]||[]).map((x,i)=>[x.id,`${k}-${s}-${i}`])):[], ride=L.find(([id])=>RIDEIDS.includes(id));
+  const skip=isV9(w)&&((w===today.week&&d===today.dow&&ran)||(!!ride&&!!(H.done||{})[ride[1]]));
   return trendOfScan(shinScanOf(H,w,d,skip),w);
 }
 /* Check-offs are keyed by position. When a saved day's list changes, move his
@@ -3808,7 +3819,10 @@ function App(){
   const closed=(w,d)=>{const k=B(w,d),f=built[k];if(!isV9(w)||w!==tdy.week||d!==tdy.dow||!f||(f._sub||null)!==(subs[k]||null))return null;
     const L=[...f.am.map((x,i)=>[x,`${k}-am-${i}`]),...f.pm.map((x,i)=>[x,`${k}-pm-${i}`])].filter(([x])=>!x.opt),R=L.filter(([x])=>RUNIDS.includes(x.id)||x.id==="pz"),all=Q=>Q.length>0&&Q.every(([,q])=>done[q]);
     return all(R)||all(L)?f:null;};
-  const liveDay=(w,d)=>closed(w,d)||buildDay(w,d,dtf(w,d),{...ctx,sub:subs[B(w,d)]||null,trend:trendFor(H,w,d,tdy)});
+  /* A run he has ticked today never leaves the list or gets shorter, even with the hard ride still open. */
+  const liveDay=(w,d)=>{const c=closed(w,d);if(c)return c;const k=B(w,d),f=built[k],p=buildDay(w,d,dtf(w,d),{...ctx,sub:subs[k]||null,trend:trendFor(H,w,d,tdy)});
+    if(!isV9(w)||w!==tdy.week||d!==tdy.dow||!f||(f._sub||null)!==(subs[k]||null)||runMinOf(p)>=runMinOf(f))return p;
+    return ["am","pm"].every(s=>f[s].every((x,i)=>!RUNIDS.includes(x.id)||done[`${k}-${s}-${i}`]))?f:p;};
   const isPastDay=(w,d)=>dateOf(w,d)<todayMid();
   const planOf=(w,d)=>{const f=built[B(w,d)];return f&&isPastDay(w,d)?f:liveDay(w,d);};
   const keysOf=(w,d)=>{
@@ -4051,6 +4065,7 @@ function App(){
   const screenWall=plan.impact&&plan.taper!=null&&!screenDone;
   const sBad=!!sVerdict&&(sVerdict.k==="backoff"||sVerdict.k==="stop");
   const blockedForImpact=plan.impact&&(iGate.k==="stop"||iGate.k==="swap"||flagsHit>0||screenWall||sBad);
+  const runKeys=["am","pm"].flatMap(s=>plan[s].map((x,i)=>RUNIDS.includes(x.id)?`${b}-${s}-${i}`:null)).filter(Boolean), ranDay=runKeys.length>0&&runKeys.every(k=>done[k]);
   const acadDayBlocked=isAcademy(week)&&plan.cls==="pt"&&(iGate.k==="stop"||iGate.k==="swap"||flagsHit>0||mGate.k==="back"||trend>=3||sBad);
   const daysToAcademy=daysBetween(todayMid(),dateOf(ACADEMY_WK,0));
   const latest=k=>{const r=[...scores].reverse().find(x=>x[k]!=null&&x[k]!=="");return r?r[k]:null;};
@@ -4243,14 +4258,14 @@ function App(){
           {trend<3&&twice14&&(
             <div>
               <Note color="var(--warn)">
-                <strong className="k" style={{color:"var(--warn)"}}>Two shin flags in 14 days.</strong> {isAcademy(week)?"Your own runs are off until 14 days after the second flag, and an easy ride takes their place.":"Running drops to 70% of your last full week and is all easy for two weeks."} No fast running, no jumps. The calorie deficit is paused until the shins have been quiet for 14 days.
+                <strong className="k" style={{color:"var(--warn)"}}>Two shin flags in 14 days.</strong> {isV9(week)?"Your own runs are off until 14 days after the second flag, and an easy ride takes their place.":"Running drops to 70% of your last full week and is all easy for two weeks."} No fast running, no jumps. The calorie deficit is paused until the shins have been quiet for 14 days.
               </Note>
             </div>
           )}
           {trend>0&&trend<3&&!twice14&&(
             <div>
               <Note color="var(--caution)">
-                <strong className="k" style={{color:"var(--caution)"}}>Shin flag in the last 7 days.</strong> {isAcademy(week)?"Your own runs are off for a week after it, the same weekday included, and an easy ride takes their place. If academy PT hurts, tell the staff the same day.":"Goal-pace reps, time trials and jumps are out until seven days have passed without one. Easy runs carry on; use Swap The Run on any day you would rather ride."}
+                <strong className="k" style={{color:"var(--caution)"}}>Shin flag in the last 7 days.</strong> {isV9(week)?"Your own runs are off for a week after it, the same weekday included, and an easy ride takes their place."+(isAcademy(week)?" If academy PT hurts, tell the staff the same day.":""):"Goal-pace reps, time trials and jumps are out until seven days have passed without one. Easy runs carry on; use Swap The Run on any day you would rather ride."}
               </Note>
             </div>
           )}
@@ -4270,7 +4285,7 @@ function App(){
           {blockedForImpact&&!screenWall&&(
             <div>
               <Note color="var(--caution)">
-                <strong className="k" style={{color:"var(--caution)"}}>Today has running or jumps, and your shins flagged.</strong> Skip the jumps and use <strong style={{color:"var(--tx)"}}>Swap The Run</strong> below — the bike and rower put nothing through the shin. Keep the lifting. The TrueForm is <strong style={{color:"var(--tx)"}}>not</strong> a substitute: every minute on it is running. Boot walks stay only if walking is pain-free.
+                {isV9(week)&&ranDay?<><strong className="k" style={{color:"var(--caution)"}}>Your shins flagged after this run.</strong> No more running or jumps today; the change starts tomorrow. Leave Swap The Run alone: this run is done. Keep the lifting.</>:<><strong className="k" style={{color:"var(--caution)"}}>Today has running or jumps, and your shins flagged.</strong> Skip the jumps and use <strong style={{color:"var(--tx)"}}>Swap The Run</strong> below — the bike and rower put nothing through the shin. Keep the lifting. The TrueForm is <strong style={{color:"var(--tx)"}}>not</strong> a substitute: every minute on it is running. Boot walks stay only if walking is pain-free.</>}
               </Note>
             </div>
           )}
@@ -4554,7 +4569,7 @@ function App(){
                           <button className="btn-ghost" onClick={()=>setShinOpen(false)} disabled={has||rtr!=null} style={has||rtr!=null?{opacity:.4}:null}>Close</button>
                         </div>
                         <div className="fine" style={{marginTop:12}}>
-                          <strong style={{color:"var(--tx-2)"}}>The rules.</strong> Carry on: no pain, or 2/10 or less that fades in the first ten minutes and is gone next morning. Back off: 3–4/10 during a run, pain that does not fade, or any shin pain at first steps next morning. Stop: 5/10 or more, pain that builds as you run, pain walking, at rest or at night, a tender spot on the bone smaller than 2 inches, or pain hopping on one leg. {isAcademy(week)?"Two flags in 14 days: none of your own runs until 14 days after the second one.":"Two flags in 14 days drops running to 70% for two weeks."} The full rules are on the Plan tab.
+                          <strong style={{color:"var(--tx-2)"}}>The rules.</strong> Carry on: no pain, or 2/10 or less that fades in the first ten minutes and is gone next morning. Back off: 3–4/10 during a run, pain that does not fade, or any shin pain at first steps next morning. Stop: 5/10 or more, pain that builds as you run, pain walking, at rest or at night, a tender spot on the bone smaller than 2 inches, or pain hopping on one leg. {isV9(week)?"Two flags in 14 days: none of your own runs until 14 days after the second one.":"Two flags in 14 days drops running to 70% for two weeks."} The full rules are on the Plan tab.
                         </div>
                       </>
                     )}
@@ -4816,7 +4831,7 @@ function App(){
           <Fold id="f11" f={F} title={<>SHIN RULES · REPORT ONLY WHEN SOMETHING HURTS</>}>
             {[["Carry on","No pain, or 2/10 or less that fades in the first ten minutes and is gone the next morning.","var(--ok)"],
               ["Back off","3–4/10 during a run, pain that does not fade, or any shin pain at first steps the next morning. Swap your next two runs to the bike at 1.5× the minutes. No fast running or jumps for 7 days. Then repeat the last pain-free week before you progress.","var(--caution)"],
-              ["Twice",isAcademy(week)?"Two flags inside 14 days: none of your own runs until 14 days after the second one. An easy ride takes their place. The calorie deficit is paused.":"Two flags inside 14 days: running drops to 70% of the last pain-free week, all easy, for two weeks. The calorie deficit is paused.","var(--caution)"],
+              ["Twice",isV9(week)?"Two flags inside 14 days: none of your own runs until 14 days after the second one. An easy ride takes their place. The calorie deficit is paused.":"Two flags inside 14 days: running drops to 70% of the last pain-free week, all easy, for two weeks. The calorie deficit is paused.","var(--caution)"],
               ["Stop","5/10 or more, pain that builds as you run, pain walking, at rest or at night, a tender spot on the bone smaller than 2 inches, or pain hopping on one leg. No running or jumping. See a sports-medicine doctor before you run again.","var(--warn)"],
               ["Academy","You cannot swap the academy's run. Tell the PT staff the same day and use their injury pathway. Your own running goes to zero.","var(--tx-2)"],
               ["Return","Pain-free walking and 10 pain-free hops per leg first. Restart at half the last pain-free week on alternate days, add 10–15% a week, no fast running for two weeks. The ladder in the Shins card walks you through it.","var(--ok)"]].map(([k,v,c])=>(

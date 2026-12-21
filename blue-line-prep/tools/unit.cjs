@@ -300,6 +300,34 @@ const harness=`
   // first session of a lift after four weeks is two sets; neck adds reps before weight; core in Week 30
   ok("squat and deadlift come back at two sets on 13 Feb, 20 Mar and 27 Mar",[[18,5],[23,5],[24,5]].every(([w,d])=>/^2 sets/.test(items(day(w,d)).find(x=>x.id==="squat"||x.id==="dl").sr)));
   ok("neck raises: no plate on 12 Mar",/no plate yet/.test(items(day(22,4)).find(x=>x.id==="neckPlate").sr));ok("Week 30 keeps a core day",cnt(30,CORE_IDS)>=1);}
+  // third review: the two weeks after a shin comeback, a moved final, Week 12, history
+  {const at=(w,d,o)=>day(w,d,mk({today:dateOf(w,d),...o})), text=p=>items(p).map(x=>x.sr||"").join(" ~ "), FAST=["ttRun","quality","t300","speedEnd","strides"], skippedDays=(...k)=>Object.fromEntries(k.map(x=>[x,"skipped"]));
+  const f1=[];for(let w=12;w<=33;w++)for(let d=0;d<6;d++){const p=at(w,d,{soft:true,longest:25});if(hasAny(p,FAST)||/relaxed strides|4 × 60 m|jumping jacks ·|full effort/i.test(text(p).replace(/not a full effort|no strides/g,"")))f1.push(w+"-"+d+" "+p.label);}
+  ok("two weeks after a shin comeback: nothing fast on any day of Weeks 12–33",f1.length===0,f1.slice(0,8).join(" | "));
+  const m1=at(30,5,{soft:true});ok("8 May mock inside those two weeks: sit-ups, push-ups and one easy run, with the reason",hasAny(m1,["suAmrap"])&&hasAny(m1,["puAmrap"])&&runM(m1)===13&&/two weeks after a shin comeback/.test(m1.msg));
+  const t1=at(27,5,{soft:true,longest:25});ok("17 Apr inside those two weeks: easy run, no trial",hasAny(t1,["easyRun"])&&!/Trial/.test(t1.label),t1.label);
+  const sk=at(26,5,{soft:true,longest:25,status:skippedDays("26-0","26-1","26-2","26-3","26-4")});ok("days off inside those two weeks do not bring strides back",runM(sk)>0&&!/strides/.test(text(sk)));
+  const j2=at(12,5,{soft:true});ok("2 Jan after a December shin flag: 20 min easy, not the 26 min rehearsal",runM(j2)===20&&/shin flag/.test(text(j2)),j2.label);
+  // a flag in Week 11 with an easy run after it
+  const H={built:{},status:{},done:{},acad:{},pmPain:{"11-2":6},pmShape:{},amPain:{},flags:{},runAct:{},subs:{}};[[11,0,20],[11,2,13],[11,5,20]].forEach(([w,d,m])=>{H.built[w+"-"+d]={am:[{id:"easyRun",rm:m,sr:"x"}],pm:[]};});
+  const h1=runHistory9(H,dateOf(12,5));ok("a flag on 23 Dec still counts on 2 Jan, though Week 11 showed a run on 26 Dec",h1.comeback===20&&h1.backStop&&h1.soft,JSON.stringify(h1));
+  // a final on another date
+  const F5=(iso,o)=>mk({T:[...TESTS.slice(0,2),{date:iso,label:"Academy FINAL assessment",d:parseISO(iso)}],...o}), on=(iso,w,d,o)=>day(w,d,F5(iso,{today:dateOf(w,d),...o}));
+  ok("a moved final: he runs again after a comeback, easily",runM(on("2027-05-27",30,5,{soft:true}))===13&&runM(on("2027-05-27",32,5,{comeback:9,backDays:10,backShin:true,soft:true,longest:20}))===9&&!hasAny(on("2027-05-27",32,5,{soft:true}),FAST));
+  const pt5=[];for(const iso of ["2027-05-25","2027-05-26","2027-05-27","2027-06-01","2027-06-02","2027-06-03","2027-06-04"]){const c5=F5(iso);let row=0;for(let w=30;w<=34;w++)for(let d=0;d<7;d++){const p=day(w,d,c5),r=runM(p)>0,pt=ptOf9(w,c5).includes(d);if(r&&pt)pt5.push(iso+" "+w+"-"+d+" run on PT day");row=r||pt?row+1:0;if(row>3)pt5.push(iso+" "+w+"-"+d+" four in a row");}}
+  ok("a moved final: no own run on a PT day, never four impact days in a row",pt5.length===0,pt5.slice(0,5).join(" | "));
+  ok("final on 27 May: light evenings alternate from the first one",[0,1,2].map(d=>/Upper B/.test(on("2027-05-27",30,d).label)?"B":"A").join("")==="BAB");
+  // Weeks 30 and 32 with more PT than planned
+  const room=(w,days,per,d)=>{const acadPT={[w]:days},c=mk({acadPT,today:dateOf(w,d)});c.acadPlan=academyWeeks9({logged:{[w]:{run:days.length*per,per,days:days.length}},ownPre:OWN,nowW:w,ctx:c,peak:true});return[c,c.acadPlan[w].acad];};
+  const [c30,a30]=room(30,[0,1,2],30,4),w30=[0,1,2,3,4,5].reduce((a,d)=>a+runM(day(30,d,c30)),0);ok("Week 30 with three PT days stays under its ceiling",a30+w30<=ceil9(30),a30+"+"+w30);
+  const [c32,a32]=room(32,[0,1,4],40,3);ok("20 May: no own run when PT has used the ceiling",a32>=ceil9(32)&&runM(day(32,3,c32))===0,a32+"");
+  // words
+  ok("a swapped run: the other lines name the ride",["2","5","0"].every(d=>!/(straight|go straight) (after|off|into) the run/.test(text(at(12,+d,{sub:"bike"})))));
+  const b7=at(13,3,{comeback:10,backDays:9,backShin:true,soft:true,longest:20});ok("7 Jan keeps its skip rule on a first run back",/if the academy ran/.test(text(at(13,3,{soft:true,longest:20})))&&/if the academy ran/.test(text(at(13,3,{status:{"13-0":"sick","13-1":"sick"}}))),text(b7).slice(0,120));
+  const pm9=mk({acadPT:{19:[0,2,4]},today:dateOf(20,4),status:{"19-4":"skipped"}});ok("no catch-up maxes when last Friday had none",!hasAny(day(20,4,pm9),["suAmrap"])&&hasAny(day(20,4,mk({today:dateOf(20,4),status:{"19-4":"skipped"}})),["suAmrap"]));
+  // undoing a swap on a finished day with a shin flag
+  const U={built:{"19-5":{am:[{id:"z2",sr:"r"}],pm:[],_sub:"bike"}},done:{"19-5-am-0":true},subs:{},pmPain:{"19-5":4},pmShape:{},amPain:{},flags:{},status:{},acad:{}},td={week:19,dow:5};
+  ok("undoing a swap on a finished, flagged day gives the run back",trendFor(U,19,5,td)===0&&trendFor({...U,done:{}},19,5,td)>0);}
   // the last month
   {const lbl=(w,d,c)=>day(w,d,c).label;
   ok("mock PFT on Sat 8 May, final on Fri 28 May",day(30,5).mock&&/FINAL ASSESSMENT/.test(lbl(33,4)),lbl(30,5));
