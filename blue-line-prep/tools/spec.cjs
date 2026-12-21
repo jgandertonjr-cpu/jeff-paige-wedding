@@ -17,7 +17,7 @@ const harness=`
   P("## Calendar");P("");
   P("| Item | Value |");P("|---|---|");
   P("| Week 1 | Mon 12 Oct 2026 |");P("| v7 starts (\`V7_FROM\`) | Week "+V7_FROM+" = "+isoOf(dateOf(V7_FROM,0))+" |");
-  P("| Time trials (\`TT_WKS\`) | Weeks "+TT_WKS.join(", ")+" (Saturdays) |");P("| Mock PFT | Week "+MOCK_PFT.w+" Tue = "+isoOf(dateOf(MOCK_PFT.w,MOCK_PFT.d))+" |");
+  P("| Time trials (\`TT_WKS\`) | Weeks "+TT_WKS.join(", ")+" (Saturdays) |");P("| Mock PFT | Sat 8 May (the 22 Dec mock was dropped on 21 Dec) |");
   P("| Academy starts (\`ACADEMY_WK\`) | Week "+ACADEMY_WK+" = "+isoOf(dateOf(ACADEMY_WK,0))+" |");P("| Light running weeks (\`DELOADS\`) | "+DELOADS.join(", ")+" |");
   P("| Final assessment default | "+GRAD_T_DEFAULT+" |");P("| Calendar ends | Week "+TOTAL_WEEKS+" |");P("");
   P("## Week summary");P("");

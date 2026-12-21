@@ -34,7 +34,7 @@ Break these and he loses check-offs, or the program restarts under him.
 7. **Test in a browser with realistic data,** not an empty store. `.claude/launch.json` starts the Eleventy dev server on port 8080; the app is at `/blue-line-prep.html`. Seed `localStorage['blp-v6']` with ticks for the past weeks (use `window.__blp.trackKeys`) and confirm the streak and past days are intact. Without `node_modules`, the `blp-static` entry in `.claude/launch.json` serves the repo root on port 8137 instead (the app is then at `/src/blue-line-prep.html`), and §11 describes a ready-made seed and screenshot helper.
 8. **Do not deploy without his OK.** Deployment is a push to `main`.
 9. **Anything saved goes through `snap()`** in `App`. The autosave and the backup export both write exactly that object. Add a new saved field there, and load it with a default in the load effect.
-10. **Freeze the structure until the mock PFT (22 Dec 2026).** The program was rewritten three times on 2 Nov and again on 4 Nov. He agreed that after v7 only the numbers move. Do not restructure the week before the mock unless he asks or a rule in §6 requires it.
+10. **The December mock is off (his call, 21 Dec 2026).** He wants to train straight through to day one. Do not add a test, a max or a taper before 4 Jan. Weeks already trained still never change.
 
 ---
 
@@ -156,7 +156,7 @@ Break these and he loses check-offs, or the program restarts under him.
 | 30 Nov (8) | 57 | 4 | 22 | 13 | 130 | Sat 5 Dec time trial |
 | 7 Dec (9) | 62 | 4 | 24 | 12 | 155 | Mon 4×3 min |
 | 14 Dec (10) | 66 | 4 | 25 | 14 | 165 | Mon 3×4 min plus 1×2 min |
-| 21 Dec (11) | 58 | 4 | 22 | 14 | 85 | Tue 22 Dec mock PFT |
+| 21 Dec (11) | 53 | 3 | 20 | 14 | 150 | Full training week, no mock |
 | 28 Dec (12) | 60 | 4 | 26 | 0 | 115 | Sat 2 Jan, 26 min on the road |
 
 - **Longest-run rule:** no run more than 10% longer than the longest of the previous 30 days. This is the one load rule with good evidence (§7).
@@ -178,9 +178,9 @@ Break these and he loses check-offs, or the program restarts under him.
 - Friday: 60 seconds of sit-ups all-out, 5 minutes, 60 seconds of push-ups all-out, before lifting. 13, 20, 27 Nov, 4 and 11 Dec. On 18 Dec it is an easy pace set because the mock is four days later.
 - Every dose reads the latest logged max.
 
-**Mock and arrival weeks (Weeks 11–12)**
-- Mon 21 Dec: a 6-minute jog and nothing else. Tue 22 Dec: mock PFT in test order. Running then holds at 58 and 60 minutes, all easy.
-- Lifting at two-thirds volume. Last lifting day is Thu 31 Dec.
+**Arrival weeks (Weeks 11–12)**
+- Week 11 is a normal full week: Mon goal-pace run + Upper A · Tue threshold bike + squat + core · Wed easy run + Upper B · Thu 4 × 4 bike + deadlift + knee raises · Fri (Christmas) 30 min ride + core · Sat 20 min easy, 6 h in boots, Upper C. Sit-ups come first on Mon and Wed, at latest max + 6 a minute with no floor. See §13.
+- Week 12: lifting at two-thirds volume. Last lifting day is Thu 31 Dec.
 - Full day in boots Sat 26 Dec. 26 minutes on the road at 07:30 on Sat 2 Jan.
 
 **What v7 removed, and why**
@@ -240,7 +240,6 @@ Break these and he loses check-offs, or the program restarts under him.
 | Sat 14 Nov | Time trial, fresh | — | — | — | ≤12:55 |
 | Fri 20 Nov | 60-second max | 32 | 39 | — | — |
 | Fri 4 and Sat 5 Dec | 60-second max, time trial | 34 | 42 | — | ≤12:35 |
-| Tue 22 Dec | Mock PFT, test order | 37 (stretch 40) | 44 (stretch 46) | ≤56 s | ≤12:30 (stretch 12:15) |
 | Tue 5 Jan | Upper Dublin written exam (academy day 2; clear the absence with MCCC) | — | — | — | — |
 | Mon 1 Feb | Academy initial assessment | 37+ | 44+ | ≤56 s | ≤12:30 |
 | Sat 20 Feb | Time trial | 40 | 46 | — | ≤12:15 |
@@ -294,14 +293,14 @@ These live in `TARGETS` and show on the Plan tab.
 - **14 Nov time trial:** 12:45 or better keeps 12:15 alive. 12:46–13:05 makes the target 12:30. Slower than 13:05 repeats the trial on Sat 28 Nov in place of the long run. The app does the repeat automatically when the time is logged (`tt1Slow`).
 - **Any later trial** more than 15 s behind, or under 10 s better than the last: add one easy 30–40 minute ride a week. If he has lost less than 1 lb a week over three weeks, cut 150–200 kcal a day.
 - **Never** respond by running above the cap.
-- **Mock slower than 13:00:** in academy weeks 3–6, two hard bike sessions a week and no Saturday leg lifting.
+- **Latest 1.5 mile slower than 13:00 (there is no December mock; use the 5 Dec trial):** in academy weeks 3–6, two hard bike sessions a week and no Saturday leg lifting.
 
 ### Push-up or sit-up stall
 A Friday max that rises by less than 1 over three weeks.
 - Cut that event's volume by a third for one week, then re-test.
 - Slow first 30 seconds (under 22 push-ups): strength is the limit. Add 2×6–8 feet-elevated push-ups after bench.
 - Fast start and a collapse: endurance is the limit. Add a third Monday interval and cut the rests to 45 s.
-- Under 34 push-ups or 41 sit-ups at the mock: keep two of his own sessions a week in the academy whatever PT does.
+- Under 34 push-ups or 41 sit-ups at the latest max (11 Dec): keep two of his own sessions a week in the academy whatever PT does.
 
 ### Lifting stall
 No added rep on a lift for three weeks.
@@ -314,7 +313,7 @@ No added rep on a lift for three weeks.
 
 ### Fat loss (`nutrition()`)
 - About 0.5% of bodyweight a week through 19 Dec (end of Week 10), at 200–220 g protein. The existing energy-availability floor (30 kcal per kg of fat-free mass) can cap this lower; it is conservative for a man his size and was left in place.
-- Maintenance from 20 Dec to 17 Jan: mock, holidays, arrival, first two academy weeks.
+- Maintenance from 20 Dec to 17 Jan: holidays, arrival, first two academy weeks.
 - Academy: up to 300 kcal a day once 14 days have passed with no shin flag. Maintenance inside 14 days of any test, from 3 May, and when the training-burn number is more than 14 days old.
 - A shin flag in the last 7 days caps the deficit at 250 kcal. Two flags in 14 days, a warning sign or the return-to-run ladder means maintenance.
 
@@ -481,3 +480,15 @@ Source: his Class 2701 Schedule PDF (PT Mon/Wed 15:30–17:30, DT Tue/Thu; asses
 - Step floor text on the Today tab: a ramp of +1,000–2,000 a week to 8,000, matching the walking-library rule, instead of a flat 8,000 from day one (his Ultra 4 median was about 4,100).
 - `tools/spec.cjs`: Lower A's tib raise printed as "daily battery (v6)" from Week 5 on; it now prints as itself. The spec uses the new defaults.
 - **Not changed:** the 1.5-mile pass line stays 13:16 (§3: MCCC's own January 2027 application packet). The app has no bodyweight or age constant to update: bodyweight is his Fuel-tab entry, and Tanaka's max HR is 188 at age 28 or 29.
+
+---
+
+## 13. What changed on 21 Dec 2026 (no December mock)
+
+He asked to drop the 22 Dec mock and train continuously to day one, and said sit-ups were getting harder and there was too little core work. Only Week 11 changed; Weeks 1–10 build byte-identically (`check.sh <ref> 10`: 0 differences).
+- `TAPER_WKS` is `[12]`. Week 11 uses full v7 volume, and its lift logs count toward the loads again (`isEasyLog`).
+- `MOCK_PFT`, its Wednesday make-up and its row in `TARGETS` are gone. Phase B is called "Arrival".
+- Running: 53 min, 3 run days, longest 20, 14 fast (`RUN_CAPS7[11]`). It was 58 with the mock. A shin flag in the last 7 days makes Monday's run easy and removes the jumps.
+- Missed days: the Weeks 5–10 rules now cover Week 11. Wednesday's press and row move to Saturday, because Week 11 has no Friday lifting.
+- New library entry `sidePlank`.
+- The last 60-second maxes are from 11 Dec and the last timed 1.5 mile is 5 Dec. The next numbers come from the 1 Feb assessment unless he logs some.

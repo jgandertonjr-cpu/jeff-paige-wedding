@@ -441,7 +441,9 @@ const V5_SHIFT=7;
 /* ── calendar ─────────────────────────────────────────────────────────── */
 const START=new Date(2026,9,12);            // Mon 12 Oct 2026 = Week 1 Day 1
 const ACADEMY_WK=13;                         // Mon 4 Jan 2027 = academy day one
-const TAPER_WKS=[11,12];                     // Mon 21 Dec – Sun 3 Jan
+/* 21 Dec 2026: he dropped the 22 Dec mock and wants to train straight through,
+   so Week 11 is a full training week. Only Week 12 is light. */
+const TAPER_WKS=[12];                        // Mon 28 Dec – Sun 3 Jan
 /* Jan–Jun cohort per MCCC; the graduation date is not published, so the
    calendar runs to Sun 27 Jun 2027 and stops rather than inventing one. */
 /* v6.2 (head-coach review, 2 Nov 2026 — blue-line-prep/REVIEW.md): the
@@ -483,15 +485,10 @@ const isTaperWk=w=>TAPER_WKS.includes(w);
 const isAcademy=w=>w>=ACADEMY_WK;
 /* AMRAP retests every 3–4 weeks: Week 1 is the true baseline (the 9/21
    numbers were stopped at the standard), then both deloads — a retest on a
-   recovered week reads fitness, not fatigue — then the mock PFT. */
+   recovered week reads fitness, not fatigue. */
 /* v6.2 adds Week 9 (Mon 7 Dec): an AMRAP 15 days before the mock, so the
    doses do not run from Week 7 to Christmas on one number. No bike sprint. */
 const RETEST_WKS=[1,4,6,8];
-/* Tue 22 Dec = 13 days before Jan 4: inside the 10–14-day window, far
-   enough out that the result costs nothing on day one, and clear of
-   Christmas. */
-const MOCK_PFT={w:11,d:1};
-const isMock=(w,d)=>w===MOCK_PFT.w&&d===MOCK_PFT.d;
 const inProgram=(w,d)=>w>=1;
 const wkLabel=w=>w>=1?`WK ${w}`:`PRE`;
 
@@ -538,7 +535,6 @@ const TARGETS=[
   {d:"Sat 14 Nov",t:"Time trial, fresh",run:"≤12:55"},
   {d:"Fri 20 Nov",t:"60-second max",pu:"32",su:"39"},
   {d:"Fri 4 · Sat 5 Dec",t:"60-second max · time trial",pu:"34",su:"42",run:"≤12:35"},
-  {d:"Tue 22 Dec",t:"Mock PFT, test order",pu:"37 (stretch 40)",su:"44 (stretch 46)",m300:"≤56 s",run:"≤12:30 (stretch 12:15)"},
   {d:"Tue 5 Jan",t:"Upper Dublin written exam (academy day 2 — clear the absence with MCCC)"},
   {d:"Mon 1 Feb",t:"Academy initial assessment",pu:"37+",su:"44+",m300:"≤56 s",run:"≤12:30"},
   {d:"Sat 20 Feb",t:"Time trial",pu:"40",su:"46",run:"≤12:15"},
@@ -578,9 +574,9 @@ const PHASES=[
   {id:"A",name:"Build",w:[1,10],color:"#22c55e",
    owns:"From Week 5 (9 Nov) the week is: Monday goal-pace run + upper body · Tuesday threshold bike + squat and soleus · Wednesday easy run + upper body · Thursday 4 × 4 min bike + deadlift and calves · Friday 60-second max of sit-ups and push-ups + shoulders and arms · Saturday long run, then straight onto the bike. Two hard bike sessions carry the engine because fast running is the most expensive thing for the tibia; running stays under weekly, single-run and fast-minute caps. Three upper sessions build size; legs get maintenance. About 0.5% of bodyweight lost a week through 19 Dec.",
    exit:"66 min/wk of running across 4 sessions with no shin flags · time trials 14 Nov ≤12:55 and 5 Dec ≤12:35 · Friday maxes rising toward 37 push-ups / 44 sit-ups · 40-min boot walks and 5-hour boot blocks without pain · 165 lb duffel drag done"},
-  {id:"B",name:"Mock + Arrival",w:[11,12],color:"#f59e0b",
-   owns:"Two weeks over the holidays. Full mock PFT Tue 22 Dec, in test order, off a short taper (Monday is a 6-minute jog and nothing else). Running volume holds at 58 and 60 min, all easy after the mock, because arriving with a collapsed running base is how academy week one becomes a spike. Lifting continues at about two-thirds volume and stops after Thursday 31 Dec. Full day in boots Sat 26 Dec; 26 min on the road Sat 2 Jan. Maintenance calories.",
-   exit:"Mock PFT logged: 37+ push-ups, 44+ sit-ups, 300 m ≤56 s, 1.5 mi ≤12:30 · no shin flags for 7 days · boots worn a full day without pain · gear laid out Sun 3 Jan"},
+  {id:"B",name:"Arrival",w:[11,12],color:"#f59e0b",
+   owns:"The last two weeks before day one. There is no mock test: Week 11 (21 Dec) is a full training week with a goal-pace run, two hard rides, three upper-body sessions, both leg lifts, sit-ups first in the session twice, and core work three times. Week 12 (28 Dec) is lighter so you arrive fresh, and lifting stops after Thursday 31 Dec. Full day in boots Sat 26 Dec; 26 min on the road Sat 2 Jan. Maintenance calories.",
+   exit:"Every Week 11 session done · no shin flags for 7 days · boots worn a full day without pain · gear laid out Sun 3 Jan"},
   {id:"C",name:"Academy",w:[ACADEMY_WK,TOTAL_WEEKS],color:"#3b82f6",
    owns:"The state syllabus gives fitness 72 hours across the academy — about 3 hours a week — so YOUR work keeps the standards up. Your week is small on purpose: two 40-minute upper-body sessions (the days after PT), one hard bike (4 × 4 min), an optional easy ride, and Saturday: your own run inside the running cap, then squat or deadlift and soleus. Zero running of your own in the first two weeks. Set your real PT days on the Plan tab the day you get the schedule and log every academy session; the cap reads it. Enter assessment dates as they are announced. The graduation peak starts 24 days before the final assessment.",
    exit:"Rolling — 30th percentile held with margin at every assessment; by graduation 43+ push-ups, 48+ sit-ups, 300 m ≤55 s, 1.5 mi ≤12:00; obstacle course passed on the first attempt; no shin flare."},
@@ -627,7 +623,7 @@ const RUN_PLAN={
    pace reps, the 300; relaxed strides do not count):
      W5 47·3·19·13 (time trial)   W6 30·3·12·0    W7 52·4·20·10
      W8 57·4·22·13 (time trial)   W9 62·4·24·12   W10 66·4·25·14
-     W11 58·4·22·14 (mock PFT)    W12 60·4·26·0
+     W11 53·3·20·14 (full week, no mock)    W12 60·4·26·0
    WHY THREE CAPS. The weekly "10% rule" did not reduce injuries when it was
    tested (Buist 2008), so the weekly total is a conservative habit, not
    evidence. What DID predict injury was one run more than 10% longer than
@@ -637,7 +633,7 @@ const RUN_PLAN={
    week that holds its total when a time trial is added (W5 = 47, not 50).
    The 150 m reps of v6.2 are GONE before the mock: they do not fit under
    the fast-minute caps, and the 300 m has seven seconds in hand. */
-const RUN_CAPS7={5:[47,3,19,13],6:[30,3,12,0],7:[52,4,20,10],8:[57,4,22,13],9:[62,4,24,12],10:[66,4,25,14],11:[58,4,22,14],12:[60,4,26,0]};
+const RUN_CAPS7={5:[47,3,19,13],6:[30,3,12,0],7:[52,4,20,10],8:[57,4,22,13],9:[62,4,24,12],10:[66,4,25,14],11:[53,3,20,14],12:[60,4,26,0]};
 /* v6.2 (lower-leg review): the longest run never grows more than ~10% on the
    longest of the last 30 days — 16 → 17 → 19 → 20 → 22 → 24, then 26 on
    Sat 2 Jan. v6.1 went 16 → 18 → 20 → 22 → 25. */
@@ -1247,7 +1243,7 @@ const JUMPS={
    Saturday. Doses are unchanged except Week 8 (jacks held at 2 × 20) and
    Week 9 (jump burpees wait a week: one new variable at a time). Jacks count
    half a contact against an 80/day cap. */
-const jumpDays=w=>!isNew(w)?(isDeload(w)?[1]:w===11?[3]:[1,3]):w===11?[3]:w===12?[1]:isDeload(w)?[2]:w===RUN15_CHECK_WK?[0]:[0,2];
+const jumpDays=w=>!isNew(w)?(isDeload(w)?[1]:w===11?[3]:[1,3]):w===11?[2]:w===12?[1]:isDeload(w)?[2]:w===RUN15_CHECK_WK?[0]:[0,2];
 
 /* ── exercise libraries ───────────────────────────────────────────────── */
 const SHIN_EX={
@@ -1326,6 +1322,7 @@ const STR_EX={
   curl:     {n:"Curl",sr:"see dose",c:"Barbell or dumbbells, elbows pinned to the sides, no swing, lower over two seconds. On Friday use an incline or hammer variation for a different angle.\n\nChin-ups and rows train the biceps too; this is the direct work that makes them grow."},
   shrug:    {n:"Shrug",sr:"see dose",c:"Barbell or heavy dumbbells. Straight up toward the ears, hold a second at the top, lower slowly. No rolling.\n\nUpper traps — with the deadlift and the carries, this is what builds the yoke."},
   dbPress:  {n:"Dumbbell Shoulder Press",sr:"see dose",c:"Seated or standing, dumbbells at shoulder height with the palms forward or facing each other, press overhead without leaning back.\n\nA second, lighter pressing exposure for the shoulders after Wednesday's barbell work, in a rep range that builds size."},
+  sidePlank:{n:"Side Plank",sr:"see dose",c:"On one forearm, elbow under the shoulder, body in a straight line from head to heels. Push the hips up and hold; breathe. Do both sides, then rest.\n\nToo hard at first? Bend the knees and hold from there. Too easy? Lift the top leg.\n\nIt trains the side of the trunk, which sit-ups barely touch, and it asks nothing of the hip flexors that sit-ups already use."},
   kneeRaise:{n:"Hanging Knee Raise",sr:"see dose",c:"Hang from the bar, bring the knees to the chest without swinging, lower slowly. Lying leg raises if the grip gives out first.\n\nTrains the hip flexors and lower abs that do the work in a timed sit-up, without another set of anchored sit-ups. In a 2,616-soldier trial, swapping sit-ups for core work did not lower sit-up scores (Childs 2009)."},
 };
 
@@ -1350,7 +1347,7 @@ const RUN_EX={
   wedRun:  {n:"Short Run · Cadence + Speed",sr:"see dose",c:"One run, two parts, done in order — the minutes on the line are the whole run, not separate sessions.\n\n① EASY, conversational, with the cadence instruction on the line (a metronome or the Watch cadence readout, same pace, shorter quicker steps). A 5–10% step-rate increase measurably lowers per-step loading (Heiderscheit 2011) — the best-supported running-form fix there is, and the point is to make it your normal stride before formation runs start.\n\n② SPEED, after the easy part: strides or short 300 m-pace reps, as written. Relaxed and fast, never a sprint, grass or track, NEVER the TrueForm, full walk-back. Stop the set the moment form degrades. The faster reps only appear when the last 7 days were pain-free; otherwise the app writes strides instead."},
   quality: {n:"Goal-Pace Run",sr:"see dose",c:"Short repeats at 1.5-mile goal pace with WALK recoveries. They buy calibration and economy at the pace — your legs learning the next-step pace — not mileage. The pace on the line is computed from your most recent logged 1.5 and moves every time you log a new one. One per week, on a track or grass. The bike and rower carry the aerobic engine; this session teaches the pace."},
   speedEnd:{n:"Speed-Endurance",sr:"see dose",c:"Short reps at or near 300 m pace, full recovery, ONLY when the last 7 days were pain-free — otherwise the app swaps in strides. Holds the 300 m without spending a max effort. One near-max-velocity exposure a week is protective; seven or eight is how people get hurt."},
-  t300:    {n:"300 m — FULL EFFORT",sr:"see dose",c:"Spends one of your two pre-academy full-effort 300 m tokens (the mock PFT is the planned one; the other is a spare). Full warm-up first — a cold max 300 is how tibias break. Through 200 m in ~36 s, then hold form; do not redline the first 100, the 1.5 mile is still to come."},
+  t300:    {n:"300 m — FULL EFFORT",sr:"see dose",c:"All-out, so it is only for assessments and mock tests. Full warm-up first — a cold max 300 is how tibias break. Through 200 m in ~36 s, then hold form; do not redline the first 100, the 1.5 mile is still to come."},
   ttRun:   {n:"1.5-Mile Run",sr:"1.5 miles, full effort",c:"Off the watch, even pace. Full effort at the mock PFT or a scheduled test. Log the time — every interval pace in the app is recalculated from your most recent 1.5."},
   check15: {n:"1.5-Mile Time Trial",sr:"see dose",c:"A real, fresh, all-out 1.5 miles — outdoors, on a track or a flat measured course, because the academy runs it outdoors. Warm up on the bike first so the run itself stays inside the single-run cap, then a short jog and three strides.\n\nRun it evenly: the first lap at the time on the line and no faster, then hold, then empty the tank over the last lap. Nothing shows a slow start is better, and a first lap that is too quick is how the last two fall apart.\n\nLog the time on the Records tab. Every goal pace in the app is 3% faster than your best recent 1.5 and moves the moment you log a new one. It comes out automatically if your shins have flagged anything in the last 7 days."},
   rehearse:{n:"Full PFT Rehearsal",sr:"Event order, 5 min rests",c:"Sit-ups → 300m → push-ups → 1.5-mile, minimum 5 minutes between events. Use the BIKE SPRINT substitute for the 300m unless a measured 300m has shown ≥8–10% headroom — a 90% rehearsal of a 62-second 300m is a max effort in everything but name, and it would spend a token you do not have."},
@@ -1579,7 +1576,7 @@ function missAdapt(week,dow,p,ctx){
   const sOf=(w,d)=>st[B(w,d)];
   const raw=(w,d)=>buildDayRaw(w,d,null,{...ctx,status:null});
   const phaseA=isNew(week)&&!isV7(week)&&week<=10;   // v6.2 template: Week 4 only now
-  const phaseA7=isV7(week)&&week<=10;
+  const phaseA7=isV7(week)&&week<=11;
   const tag=(x,t)=>({...x,sr:(x.sr||(LIBS[x.id]||{}).sr||"")+" · "+t});
 
   /* ── same-week moves (Phase A build weeks) ── */
@@ -1643,7 +1640,7 @@ function missAdapt(week,dow,p,ctx){
         notes.push("Monday's goal-pace run is today in place of the easy run — same run days, nothing doubled.");
       }
     }
-    if(wedMiss&&dow===4){
+    if(wedMiss&&dow===(week===11?5:4)){       // Week 11 has its third upper session on Saturday
       const w=raw(week,2).pm, ohp=w.find(x=>x.id==="ohp"), brow=w.find(x=>x.id==="bbRow");
       if(ohp&&brow){
         pm=pm.map(x=>x.id==="dbPress"?tag(ohp,"moved from Wednesday, in place of the dumbbell press"):x.id==="row"?tag(brow,"moved from Wednesday, in place of the one-arm row"):x);
@@ -1687,16 +1684,6 @@ function missAdapt(week,dow,p,ctx){
     pm=pm.map(x=>x.id==="pogo"?{...x,sr:"Skip today — yesterday was the moved long run"}:x);
     if(isV7(week))am=am.map(x=>x.id==="pogo"?{...x,sr:"Skip today — yesterday was the moved long run"}:x);
   }
-  /* The mock PFT (Tue 22 Dec), missed while busy → Wed 23 Dec, the only
-     grace day. Sick → no max 300 or 1.5 before day one. */
-  if(week===11&&dow===2&&sOf(11,1)==="skipped"){
-    const mk=raw(11,1);am=[...mk.am];pm=[];q={label:"MOCK PFT · Moved From Tuesday",impact:true,strain:"high",mock:true,pmOff:true};
-    notes.push("The mock PFT moved to today. No later make-up exists.");
-  }
-  if(week===11&&(dow===2||dow===3)&&sOf(11,1)==="sick"){
-    notes.push("Mock missed sick: no max 300 or 1.5 before day one. If you are 48 h fever-free and readiness is green today, do the sit-up and push-up 60-second maxes only. Saturday's 20 min can include 1.5 mi at effort 7/10, timed — a note, not a test.");
-  }
-
   /* ── next week's running cap, from what was actually run ── */
   const cap=ctx.runCaps&&ctx.runCaps[week];
   if(cap&&!p.rest){
@@ -1716,7 +1703,7 @@ function missAdapt(week,dow,p,ctx){
 
   /* ── re-entry after days off ── */
   const re=reentryOf(missStreakBefore(st,day));
-  if(re&&!p.rest&&!(week===11&&dow===1)){
+  if(re&&!p.rest){
     am=am.map(x=>{
       if(RUNIDS.includes(x.id)){
         if(re.noMax&&(x.id==="check15"||x.id==="t300"||x.id==="ttRun"))return{id:"easyRun",rm:Math.round((x.rm||12)*re.run),sr:`${Math.round((x.rm||12)*re.run)} min easy — no time trial in your first week back; it moves to a later week`};
@@ -1889,34 +1876,32 @@ function buildDayRaw(week,dow,dTest,ctx){
     }
   }
 
-  /* ── PHASE B · MOCK + ARRIVAL (wks 11–12, Dec 21 – Jan 3) ──────────────
-     v7. The mock PFT (Tue 22 Dec) gets a short, real taper — a pre-test
-     taper is the one kind of easy week with evidence behind it (Bosquet
-     2007): Monday is a 6-minute jog and nothing else, and there is no
-     pressing inside 24 h of a push-up max. After it RUNNING VOLUME HOLDS
-     (58, then 60 min, all easy), because a collapsed running base is how
-     academy week one becomes a spike. Lifting no longer halves for a
-     fortnight: it runs at about two-thirds volume with nothing to failure
-     and stops after Thu 31 Dec. Full day in boots: Sat 26 Dec. 26 min on
+  /* ── PHASE B · ARRIVAL (wks 11–12, Dec 21 – Jan 3) ─────────────────────
+     21 Dec 2026, his call: no mock PFT on 22 Dec, train straight through.
+     Week 11 is a normal full week on the Weeks 5–10 pattern, inside the same
+     running caps (53 min, 14 of them fast), with sit-ups FIRST in the session
+     at latest max + 6 a minute and core work three times, because he said
+     sit-ups were getting harder and core was short. Week 12 is the light one:
+     lifting stops after Thu 31 Dec. Full day in boots: Sat 26 Dec. 26 min on
      the road: Sat 2 Jan. */
-  if(isTaperWk(week)){
+  if(week===11||isTaperWk(week)){
     const jr=()=>(JUMPS[week]&&jumpDays(week).includes(dow)&&trendClean&&!(dTest!=null&&dTest<=7))
       ?[{id:"pogo",sr:`${JUMPS[week]} · 60 s rest · count every jump as one rep (jacks as half) · stop on any shin pain`}]:[];
     const easyZ=(m,cue)=>({id:"z2",sr:`${m} min easy on the bike or rower · heart rate ${hrz(0.60,0.70).replace("HR ","")}${cue?" · "+cue:""}`});
+    const suR=Math.min(54,_sm+6), core=[{id:"sidePlank",sr:"2 sets × 30 s · each side · 30 s rest"},{id:"deadbug",sr:"2 sets × 8 reps · each side · slow, low back stays down"}];
     const W11=[
-      {l:"Easy Day Before The Mock",am:[...primer,{id:"easyRun",rm:6,sr:"6 min easy jog with 3 relaxed strides at the end. Nothing else today — no pressing, no push-ups, no sit-ups."}],pm:[],off:true,impact:true},
-      {l:"MOCK PFT · Full Test Order",am:[{id:"testday",sr:"~25 min warm-up (8–10 min easy jog, drills, a few builds), finishing 6–15 min before the first event"},
-        {id:"suAmrap",sr:"Event 1 · 60 s ALL OUT, full test position · target 44 · log total + 15 s splits"},
-        {id:"t300",rm:2,sr:"Event 2 · 300 m FULL EFFORT, 5+ min after the sit-ups · through 200 m in ~36 s, then hold form · target 56 s or better"},
-        {id:"puAmrap",sr:"Event 3 · 60 s ALL OUT, 5+ min after the 300 · target 37 · log total + 15 s splits"},
-        {id:"ttRun",rm:22,sr:`Event 4 · 1.5 mi FULL EFFORT, 5+ min after the push-ups · outdoors, as the academy runs it · check your watch at the half-mile: aim for ${mmss(rp15.next/3)} (${rp15.repMi.replace("/mi","/mile")}, the pace you've been training) · on pace at the mile? empty the tank · target 12:30 or better, stretch 12:15`}],
-        pm:[],off:true,impact:true,strain:"high",mock:true},
-      {l:"Recovery · Spin + Boots",am:[],pm:[{id:"recov",sr:BIKE.recovery(25)},{id:"bootWalk",bm:30,sr:"30 min easy walk in duty boots, then keep them on for ~2–3 h — the bridge to Saturday's long day, so it is not a jump from nothing."}]},
-      {l:"Easy Run + Upper A + Light Lower",am:[...primer,{id:"easyRun",rm:8,sr:"8 min run on grass: 7 min easy jog, then 3 × 20 s relaxed strides, walk back between"},...jr()],
-       pm:[...upper7("A",e1,vol),...lowerA7(e1,vol).slice(0,2),easyZ(30,"spin the legs out")],impact:true},
-      {l:"Christmas · Nothing Required",am:[{id:"walk",sr:"Optional 20–40 min walk. That is the whole list."}],pm:[],off:true},
-      {l:"Easy Run + Full Day In Boots + Upper B",am:[...primer,{id:"longRun",rm:20,sr:"20 min easy on grass or the TrueForm — NOT the road: four days after a max 1.5 and on the same day as six hours in boots, the surface is the one load you can take out"},easyZ(30,"straight off the run"),{id:"bootWalk",sr:"LONG DAY IN BOOTS — the rehearsal: wear them INSTEAD of your normal shoes for ~6 h after the run (standing, errands, 10 min marching at ~120 steps/min, stairs). It is here, not on Jan 2, so a sore spot has a week to settle."}],
-       pm:[...upper7("B",e1,vol)],impact:true},
+      {l:trendClean?"Goal-Pace Run + Sit-Ups + Upper A":"Easy Run + Sit-Ups + Upper A",am:[...primer,!trendClean?{id:"easyRun",rm:20,sr:"20 min easy jog on grass or track, at a pace you could talk at — no goal-pace reps: a shin flag in the last 7 days"}:{id:"quality",rm:20,hard:true,sr:`20 min run on a track or flat path: 5 min easy · 3 × 4 min, then 1 × 2 min, at ${rp15.repMi.replace("/mi","/mile")}, walk 2 min after each (walking doesn't count) · 1 min easy`}],
+       pm:[{id:"suIso",sr:`2 sets × 30 s at ${suR} a minute (≈${Math.round(suR/2)} reps) · 60 s rest · FIRST, while you are fresh · full test form`},...upper7("A",e1,vol),
+         {id:"puIso",sr:`2 sets × 45 s at ${puRate(_pm)} a minute (≈${Math.round(puRate(_pm)*0.75)} reps) · 90 s rest · rest only at the top, arms locked`}],impact:true,strain:trendClean?"mod":"easy"},
+      {l:"Threshold Bike + Lower A + Core",am:[{id:"pz",sr:BK7.t(2,15,50)}],
+       pm:[...lowerA7(e1,vol),...core,{id:"bootWalk",bm:30,sr:"30 min easy walk in duty boots, any time today, then keep them on for ~3 h — the bridge to Saturday's long day, so it is not a jump from nothing."}],strain:"mod"},
+      {l:"Easy Run + Sit-Ups + Upper B",am:[...primer,{id:"easyRun",rm:13,sr:"13 min run on grass or track: about 12 min easy jog, then 4 × 20 s fast-but-relaxed strides, walk back between (walking back doesn't count toward the 13)"},...jr()],
+       pm:[{id:"suLadder",sr:`4 sets × 15 s ALL-OUT · 45 s rest · FIRST, before the lifting · aim for ${Math.round(suR/4)+1} or more full reps each`},...upper7("B",e1,vol),
+         {id:"puClust",sr:`4 sets × ${Math.max(6,Math.round(0.65*_pm))} reps · 60 s rest · after the pressing · LAST set: keep going to failure`}],impact:true},
+      {l:"4 × 4 Bike + Lower B + Knee Raises",am:[{id:"pz",sr:BK7.v44}],pm:[...lowerB7(e1,vol)],strain:"mod"},
+      {l:"Christmas · Easy Ride + Core, 40 Min",am:[easyZ(30,"any time today, or leave it if the day is full"),...core],pm:[],off:true},
+      {l:"Easy Run + Full Day In Boots + Upper C",am:[...primer,{id:"longRun",rm:20,sr:"20 min easy on grass or the TrueForm — NOT the road: it is the same day as six hours in boots, and the surface is the one load you can take out"},easyZ(30,"straight off the run"),{id:"bootWalk",sr:"LONG DAY IN BOOTS — the rehearsal: wear them INSTEAD of your normal shoes for ~6 h after the run (standing, errands, 10 min marching at ~120 steps/min, stairs). It is here, not on Jan 2, so a sore spot has a week to settle."}],
+       pm:[...upper7("C",e1,vol)],impact:true},
     ];
     const W12=[
       {l:"Easy Run + Upper A + Obstacle Rehearsal",am:[...primer,{id:"easyRun",rm:12,sr:"12 min easy jog, at a pace you could talk at"}],
@@ -2515,9 +2500,9 @@ function nutrition(bwLb,bfPct,exKcal,mult,opt={}){
   let cap=Infinity, why=null;
   if(opt.taper){cap=0;why="A test is inside its taper window — maintenance until it is done.";}
   /* v7: the deficit runs through Week 10 (to 19 Dec — it used to stop on
-     14 Dec), then maintenance from the mock week through the first two
+     14 Dec), then maintenance from Week 11 through the first two
      academy weeks (20 Dec – 17 Jan). */
-  else if(opt.phase==="B"){cap=0;why="Mock PFT and arrival weeks (20 Dec – 3 Jan) — maintenance. You are arriving fresh, not lighter.";}
+  else if(opt.phase==="B"){cap=0;why="Last two weeks before the academy (21 Dec – 3 Jan) — maintenance. It fuels full training and you arrive fresh, not lighter.";}
   else if(opt.phase==="C"&&opt.wk<ACADEMY_WK+2){cap=0;why="First two academy weeks — maintenance while the body absorbs a load nobody here controls.";}
   /* Academy: a small deficit (≤300 kcal) while the shins are quiet — 14 days
      with no shin flag. Maintenance in any test window (handled above) and
@@ -2694,6 +2679,7 @@ const kindOf=id=>KIND_TEST.includes(id)?"test":(id in RUN_EX)?"run":KIND_BIKE.in
 const KIND_WORD={run:"Run",bike:"Bike",lift:"Lift",test:"Test"};
 const WORD_FOR={rowErg:"Row",walk:"Walk",bootWalk:"Walk",acadPT:"Academy",puClust:"Push-ups",puIso:"Push-ups",puPacing:"Push-ups",
   suLadder:"Sit-ups",suIso:"Sit-ups",suPacing:"Sit-ups",carry:"Carry",drag:"Carry",ptSim:"PT sim",ob:"Obstacle",obRun:"Obstacle",
+  sidePlank:"Core",deadbug:"Core",kneeRaise:"Core",
   circuit:"Circuit",complex:"Circuit",sprawl:"Circuit",getup:"Circuit",tender:"Check",slHop:"Check",heelTest:"Check"};
 const kindWord=id=>WORD_FOR[id]||KIND_WORD[kindOf(id)]||"Prep";
 /* A dose line is "main · detail · detail". The main part is shown large (in
@@ -3614,7 +3600,7 @@ function App(){
           {isNew(week)&&week<ACADEMY_WK&&!plan.rest&&dow===0&&(
             <div>
               <Note color="var(--ok)">
-                <strong className="k" style={{color:"var(--ok)"}}>Steps: build to 8,000+ a day, rest days included — 1,000–2,000 more a week than last week, not in one jump.</strong> From about 4,000 that is roughly 5k, 6k, 7k, then 8k by the mock. The academy's long days on your feet in boots will be new load on 4 Jan. Bone needs that built gradually too — the boot walks build the boot part; the step floor builds the time on feet.
+                <strong className="k" style={{color:"var(--ok)"}}>Steps: build to 8,000+ a day, rest days included — 1,000–2,000 more a week than last week, not in one jump.</strong> From about 4,000 that is roughly 5k, 6k, 7k, then 8k by Christmas. The academy's long days on your feet in boots will be new load on 4 Jan. Bone needs that built gradually too — the boot walks build the boot part; the step floor builds the time on feet.
               </Note>
             </div>
           )}
@@ -4134,7 +4120,7 @@ function App(){
                 </span>
               </div>
             ))}
-            <div className="fine" style={{marginTop:12}}>Light running week: 16 Nov (30 min, nothing fast) — lifting and the bike carry on. Time trials Sat 14 Nov and Sat 5 Dec; a 60-second max of sit-ups and push-ups every Friday from 13 Nov to 11 Dec; the mock PFT on Tue 22 Dec. Inside the academy your own running halves in Weeks {DELOADS.filter(w=>w>=ACADEMY_WK).join(", ")}, with a 60-second max every second Saturday, time trials on Sat 20 Feb and Sat 17 Apr, a mock PFT on Sat 8 May, and a graduation peak keyed to the final assessment ({fmtDate(gradT)} unless you enter the real date). The structure is frozen until the mock; only the numbers move.</div>
+            <div className="fine" style={{marginTop:12}}>Light running week: 16 Nov (30 min, nothing fast) — lifting and the bike carry on. Time trials Sat 14 Nov and Sat 5 Dec; a 60-second max of sit-ups and push-ups every Friday from 13 Nov to 11 Dec. Week 11 (21 Dec) is a full training week with no mock test; Week 12 is light. Inside the academy your own running halves in Weeks {DELOADS.filter(w=>w>=ACADEMY_WK).join(", ")}, with a 60-second max every second Saturday, time trials on Sat 20 Feb and Sat 17 Apr, a mock PFT on Sat 8 May, and a graduation peak keyed to the final assessment ({fmtDate(gradT)} unless you enter the real date).</div>
           </Fold>
           <Fold id="f5" f={F} sum={ptDays.map(i=>DAYS[i]).join(" + ")||"None set"} title={<>ACADEMY PT DAYS</>}>
             <div className="fine" style={{marginBottom:10}}>Which weekdays the academy runs PT. Default Tue + Thu until MCCC hands out the schedule — change it the day you get it, and the whole academy week re-keys around it (the day after PT = upper body, another free evening = the hard bike, PT-day evenings = calf raises and an optional easy ride, Saturday = your own run and the lower-body lift).</div>
@@ -4197,7 +4183,7 @@ function App(){
             <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>PUSH-UPS</span><span className="lval">Your current max is {puMax}{puLogged?"":" (the 9/21 floor — log Friday's max)"}; Monday's intervals run at {puRate(puMax)} a minute, the rate the next target needs. In the test, open near that rate and take the locked-arm rest early and briefly. Chest to the fist, back straight, rest only at the top.</span></div>
             <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>SIT-UPS</span><span className="lval">Your current max is {suMax}{suLogged?"":" (the 9/21 floor)"}; Monday's set runs at {suRate(suMax)} a minute. Feet held, fingers interlocked behind the head, elbows to knees, shoulder blades to the mat, hips down, rest only sitting up. There is no evidence that even pacing beats a fast start on a fixed-time rep test — follow your own Friday splits.</span></div>
             <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>1.5-MILE</span><span className="lval">Your last logged 1.5 is <strong style={{color:"var(--tx)"}}>{runPaces(run15).curT}</strong> ({runPaces(run15).curMi}). Goal pace is 3% faster: <strong style={{color:"var(--tx)"}}>{runPaces(run15).repMi}</strong> ({runPaces(run15).nextT} for 1.5). It updates every time you log a 1.5. Run the test evenly or with a slightly quick first lap — nothing shows a slow start is better — and do not bank time you will pay back on the last lap.</span></div>
-            <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>300M</span><span className="lval">You ran {ENTRY_TEST.t300} s; the standard is 62.1 and the goal is to stay under 56. Through 200 m in ~36 s, then hold form. It is run all-out only at the mock and in academy tests: a 300 is the fastest, and so the most expensive, running there is for the shin.</span></div>
+            <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>300M</span><span className="lval">You ran {ENTRY_TEST.t300} s; the standard is 62.1 and the goal is to stay under 56. Through 200 m in ~36 s, then hold form. It is run all-out only in academy tests and the May mock: a 300 is the fastest, and so the most expensive, running there is for the shin.</span></div>
           </Fold>
           <h2 className="grp">Shins</h2>
           <Fold id="f11" f={F} title={<>SHIN RULES · REPORT ONLY WHEN SOMETHING HURTS</>}>
@@ -4432,7 +4418,7 @@ function App(){
                 </div>
               ))}
             </div>
-            <div className="fine" style={{marginBottom:12}}>Log every retest, the mock PFT, and every academy test. Your most recent push-up and sit-up numbers drive every calisthenics dose — currently <strong style={{color:"var(--tx-2)"}}>{puMax} push-ups</strong>{puLogged?"":" (9/21 floor)"} and <strong style={{color:"var(--test)"}}>{suMax} sit-ups</strong>{suLogged?"":" (9/21 floor)"}. Log honestly but never a sandbagged effort.<br/><br/>Splits are the four running totals at 15, 30, 45 and 60 seconds — <em>cumulative</em>, not per-quarter.</div>
+            <div className="fine" style={{marginBottom:12}}>Log every retest, mock and academy test. Your most recent push-up and sit-up numbers drive every calisthenics dose — currently <strong style={{color:"var(--tx-2)"}}>{puMax} push-ups</strong>{puLogged?"":" (9/21 floor)"} and <strong style={{color:"var(--test)"}}>{suMax} sit-ups</strong>{suLogged?"":" (9/21 floor)"}. Log honestly but never a sandbagged effort.<br/><br/>Splits are the four running totals at 15, 30, 45 and 60 seconds — <em>cumulative</em>, not per-quarter.</div>
             <button className="btn wide" onClick={addScore}>SAVE SCORE</button>
           </Fold>
           <Fold id="f26" f={F} sum={weights.length?`${weights[weights.length-1].bw} lb`:"Nothing logged"} title={<>LOG BODYWEIGHT</>}>
@@ -4519,11 +4505,11 @@ function App(){
                   <div className="stat-v">
                     {i<effortsUsed?"SPENT":"AVAILABLE"}
                   </div>
-                  <div className="stat-d">{i===0?"Mock PFT":"Spare"}</div>
+                  <div className="stat-d">Spare</div>
                 </div>
               ))}
             </div>
-            <div className="fine">Two full-effort 300 m runs between now and day one: the mock PFT and one spare. You ran 54 s on 21 Sep — the event is banked, and the training dose is the smallest that holds it. Academy tests do not count against these.</div>
+            <div className="fine">At most two full-effort 300 m runs before day one. None is planned now that the December mock is off, and none is needed. You ran 54 s on 21 Sep — the event is banked, and the fast running you already do holds it. Academy tests do not count against these.</div>
           </Fold>
           <h2 className="grp">Baseline</h2>
           <Fold id="f20" f={F} sum={screen?`Recorded ${screen.date}`:"Not recorded"} title={<>BASELINE SCREEN {screenDone&&<span style={{color:"var(--ok)",fontSize:12}}>✓ RECORDED</span>}</>}>
