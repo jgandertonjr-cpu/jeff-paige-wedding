@@ -1,6 +1,6 @@
 # Staff review prompt
 
-Paste the block below into Claude Code, opened in this repo, whenever you want the whole coaching staff to go over the program again. Good times: after the mock PFT, after each academy assessment (1 Feb, 8 Mar), or when something feels off.
+Paste the block below into Claude Code, opened in this repo, whenever you want the whole coaching staff to go over the program again. Good times: after the May mock PFT, after each academy assessment (1 Feb, 8 Mar), or when something feels off.
 
 **Before you paste it:** on your phone open **Records → Backup → Export Backup** and send the file to your Mac. Without it the coaches only see what was written, not what you did. Then fill in the four lines at the top.
 
@@ -27,7 +27,7 @@ WHAT I WANT FROM THIS REVIEW: [e.g. more core, fix the academy weeks, look bigge
 5. Check the final plan yourself before you build it. Every day must fit the time I have
    (about 45 minutes on academy evenings), nothing may add running above the caps, and
    everything added must say what came out.
-6. Build it. Run sh blue-line-prep/tools/check.sh HEAD <last week I must not lose>,
+6. Build it. Run sh blue-line-prep/tools/check.sh origin/main <last week I must not lose>,
    add checks for the new rules, regenerate PROGRAM_SPEC.md, update HANDOFF.md, and test
    the app in a browser with realistic history.
 7. Then stop. Show me what changed in plain words, one table, and what you turned down.

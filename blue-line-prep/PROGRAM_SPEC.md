@@ -667,7 +667,7 @@ Own run 10 min · academy 0 · bike/row 30 · run days 1 · lift days 3
   - then: Rear-Delt Raise — 2 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · leave 2 reps in every set
   - then: Curl — 2 sets × 8–12 reps · paired with the rear-delt raises · leave 2 reps in every set
   - then: Shrug — 2 sets × 10–15 reps · 60–90 s rest · leave 2 reps in every set
-- **Sat 2027-01-09 — Saturday · Deadlift + Core** · no class
+- **Sat 2027-01-09 — Deadlift + Core** · no class
   - then: Deadlift — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 2 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Side Plank — 2 sets × 30 s · each side · 30 s rest
@@ -707,7 +707,7 @@ Own run 0 min · academy 60 · bike/row 35 · run days 0 · lift days 3
   - first: Academy PT — Academy PT — log it below: what you did, minutes of running, mat minutes, push-ups, jumps, how hard (1–10)
 - **Fri 2027-01-15 — Hard Bike · 4 × 3** · class
   - then: Peloton Power Zone Intervals — 35 min · 10 min warm-up · 4 × 3 min hard at Power Zone 5 (effort 9/10), 3 min easy between · easy to finish
-- **Sat 2027-01-16 — Saturday · Squat + Core** · no class
+- **Sat 2027-01-16 — Squat + Core** · no class
   - then: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 2 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
   - then: Side Plank — 2 sets × 30 s · each side · 30 s rest
@@ -745,7 +745,7 @@ Own run 6 min · academy 30 · bike/row 40 · run days 1 · lift days 3
 - **Fri 2027-01-22 — Core** · class
   - then: Side Plank — 2 sets × 30 s · each side · 30 s rest
   - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
-- **Sat 2027-01-23 — Saturday · Own Run + Deadlift + Core** (impact) · no class
+- **Sat 2027-01-23 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [6 run-min] — 6 min easy on the road
   - then: Push-Up Sets — 3 sets × 20 reps · 60 s rest · leave 2 reps
@@ -815,7 +815,7 @@ Own run 6 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
   - then: Neck Raises — 1 set × 10–12 reps · face up, then face down · no plate yet
-- **Sat 2027-02-06 — Saturday · Own Run + Deadlift + Core** (impact) · no class
+- **Sat 2027-02-06 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [6 run-min] — 6 min easy on the road
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
@@ -858,7 +858,7 @@ Own run 0 min · academy 90 · bike/row 40 · run days 0 · lift days 3
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-- **Sat 2027-02-13 — Saturday · Hard Bike + Squat + Core** · no class
+- **Sat 2027-02-13 — Hard Bike + Squat + Core** · no class
   - first: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
   - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
@@ -904,7 +904,7 @@ Own run 12 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
   - then: Neck Raises — 2 sets × 10–12 reps · face up, then face down · no plate yet
-- **Sat 2027-02-20 — Saturday · Own Run + Deadlift + Core** (impact) · no class
+- **Sat 2027-02-20 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [12 run-min] — 12 min easy on the road + 4 × 20 s relaxed strides
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
@@ -1015,7 +1015,7 @@ Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 2
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
   - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
-- **Sat 2027-03-13 — Saturday · Own Run + Obstacle Practice + Core** (impact) · no class
+- **Sat 2027-03-13 — Own Run + Obstacle Practice + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [20 run-min] — 20 min easy on the road + 4 × 20 s relaxed strides
   - first: Obstacle-Course Rehearsal — all six elements in order, ~70% effort
@@ -1056,7 +1056,7 @@ Own run 22 min · academy 30 · bike/row 40 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
   - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
-- **Sat 2027-03-20 — Saturday · Own Run + Deadlift + Core** (impact) · no class
+- **Sat 2027-03-20 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Goal-Pace Run [22 run-min] — 22 min of running: 6 min easy · 3 × 4 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 22 · then 2 × 150 m fast, about 28 s each, full walk-back · at least 48 h after the academy's hardest run
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
@@ -1100,7 +1100,7 @@ Own run 11 min · academy 30 · bike/row 40 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
   - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
-- **Sat 2027-03-27 — Saturday · Own Run + Squat + Core** (impact) · no class
+- **Sat 2027-03-27 — Own Run + Squat + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Easy Run [11 run-min] — 11 min easy on the road + 4 × 20 s relaxed strides
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
@@ -1145,7 +1145,7 @@ Own run 38 min · academy 30 · bike/row 40 · run days 2 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
   - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
-- **Sat 2027-04-03 — Saturday · Own Run + Deadlift + Core** (impact) · no class
+- **Sat 2027-04-03 — Own Run + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 4 × 3 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · then 2 × 150 m fast, about 28 s each, full walk-back · at least 48 h after the academy's hardest run
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
@@ -1189,7 +1189,7 @@ Own run 40 min · academy 0 · bike/row 40 · run days 2 · lift days 3
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-- **Sat 2027-04-10 — Saturday · Own Run + Squat + Core** (impact) · no class
+- **Sat 2027-04-10 — Own Run + Squat + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 3 × 4 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · at least 48 h after the academy's hardest run
   - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · leave 2 reps
@@ -1233,7 +1233,7 @@ Own run 20 min · academy 60 · bike/row 40 · run days 1 · lift days 3
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
   - then: Neck Raises — 2 sets × 15–20 reps · face up 5 lb, then face down 10 lb · leave 2 reps · skip it if the mats cranked your neck
-- **Sat 2027-04-17 — Saturday · 1.5-Mile Time Trial + Deadlift + Core** (impact) · no class
+- **Sat 2027-04-17 — 1.5-Mile Time Trial + Deadlift + Core** (impact) · no class
   - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
   - first: 1.5-Mile Run [20 run-min] — 20 min of running: ~5 min easy + 3 strides, then a 1.5-mile TIME TRIAL, fresh, outdoors on a track or flat measured course — even pace, empty the last 400 · target 12:05 or better · log it: every pace updates
   - then: Deadlift — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set · back sore from the mats? Do 2 sets and stop
@@ -1381,7 +1381,7 @@ Own run 0 min · academy 90 · bike/row 40 · run days 0 · lift days 3
 - **Fri 2027-05-14 — Hard Bike + Squat** · no class
   - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish
   - then: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
-- **Sat 2027-05-15 — Saturday · Obstacle Practice + Upper B, Light + Core** · no class
+- **Sat 2027-05-15 — Obstacle Practice + Upper B, Light + Core** · no class
   - first: Obstacle-Course Rehearsal — all six elements in order, ~70% effort
   - then: Sit-Up Sets — 2 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · leave 2–3 reps in every set · log the last set
@@ -1421,7 +1421,7 @@ Own run 10 min · academy 60 · bike/row 20 · run days 1 · lift days 2
   - then: Goal-Pace Run [9 run-min] — 1 mile at 8:32/mi, 5 min after the push-ups · then stop
 - **Fri 2027-05-21 — T−7 · Easy Spin** · class
   - then: Recovery Ride — 20 min easy spin · heart rate 113–134 · recovery, not training.
-- **Sat 2027-05-22 — Saturday · Deadlift** · no class
+- **Sat 2027-05-22 — Deadlift** · no class
   - then: Deadlift — 2 sets × 3 reps @ 80 lb · 2–3 min rest · stop every set with 3 reps left · log the last set · the last heavy lift before the final
   - then: Soleus Raise – Bent Knee — 2 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
 - **Sun 2027-05-23 — Rest · Checks Only**
@@ -1478,7 +1478,7 @@ Own run 0 min · academy 0 · bike/row 30 · run days 0 · lift days 3
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
 - **Fri 2027-06-04 — Nothing Tonight** · class
   - Nothing tonight. This is part of the plan.
-- **Sat 2027-06-05 — Saturday · Squat + Easy Ride** · no class
+- **Sat 2027-06-05 — Squat + Easy Ride** · no class
   - first: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147
   - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
 - **Sun 2027-06-06 — Rest · Checks Only**

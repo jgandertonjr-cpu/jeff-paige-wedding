@@ -4,7 +4,7 @@
 
 - **App:** `src/blue-line-prep.html`, a single-file React PWA served at `/blue-line-prep.html` on jeffandpaige.net (Netlify, Eleventy passthrough copy, no build step for this file).
 - **User:** Jeff, a police cadet. He trains from this app every day on his phone.
-- **Current version:** v7, written 4 Nov 2026 (Week 4 of the app's calendar). v7 applies from **Week 5, Mon 9 Nov 2026**.
+- **Current version:** v9, written 21 Dec 2026. It applies from **Week 12, Mon 28 Dec 2026** (`V9_FROM`). v7 still builds Weeks 5–11. **For Week 12 on, §14 wins wherever §4, §5 or §6 differs.**
 - **As-built detail:** [PROGRAM_SPEC.md](PROGRAM_SPEC.md) is generated from the app's own engine. Regenerate it; never hand-edit it.
 - **History:** [REVIEW.md](REVIEW.md) is the 2 Nov 2026 review that produced v6.2. It is superseded by this file and kept for history only.
 
@@ -17,12 +17,12 @@ Break these and he loses check-offs, or the program restarts under him.
 1. **His data lives only in his phone's `localStorage`, key `blp-v6`.** Nothing he logs is in this repo. There is an export and restore card on the Records tab (v7). Do not rename the key and do not bump `v:6` without a migration.
 2. **Check-offs are positional.** A ticked item is stored as `${week}-${dow}-am-${i}` or `-pm-${i}` (`trackKeys`). If a day that he has already trained builds a different item list, his ticks land on the wrong items.
 2a. **Since 27 Nov 2026 each day's plan is remembered as it stood on the day** (saved field `built`, keyed `week-dow`; see "REMEMBERED DAYS" in `App`). A past day is drawn, ticked and scored from its remembered plan and is never rebuilt, so a new test date, a change of PT days, the return-to-run ladder or a missed-day adjustment can no longer move ticks that are already there. Days from before this shipped were recorded once, as they built at that moment. A swap he sets on a past day himself rebuilds that one day. Do not clear or rewrite `built`, and keep rule 3 anyway: today and every future day are still built live, and a backup restored on an old copy of the app has no remembered plans.
-3. **So: never change what any past or current week builds.** Gate every program change behind a week constant. `NEW_FROM=4` (v6.2) and `V7_FROM=5` (v7) exist for this. A new revision adds a new constant set to the first week that has not started. Never lower an existing one.
+3. **So: never change what any past or current week builds.** Gate every program change behind a week constant. `NEW_FROM=4` (v6.2), `V7_FROM=5` (v7) and `V9_FROM=12` (v9) exist for this. A new revision adds a new constant set to the first week that has not started. Never lower an existing one.
 4. **Change the program forward, never restart it.** Completed weeks are his real, tolerated base. He said so explicitly on 2 Nov 2026.
 5. **Run the checks before every commit that touches the app:**
 
    ```bash
-   sh blue-line-prep/tools/check.sh HEAD 4
+   sh blue-line-prep/tools/check.sh origin/main 11
    ```
 
    The second argument is the number of weeks, from Week 1, that must build byte-identically to the reference version. Raise it to the last completed week as time passes. The script must print `0 differences` and `0 failed`.
@@ -157,19 +157,19 @@ Break these and he loses check-offs, or the program restarts under him.
 | 7 Dec (9) | 62 | 4 | 24 | 12 | 155 | Mon 4×3 min |
 | 14 Dec (10) | 66 | 4 | 25 | 14 | 165 | Mon 3×4 min plus 1×2 min |
 | 21 Dec (11) | 53 | 3 | 20 | 14 | 150 | Full training week, no mock |
-| 28 Dec (12) | 60 | 4 | 26 | 0 | 115 | Sat 2 Jan, 26 min on the road |
+| 28 Dec (12) | 50 | 3 | 26 | 0 | 65 | v9: see §14 |
 
 - **Longest-run rule:** no run more than 10% longer than the longest of the previous 30 days. This is the one load rule with good evidence (§7).
 - **Fast minutes** are time trials, goal-pace reps and the 300. Relaxed strides do not count.
 - **Goal pace** is 3% faster than the best 1.5 mile of the last 8 weeks (`runPaces`, unchanged from v6.2).
-- **Bike:** two hard sessions a week, never more. The approved bike/row caps were 125, 110, 140, 145, 165, 170, 90, 120; the built weeks sit at or under them.
+- **Bike:** two hard sessions a week, never more. The approved bike/row caps were 125, 110, 140, 145, 165, 170, 90, 120; the built weeks sit at or under them. Week 11 was approved at 90 as a mock week and is built at 150 as a training week.
 - **Week 5 holds its total at 47** (not 50) because it adds a time trial. Volume holds when intensity steps up.
 
 **Lifting** (`LIFT7`, `upper7`, `lowerA7`, `lowerB7`, `vol7`)
 - Bench and overhead press: 4×6 at about 77.5% of e1RM. The last set goes to one rep short of failure and is the set he logs. e1RM tracking is unchanged, so loads move as his logs move.
 - Squat and deadlift: 3×5 at about 80%, two reps always in hand.
 - Accessories: 3 sets in the 8–20 range, last set to failure. Lateral raise on Friday and barbell row are 4 sets.
-- Volume by week: Weeks 5–6 one set fewer and nothing to failure ("ramp"); Weeks 7–10 full; Weeks 11–14 about two-thirds, nothing to failure ("lite"); the rest of the academy 3 sets ("acad").
+- Volume by week: Weeks 5–6 one set fewer and nothing to failure ("ramp"); Weeks 7–11 full; Weeks 12–14 about two-thirds, nothing to failure ("lite"); the rest of the academy 3 sets ("acad").
 - Weekly hard sets at full volume: about 14 for back, 17 for shoulders including presses, 7 for chest plus the push-up work, 6 direct for biceps and for triceps.
 
 **Push-ups and sit-ups** (`calis7`, `PU_INT`, `puRate`, `suRate`)
@@ -180,8 +180,9 @@ Break these and he loses check-offs, or the program restarts under him.
 
 **Arrival weeks (Weeks 11–12)**
 - Week 11 is a normal full week: Mon goal-pace run + Upper A · Tue threshold bike + squat + core · Wed easy run + Upper B · Thu 4 × 4 bike + deadlift + knee raises · Fri (Christmas) 30 min ride + core · Sat 20 min easy, 6 h in boots, Upper C. Sit-ups come first on Mon and Wed, at latest max + 6 a minute with no floor. See §13.
-- Week 12: lifting at two-thirds volume. Last lifting day is Thu 31 Dec.
-- Full day in boots Sat 26 Dec. 26 minutes on the road at 07:30 on Sat 2 Jan.
+- Week 12: rewritten by v9 (§14).
+- Six hours in boots Sat 26 Dec.
+- The rule that moves a missed Saturday long run to Sunday stops at Week 10.
 
 **What v7 removed, and why**
 - The 8-minute daily battery (balance, knee-to-wall, toe curls, tib raises, soft tissue, short foot). Replaced by a 3-minute pre-run primer. No prevention exercise for shin splints has good trial evidence (§7).
@@ -192,6 +193,8 @@ Break these and he loses check-offs, or the program restarts under him.
 - The 150 m reps before the mock. They do not fit under the fast-minute caps, and the 300 m has about 7 seconds in hand. They return on alternate Saturdays in the academy from Week 17.
 
 ### Phase B: academy, 4 Jan to 8 Jun 2027 (app weeks 13–35)
+
+**This is the v7/v8 design, kept for the reasoning. v9 replaced it on 21 Dec 2026: see §14.**
 
 **His own week** (`buildDayRaw`, academy branch)
 
@@ -248,7 +251,7 @@ Break these and he loses check-offs, or the program restarts under him.
 | Sat 8 May | Mock PFT | 43 | 48 | ≤55 s | ≤12:00 |
 | Fri 28 May | Academy FINAL assessment | 43+ | 48+ | ≤55 s | ≤12:00 |
 
-These live in `TARGETS` and show on the Plan tab.
+These were the v8 targets. The current ones are in §14, in `TARGETS`, and on the Plan tab.
 
 **What he was told about realism (4 Nov 2026)**
 - 12:30 in test order by 4 Jan is realistic. 12:15 is about a one-in-three shot. That figure is a judgement, not a calculation.
@@ -428,7 +431,8 @@ All in `src/blue-line-prep.html`. The engine is plain JS from `const STORE=` to 
 **Tools** (`blue-line-prep/tools/`)
 - `check.sh`: the regression and rule checks. Run before every commit.
 - `dump.cjs`, `cmp.cjs`, `show.cjs`: dump the engine's output, compare two dumps, print weeks.
-- `unit.cjs`: 56 rule checks (shin verdicts, caps, missed days, academy patterns). Add a check when you add a rule.
+- `unit.cjs`: the rule checks (shin verdicts, caps, missed days, academy patterns, v9 calendar, ticks). Add a check when you add a rule.
+- `audit.cjs`: per week, sit-up reps, core sets, push-up reps, neck sets and estimated minutes per day. `--days` prints each day; `--backup file.json` uses his real numbers.
 - `spec.cjs`: regenerates `PROGRAM_SPEC.md`.
 
 ---
@@ -492,3 +496,75 @@ He asked to drop the 22 Dec mock and train continuously to day one, and said sit
 - Missed days: the Weeks 5–10 rules now cover Week 11. Wednesday's press and row move to Saturday, because Week 11 has no Friday lifting.
 - New library entry `sidePlank`.
 - The last 60-second maxes are from 11 Dec and the last timed 1.5 mile is 5 Dec. The next numbers come from the 1 Feb assessment unless he logs some.
+
+---
+
+## 14. What changed on 21 Dec 2026 (v9: Week 12 on)
+
+He asked for a full staff review of every day, more core work ("situps are becoming harder for me again"), and a plan that passes the academy standards with ease. The prompt is [REVIEW_PROMPT.md](REVIEW_PROMPT.md). Weeks 1–11 build byte-identically (`check.sh origin/main 11`: 0 differences), except that two missed-day rules for Week 11 were corrected (below).
+
+### What the review found
+- Sit-up work had fallen to two hard sessions a week with one direct core exercise. It was too little work, done too fast to hold.
+- The academy half assumed PT on Mon and Wed every week. The Class 2701 PDF does not: PT days, mat days and days with no class change week by week.
+- Sessions landed on evenings that did not suit them, for example a hard ride the night before PT.
+
+### The calendar (`ACAD_CAL`, `ptOf9`, `calOf`)
+Every week from 13 to 35 carries the PDF's PT, mat (`dt`), no-class (`off`), Saturday and Sunday entries. He can change one week, or that week and every later one, on the Plan tab (saved field `acadPT`, `{week: [days]}`). `ptDays`, `ptTemplate` and `acadAssume` are still saved and no longer read.
+
+### The evenings (`SLOTS9`, `slots9`, `acad9`, `pre9`)
+`SLOTS9` is the hand-written week for the real calendar. `slots9` places the same sessions by rule when he has changed a week's PT days: Upper A on the first free evening after PT, Upper B on the last, the hard bike between, calves and core on PT evenings.
+
+| Usual week | Session |
+|---|---|
+| PT evenings | Calves + neck, or a short core block |
+| First free evening | Sit-ups, then Upper A |
+| Middle free evening | Hard bike, 4 × 4 min |
+| Friday | Sit-ups, then Upper B |
+| Saturday | His own run inside the cap, squat or deadlift (alternating), knee raises, carry |
+| Sunday | One-minute shin check |
+
+- **Week 12:** 50 running minutes on 3 days, longest 26. Light lifting. Two core blocks.
+- **Weeks 13–14:** light. No hard riding in 13; one 4 × 3 min ride in 14.
+- **Lighter weeks:** 22 Feb and 19 Apr, Saturday off.
+- **Week before an assessment (`pre9`):** one easy upper session, one short ride, one full day off. Assessment day: nothing after it.
+- **Last month (Weeks 30–33):** written day by day for a final on Fri 28 May. If he moves that date, `peakMoved9` uses the v7 countdown.
+
+### Sit-ups and core
+- Sit-ups twice a week, always first (`su9`). The pace is his latest max + 6 a minute (`suRate9`), sized from that max, so nothing is written faster than he can hold.
+- Weekly reps are capped (`suCeil9`: 95, then 120, then 130). Before v9 the sit-up work was mostly maxes and all-out sprints.
+- Direct core twice a week: side plank + dead bug (`trunk9`), hanging knee raises (`knee9`), and from Week 17 a one-dumbbell carry (`suit9`). Neck holds, then plate work (`neck9`, `plate9`).
+- 60-second maxes: Fri 19 Feb, 26 Mar, 23 Apr. None within 10 days of an assessment (`maxFri9`).
+- Back pain of 3/10 or more: half the sit-up sets and no knee raises or carries for 7 days (Plan tab text, he applies it).
+
+### Running (`academyWeeks9`, `ownRun9`, `OWN9`, `RUN_CEIL`)
+- The caps are unchanged. His own run is the room PT leaves, never more than `OWN9` for that week.
+- No run is more than 10% longer than his longest of the last 30 days, his or the academy's (`runHistory9`).
+- Seven or more days without a run: the next is easy and no longer than the last he finished.
+- A shin flag in the last 7 days: no run of his own. A flag entered after today's run starts tomorrow.
+- A second hard ride on Sat 6 and 20 Feb only if his 1.5 mile is slower than 12:45 (`ride2of9`). "Mock" here means his best 1.5 mile dated 22 Dec–3 Jan, else the early-December trial plus 10 s (`mock15Of`).
+
+### Targets
+| Date | Push-ups | Sit-ups | 300 m | 1.5 mile |
+|---|---|---|---|---|
+| Mon 1 Feb, initial | 37+ | 40+ (stretch 44) | ≤56 s | ≤12:30 |
+| Fri 19 Feb, own max | 39 | 42 | — | — |
+| Mon 8 Mar, mid-term | 40+ | 43+ (stretch 46) | ≤56 s | ≤12:15 |
+| Fri 26 Mar, own max | 41 | 45 | — | — |
+| Sat 17 Apr, trial | — | — | — | ≤12:05 |
+| Fri 23 Apr, own max | 42 | 47 | — | — |
+| Sat 8 May, mock | 43 | 48 | ≤55 s | ≤12:00 |
+| Fri 28 May, FINAL | 43+ | 48+ | ≤55 s | ≤12:00 |
+
+The February and March sit-up targets came down from 44 and 46. The final target did not.
+
+### Food
+Carbs are split by day from Week 12 (`carbDays9`): more on PT days and Saturday, less on Sunday, same weekly total. If his latest numbers are under 38 sit-ups, under 30 push-ups or slower than 13:00, he eats at maintenance until after 8 March.
+
+### Ticks and saved data
+- New saved field: `acadPT`. Nothing was removed or renamed.
+- **Today's ticks now follow the exercise** when today's list changes (`moveTicks`): a swap, a swap back, a shin report. Past days are never touched.
+- Items marked `opt` can be ticked but do not count toward the day (`dayKeys`).
+
+### Small fixes that also touch Week 11
+- A missed Monday in Week 11 moves its goal-pace run to Wednesday (20 min, 3 × 4 min). It was lost before.
+- If a long run was moved to Sunday, Monday's run is easy.
