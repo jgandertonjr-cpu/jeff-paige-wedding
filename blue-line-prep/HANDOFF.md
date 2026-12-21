@@ -192,7 +192,7 @@ Break these and he loses check-offs, or the program restarts under him.
 - The 30/15 bike intervals (tested in trained cyclists) and the low-cadence "climb" ride.
 - The 150 m reps before the mock. They do not fit under the fast-minute caps, and the 300 m has about 7 seconds in hand. They return on alternate Saturdays in the academy from Week 17.
 
-### Phase B: academy, 4 Jan to 8 Jun 2027 (app weeks 13–35)
+### Phase B: academy, 4 Jan to 8 Jun 2027 (app weeks 13–35; graduation expected Wed 9 Jun)
 
 **This is the v7/v8 design, kept for the reasoning. v9 replaced it on 21 Dec 2026: see §14.**
 
@@ -226,7 +226,8 @@ Break these and he loses check-offs, or the program restarts under him.
 | 25–27 | 29 Mar–18 Apr | 100, 105, 110 | 20 plus an easy 18–20 |
 | 29–31 | 26 Apr–16 May | 110 | Same, then the peak |
 | 16, 20, 24, 28 | Light weeks | — | Half of the week before, all easy |
-| 32–34 | 17 May–6 Jun | Taper | Written by the graduation peak |
+| 32–33 | 17–30 May | Taper | Written by the graduation peak |
+| 34–35 | 31 May–13 Jun | — | Ordinary weeks after the final (§14) |
 
 - His own running is the room the academy leaves under the cap, also limited to +10% and +6 minutes over the highest of the last four weeks.
 - Academy running is planned at 30 minutes per PT day until three academy weeks are logged, then at the highest of the last three logged weeks.
@@ -532,6 +533,18 @@ Every week from 13 to 35 carries the PDF's PT, mat (`dt`), no-class (`off`), Sat
 - **First squat or deadlift after four weeks off:** two sets (13 Feb, 20 Mar, 27 Mar).
 - **Week before an assessment (`pre9`):** one easy upper session, one short ride, one full day off. Assessment day: nothing after it.
 - **Last month (Weeks 30–33):** written day by day for a final on Fri 28 May. If he moves that date, `peakMoved9` uses the v7 countdown, with exactly one mock on the Saturday 18–24 days out (Sat 8 May for a final before 26 May).
+
+### After the final, to graduation (Weeks 34–35, his call on 21 Dec 2026)
+- Before this, running and core stopped after 28 May and the app said "Program Complete" on Tue 8 June.
+- Now: Sat 29 and Sun 30 May off, then ordinary weeks. Each has Upper A, Upper B, 35 min of his own running on two days, squat or deadlift (2 sets, first time back), sit-ups twice and core twice. Week 34 also has a hard ride.
+- **Graduation is an estimate.** The last class is Tue 8 June. MCCC has not published the ceremony date. It was a Wednesday every June from 2021 to 2026 (10 June 2026, 11 June 2025, 12 June 2024, 14 June 2023, 15 June 2022, 16 June 2021; mc3.edu/news), so the app shows Wed 9 June as "Expected". Thu 10 June is empty because the 2026 class had the state exam set for the day after its ceremony. **When he has the date:** set `GRAD_DAY`, set `GRAD_CONFIRMED=true` (drops "Expected" and the guess from the text), and change the row in `TARGETS`. The graduation day and the exam day after it follow `GRAD_DAY` everywhere (`gradDays9`: labels, `slots9`, `OFF9`, the running plan). Also look at `SLOTS9[35]`: it leaves Wed and Thu empty for a Wednesday ceremony, so for another day move those two "-" entries. A date after Sun 13 June also needs `TOTAL_WEEKS` raised and rows added to `SLOTS9`, `ACAD_CAL`, `OWN9` and `OWN9E`.
+- A final on another date is followed by two days off, then ordinary training (`peakMoved9` returns null from the third day; `slots9` fills Weeks 30–33).
+- If he moves PT days in Week 34 or 35, `slots9` places the sessions as in any week; Wed 9 and Thu 10 June stay empty. An early final (before Week 34) makes the rest of Weeks 31–33 ordinary too (`done9`), with his own Saturday run back (`OWN9` 31–33, used only then).
+- Nothing fast (goal pace, strides, trials) within 4 days after any assessment (`ownRun9`, and the comeback run in `missAdapt`). The first own run within 7 days of a moved final is easy. A hard ride on a class day after the final offers 30 min easy instead.
+- The weekly running plan reads each day's session the same way the day builder does (`at` in `academyWeeks9`), so after a moved final the plan and the days agree. The App passes the real test dates (`testsD`) to it.
+- After a moved final in Weeks 30–33, the first squat or deadlift back is 2 sets, and a missed Upper A is made up as in any week.
+- Missed days: 9 and 10 June are planned empty days (`OFF9`). A 1-minute strides day is not counted as his last run (`runHistory9`), so missing the first easy run after the final does not cut Saturday to 6 minutes.
+- Weeks 1–33 build exactly as before (`check.sh origin/main 33`: 0 differences). Unit checks: 240.
 
 ### Sit-ups and core
 - Sit-ups twice a week, always first (`su9`). The pace is his latest max + 6 a minute (`suRate9`), sized from that max, so nothing is written faster than he can hold.

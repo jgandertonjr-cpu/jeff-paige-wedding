@@ -57,8 +57,8 @@ Running minutes are minutes of actual running. "Acad" is the planning assumption
 | 31 | 2027-05-10 | C | 0 | 90 | 90 | 0 | 40 | 3 | 2 | 2 | 2 | 0 |
 | 32 | 2027-05-17 | C | 10 | 60 | 70 | 1 | 20 | 2 | 2 | 2 | 1 | 0 |
 | 33 | 2027-05-24 | C | 27 | 0 | 27 | 3 | 30 | 0 | 1 | 1 | 0 | 0 |
-| 34 | 2027-05-31 | C | 0 | 0 | 0 | 0 | 30 | 3 | 1 | 2 | 0 | 0 |
-| 35 | 2027-06-07 | C | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 0 |
+| 34 | 2027-05-31 | C | 35 | 0 | 35 | 2 | 70 | 3 | 2 | 2 | 2 | 0 |
+| 35 | 2027-06-07 | C | 35 | 0 | 35 | 2 | 0 | 3 | 2 | 2 | 2 | 0 |
 
 ## Run caps, Weeks 5–12 (`RUN_CAPS7`)
 
@@ -98,8 +98,8 @@ Running minutes are minutes of actual running. "Acad" is the planning assumption
 | 31 | 110 | 0 |
 | 32 | peak / taper | 0 |
 | 33 | peak / taper | 0 |
-| 34 | peak / taper | 0 |
-| 35 | peak / taper | 0 |
+| 34 | after the final | 20 + easy 15 |
+| 35 | after the final | 20 + easy 15 |
 
 ## Week by week
 
@@ -1470,10 +1470,12 @@ Own run 27 min · academy 0 · bike/row 30 · run days 3 · lift days 0
 
 ### Week 34 · 2027-05-31 · phase C
 
-Own run 0 min · academy 0 · bike/row 30 · run days 0 · lift days 3
+Own run 35 min · academy 0 · bike/row 70 · run days 2 · lift days 3
 
-- **Mon 2027-05-31 — Day Off** · no class
-  - Day off. Walk if you like.
+- **Mon 2027-05-31 — Easy Ride + Calves + Neck** · no class
+  - then: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147
+  - then: Calf Raise – Straight Knee — 3 sets × 8–12 reps · 90 s rest · 3 s lowering
+  - then: Neck Holds — 2 rounds × 15 s · front, back, left, right · hard
 - **Tue 2027-06-01 — Upper A** · class
   - then: Sit-Up Test-Pace Set — 2 sets × 30 s · 43 a minute (≈22 reps) · 60 s rest · full test form
   - then: Bench Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
@@ -1482,9 +1484,14 @@ Own run 0 min · academy 0 · bike/row 30 · run days 0 · lift days 3
   - then: Incline Dumbbell Press — 2 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · back and forth with the triceps extensions, 75 s rest after both · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · paired with the lateral raises · last set to failure
-- **Wed 2027-06-02 — Nothing Tonight** · class
-  - Nothing tonight. This is part of the plan.
-- **Thu 2027-06-03 — Upper B, Short** · class
+- **Wed 2027-06-02 — Easy Run + Core** (impact) · class
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Easy Run [15 run-min] — 15 min easy on the road + 4 × 20 s relaxed strides · conversational pace · before the core block
+  - then: Side Plank — 2 sets × 30 s · each side · top leg lifted · 30 s rest
+  - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
+- **Thu 2027-06-03 — Hard Bike** · class
+  - then: Peloton Power Zone Intervals — 40 min · 10 min warm-up · 4 × 4 min hard at Power Zone 5 (about 105–110% of FTP, effort 9/10 — too hard to talk), 3 min easy between · easy to finish · beaten up from the scenarios? 30 min easy instead
+- **Fri 2027-06-04 — Upper B, Short** · class
   - then: Sit-Up Sets — 2 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each
   - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
   - then: Chest-Down Dumbbell Row — 3 sets × 8–12 reps · 90 s rest · last set to failure
@@ -1492,18 +1499,21 @@ Own run 0 min · academy 0 · bike/row 30 · run days 0 · lift days 3
   - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
   - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
-- **Fri 2027-06-04 — Nothing Tonight** · class
-  - Nothing tonight. This is part of the plan.
-- **Sat 2027-06-05 — Squat + Easy Ride** · no class
-  - first: Peloton Zone 2 — 30 min easy on the bike or rower · heart rate 134–147
-  - then: Back Squat — 3 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Push-Up Sets — 2 sets × 20 reps · 60 s rest · stop with 2 reps left
+- **Sat 2027-06-05 — Own Run + Squat + Core** (impact) · no class
+  - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 4 × 3 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · on fresh legs
+  - then: Back Squat — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
+  - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-06-06 — Rest · Checks Only**
   - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab
 
 ### Week 35 · 2027-06-07 · phase C
 
-Own run 0 min · academy 0 · bike/row 0 · run days 0 · lift days 1
+Own run 35 min · academy 0 · bike/row 0 · run days 2 · lift days 3
 
 - **Mon 2027-06-07 — Upper A** · class
   - then: Sit-Up Test-Pace Set — 2 sets × 30 s · 43 a minute (≈22 reps) · 60 s rest · full test form
@@ -1513,16 +1523,32 @@ Own run 0 min · academy 0 · bike/row 0 · run days 0 · lift days 1
   - then: Incline Dumbbell Press — 2 sets × 8–12 reps · 60–90 s rest · last set to failure
   - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · back and forth with the triceps extensions, 75 s rest after both · last set to failure
   - then: Lying Triceps Extension — 3 sets × 10–15 reps · paired with the lateral raises · last set to failure
-- **Tue 2027-06-08 — Program Complete** · class
-  - The program ends here. Last day of class is Tue 8 June.
-- **Wed 2027-06-09 — Program Complete** · no class
-  - The program ends here. Last day of class is Tue 8 June.
-- **Thu 2027-06-10 — Program Complete** · no class
-  - The program ends here. Last day of class is Tue 8 June.
-- **Fri 2027-06-11 — Program Complete** · no class
-  - The program ends here. Last day of class is Tue 8 June.
-- **Sat 2027-06-12 — Program Complete** · no class
-  - The program ends here. Last day of class is Tue 8 June.
+- **Tue 2027-06-08 — Easy Run + Core** (impact) · class
+  - then: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - then: Easy Run [15 run-min] — 15 min easy on the road + 4 × 20 s relaxed strides · conversational pace · before the core block
+  - then: Side Plank — 2 sets × 30 s · each side · top leg lifted · 30 s rest
+  - then: Dead Bug — 2 sets × 8 reps · each side · 30 s rest · slow, low back stays down
+- **Wed 2027-06-09 — Graduation Day (Expected)** · no class
+  - Nothing today. MCCC has not announced the date yet. The June ceremony has been on a Wednesday every year since 2021, so this is the likely day.
+- **Thu 2027-06-10 — Nothing Tonight** · no class
+  - Kept clear for the state certification exam. In 2026 it was set for the day after the ceremony. The 2027 date is not out yet.
+- **Fri 2027-06-11 — Upper B** · no class
+  - then: Sit-Up Sets — 2 sets × 15 s ALL-OUT · 45 s rest · aim for 12 or more full reps each
+  - then: Overhead Press — 3 sets × 6 reps @ 80 lb · 2–3 min rest · last set: stop 1 short of failure. 9 or more and the weight goes up next week · log weight, reps, reps left
+  - then: Chest-Down Dumbbell Row — 4 sets × 8–12 reps · 90 s rest · last set to failure
+  - then: Pull-Ups / Chin-Ups — 3 sets × (your best set minus 2) reps · 90 s rest · underhand grip · under 5 clean reps? slow negatives, or feet on a box · past 10, add weight
+  - then: Push-Up Sets — 4 sets × 20 reps · 60 s rest · last set: keep going to failure
+  - then: Rear-Delt Raise — 3 sets × 15–20 reps · back and forth with the curls, 75 s rest after both · last set to failure
+  - then: Curl — 3 sets × 8–12 reps · paired with the rear-delt raises · last set to failure
+  - then: Shrug — 3 sets × 10–15 reps · back and forth with the lateral raises, 75 s rest after both · last set to failure · hold the last one 15 s, no straps
+  - then: Dumbbell Lateral Raise — 3 sets × 12–20 reps · paired with the shrugs · last set to failure
+- **Sat 2027-06-12 — Own Run + Deadlift + Core** (impact) · no class
+  - first: Pre-Run Primer — 3 min · calf raises 2 × 15 · tib raises 1 × 15 · 30 s single-leg balance per leg
+  - first: Goal-Pace Run [20 run-min] — 20 min of running: 6 min easy · 3 × 4 min at 8:32/mile, walk 2 min after each (walks don't count) · easy to 20 · then 2 × 150 m fast, about 28 s each, full walk-back · on fresh legs
+  - then: Deadlift — 2 sets × 5 reps @ 80 lb · 2–3 min rest · stop every set with 2 reps left · log the last set
+  - then: Soleus Raise – Bent Knee — 3 sets × 6–8 reps @ ~80 lb · 90 s rest · 3 s lowering · when every set reaches 8, add 10 lb and log it
+  - then: Hanging Knee Raise — 3 sets × 8–12 reps · 60 s rest · once you get 3 × 12, straighten your legs
+  - then: Suitcase Carry — 2 sets × 40 m · each side · 60 s rest · one dumbbell, start at 50 lb · add 5–10 lb when every trip is level
 - **Sun 2027-06-13 — Rest · Checks Only**
   - first: Shin Press Check — One minute, both shins: press along the inner edge of the bone. Anything tender, or one sore spot smaller than 2 inches? Open the Shins card on the Today tab.
   - first: Single-Leg Hop Screen — 10 hops per leg — any pain, open the Shins card on the Today tab

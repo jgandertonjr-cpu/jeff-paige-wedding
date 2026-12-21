@@ -28,7 +28,7 @@ const harness=`
   P("");P("## Run caps, Weeks 5–12 (\`RUN_CAPS7\`)");P("");P("| Wk | Total | Run days | Longest run | Fast minutes |");P("|---|---|---|---|---|");
   for(let w=5;w<=12;w++){const c=RUN_CAPS7[w];P("| "+w+" | "+c[0]+" | "+c[1]+" | "+c[2]+" | "+c[3]+" |");}
   P("");P("## Academy run caps (\`RUN_CEIL\`, academy + own)");P("");P("| Wk | Cap | Own running planned at the default assumption |");P("|---|---|---|");
-  for(let w=ACADEMY_WK;w<=TOTAL_WEEKS;w++){const a=acadPlan[w];P("| "+w+" | "+(RUN_CEIL[w]||(isDeload(w)?"light week":"peak / taper"))+" | "+a.own+(a.easy?" + easy "+a.easy:"")+" |");}
+  for(let w=ACADEMY_WK;w<=TOTAL_WEEKS;w++){const a=acadPlan[w];P("| "+w+" | "+(RUN_CEIL[w]||(isDeload(w)?"light week":(w>=34?"after the final":"peak / taper")))+" | "+a.own+(a.easy?" + easy "+a.easy:"")+" |");}
   const weeks=Array.from({length:TOTAL_WEEKS-3},(_,i)=>i+4);
   P("");P("## Week by week");P("");P("Weeks 4–"+TOTAL_WEEKS+". Weeks 1–3 are history (the v6 template) and are not reproduced here.");
   for(const w of weeks){const s=sum(w);P("");P("### Week "+w+" · "+isoOf(dateOf(w,0))+" · phase "+getPhase(w).id+(isDeload(w)?" · light running week":""));P("");P("Own run "+s.own+" min · academy "+s.acad+" · bike/row "+s.bike+" · run days "+s.runDays+" · lift days "+s.strength);P("");
