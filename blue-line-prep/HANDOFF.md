@@ -524,28 +524,42 @@ Every week from 13 to 35 carries the PDF's PT, mat (`dt`), no-class (`off`), Sat
 | Sunday | One-minute shin check |
 
 - **Week 12:** 50 running minutes on 3 days, longest 26. Light lifting. Two core blocks.
-- **Weeks 13–14:** light. No hard riding in 13; one 4 × 3 min ride in 14.
+- **Weeks 13–14:** light. No hard riding in 13; one 4 × 3 min ride in 14. The first Week 14 sit-up evening is paced 2 × 30 s.
+- **Mon 18 Jan:** both 60-second maxes, then Upper A (`MAX_MON`). It is the only max read he gets before 1 Feb. If he misses it, the maxes move to Thursday.
+- **No-class Fridays from Week 19:** a third back exercise, underhand pull-ups, 3 sets.
 - **Lighter weeks:** 22 Feb and 19 Apr, Saturday off.
+- **Changed PT days (`slots9`):** any week with up to two PT days keeps a hard ride, two push-up days and the 60-second maxes. Three or more keep the maxes. Tue 5 Jan stays the exam day.
+- **First squat or deadlift after four weeks off:** two sets (13 Feb, 20 Mar, 27 Mar).
 - **Week before an assessment (`pre9`):** one easy upper session, one short ride, one full day off. Assessment day: nothing after it.
-- **Last month (Weeks 30–33):** written day by day for a final on Fri 28 May. If he moves that date, `peakMoved9` uses the v7 countdown.
+- **Last month (Weeks 30–33):** written day by day for a final on Fri 28 May. If he moves that date, `peakMoved9` uses the v7 countdown, with exactly one mock on the Saturday 18–24 days out (Sat 8 May for a final before 26 May).
 
 ### Sit-ups and core
 - Sit-ups twice a week, always first (`su9`). The pace is his latest max + 6 a minute (`suRate9`), sized from that max, so nothing is written faster than he can hold.
 - Weekly reps are capped (`suCeil9`: 95, then 120, then 130). Before v9 the sit-up work was mostly maxes and all-out sprints.
 - Direct core twice a week: side plank + dead bug (`trunk9`), hanging knee raises (`knee9`), and from Week 17 a one-dumbbell carry (`suit9`). Neck holds, then plate work (`neck9`, `plate9`).
-- 60-second maxes: Fri 19 Feb, 26 Mar, 23 Apr. None within 10 days of an assessment (`maxFri9`).
+- 60-second maxes: Mon 18 Jan, Fri 19 Feb, 26 Mar, 23 Apr. None within 10 days of an assessment (`maxFri9`).
 - Back pain of 3/10 or more: half the sit-up sets and no knee raises or carries for 7 days (Plan tab text, he applies it).
 
 ### Running (`academyWeeks9`, `ownRun9`, `OWN9`, `RUN_CEIL`)
-- The caps are unchanged. His own run is the room PT leaves, never more than `OWN9` for that week.
+- The caps are unchanged. His own run is the room PT leaves, never more than `OWN9` for that week. For the current week the room is counted from the PT minutes he has logged, plus the plan for the PT days still to come. A PT log with the running box left blank is unknown, not zero, and does not teach the plan.
+- PT on Wed, Thu and Fri: no own run on Saturday. The Week 29 run is easy.
 - No run is more than 10% longer than his longest of the last 30 days, his or the academy's (`runHistory9`).
-- Seven or more days without a run: the next is easy and no longer than the last he finished.
-- A shin flag in the last 7 days: no run of his own. A flag entered after today's run starts tomorrow.
-- A second hard ride on Sat 6 and 20 Feb only if his 1.5 mile is slower than 12:45 (`ride2of9`). "Mock" here means his best 1.5 mile dated 22 Dec–3 Jan, else the early-December trial plus 10 s (`mock15Of`).
+- Seven or more days without a run: the next is easy and no longer than the last he finished. This also holds in the last month. A gap that began with a shin flag, or 14+ days, drops the 17 Apr trial.
+- A shin flag takes his own runs out for a week, the same weekday included, because he runs once a week on the same day (`shinScanOf`, `late`). A flag entered after every run of the day is ticked starts tomorrow; before that, today's run comes off.
+- The first run back after a shin stop or flag is easy, no longer than his last run, and says "only if you have been cleared", however long the gap. Nothing fast for the two weeks after it. A jog the day before does not end the gap. Missed-day text never replaces that warning.
+- Week 12 follows the same rule: a flag turns the 28 and 30 Dec runs into easy rides, and 2 Jan is one easy run or a ride.
+- Weeks 29–33: if he moves PT days, his own run comes off when PT is that day or when it would make four impact days in a row.
+- Own runs grow by at least a minute from a short one. No 17 Apr trial if he has not run 12 minutes in one go in the last 30 days.
+- A PT day marked Skipped or Sick counts as 0 minutes.
+- "Swap my next runs" looks 28 days ahead for two runs and 60 for four. It never touches a past day, or today once today's run is ticked.
+- The return-to-run ladder never runs him longer than the written run, or on two days in a row, and never the day before the mock or the final.
+- Back from being sick: one easy run at most that day, never longer than written; no max, trial or mock in that first week (the mock becomes an easy run). After 4–6 skipped days the mock keeps its sit-ups and push-ups. A comeback lift never has more sets or reps than the written one. A test day itself is never scaled. Unmarked Sundays and planned empty days (`OFF9`) count only inside a gap.
+- A second hard ride on Sat 6 and 20 Feb, and Sat 20 March, only while his 1.5 mile is slower than 12:45 (`ride2of9`). Never two in a week that already has Saturday's, and easy when every PT that week was 8+ out of 10. "Mock" here means his best 1.5 mile dated 22 Dec–3 Jan, else the early-December trial plus 10 s (`mock15Of`).
 
 ### Targets
 | Date | Push-ups | Sit-ups | 300 m | 1.5 mile |
 |---|---|---|---|---|
+| Mon 18 Jan, own max | 35 | 39 | — | — |
 | Mon 1 Feb, initial | 37+ | 40+ (stretch 44) | ≤56 s | ≤12:30 |
 | Fri 19 Feb, own max | 39 | 42 | — | — |
 | Mon 8 Mar, mid-term | 40+ | 43+ (stretch 46) | ≤56 s | ≤12:15 |
@@ -555,14 +569,15 @@ Every week from 13 to 35 carries the PDF's PT, mat (`dt`), no-class (`off`), Sat
 | Sat 8 May, mock | 43 | 48 | ≤55 s | ≤12:00 |
 | Fri 28 May, FINAL | 43+ | 48+ | ≤55 s | ≤12:00 |
 
-The February and March sit-up targets came down from 44 and 46. The final target did not.
+The February and March sit-up targets came down from 44 and 46. The final target did not. Expect about 38–41 sit-ups on 1 Feb: a pass (35), not a wide margin.
 
 ### Food
-Carbs are split by day from Week 12 (`carbDays9`): more on PT days and Saturday, less on Sunday, same weekly total. If his latest numbers are under 38 sit-ups, under 30 push-ups or slower than 13:00, he eats at maintenance until after 8 March.
+Carbs are split by day from Week 12 (`carbDays9`): more on PT days and Saturday, less on Sunday, same weekly total. The day before a test gets the high number instead. If his latest numbers are under 38 sit-ups, under 30 push-ups or slower than 13:00, he eats at maintenance until after 8 March.
 
 ### Ticks and saved data
 - New saved field: `acadPT`. Nothing was removed or renamed.
-- **Today's ticks now follow the exercise** when today's list changes (`moveTicks`): a swap, a swap back, a shin report. Past days are never touched.
+- **Today's ticks now follow the exercise** when today's list changes (`moveTicks`): a swap, a swap back, a shin report. The run is matched first, by kind, so a run that becomes a ride (or another kind of run) keeps its tick. Past days are never touched.
+- **A finished day stays finished** (`closed` in `App`): once today's run and hard ride, or the whole list, are ticked, late entries (a PT log, a new 1.5-mile time, a missed day) change the coming days only. A swap he sets himself still rebuilds today.
 - Items marked `opt` can be ticked but do not count toward the day (`dayKeys`).
 
 ### Small fixes that also touch Week 11

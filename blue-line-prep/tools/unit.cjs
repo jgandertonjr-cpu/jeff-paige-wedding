@@ -240,6 +240,66 @@ const harness=`
   // tests a week apart
   const T3=[{date:"2027-02-01",d:parseISO("2027-02-01"),label:"a"},{date:"2027-02-08",d:parseISO("2027-02-08"),label:"b"},TESTS[2]];ok("no sit-ups or push-ups the day after a test, even with another a week later",!hasAny(day(17,1,mk({T:T3})),[...SU_IDS,...PU_IDS]));
   ok("carbs add up with 4 or 5 PT days too",[4,5].every(n=>{const x=carbDays9(n);return Math.abs((n===5?6:n+1)*x.hi+x.sun+(5-n)*x.other)<=30;}));}
+  // ── what the second round found (21 Dec) ──
+  {const c=o=>({...c0,...o}), sk=(w,d,st,o)=>day(w,d,c({today:dateOf(w,d),status:st,...o})), txt=p=>JSON.stringify(items(p).map(x=>x.sr));
+  const all={};for(let w=11;w<=33;w++)for(let d=0;d<7;d++)all[w+"-"+d]=JSON.parse(JSON.stringify(day(w,d)));
+  const H=(o,swaps)=>{const b={...all};(swaps||[]).forEach(k=>{const [w,d]=k.split("-").map(Number);b[k]={...JSON.parse(JSON.stringify(day(w,d,c({sub:"bike"})))),_sub:"bike"};});return{built:b,status:{},subs:{},runAct:{},runLog:{},acad:{},done:{},flags:{},pmPain:{},pmShape:{},amPain:{},...o};};
+  const on=(HH,w,d,o)=>day(w,d,c({today:dateOf(w,d),trend:trendFor(HH,w,d,{week:w,dow:d}),...runHistory9(HH,dateOf(w,d)),...o}));
+  // first run back, however long the gap
+  const h1=H({pmPain:{"14-1":6}},["15-5","17-5","19-5","22-5"]), b1=on(h1,23,5);
+  ok("72 days after a STOP: easy, no longer than the last run, with the clearance text",/only if you have been cleared/.test(txt(b1))&&!hasAny(b1,["quality","speedEnd","ttRun"])&&runM(b1)<=20,txt(b1).slice(0,120));
+  const h2=H({pmPain:{"29-2":6}},["29-4"]), j=on(h2,30,4), m=on({...h2,done:{}},30,5);
+  ok("STOP on 28 Apr: the 7 May jog carries the text, and the mock has no 300 and no 1.5 mile",/cleared/.test(txt(j))&&!hasAny(m,["t300","ttRun"])&&hasAny(m,["suAmrap","puAmrap"]),m.label);
+  const h3=H({pmPain:{"23-5":6},status:{"24-0":"skipped","24-1":"skipped","24-2":"skipped","24-3":"skipped","24-4":"skipped"}},["24-5"]), b3=on(h3,25,2,{status:h3.status});
+  ok("missed days never wipe the clearance text",runM(b3)===0||/cleared/.test(txt(b3)),txt(b3).slice(0,140));
+  const h4=H({pmPain:{"11-0":6}},["11-2","11-5","12-0","12-2"]), s2=on(h4,12,5);
+  ok("STOP on 21 Dec: Sat 2 Jan is one easy run, no road rehearsal",!/26 min on the road/.test(txt(s2))&&!/Rehearsal/.test(s2.label)&&(runM(s2)===0||/cleared/.test(txt(s2))),s2.label);
+  ok("a flag in the last week of Week 11: no run on Mon 28 or Wed 30 Dec",[0,2].every(d=>runM(day(12,d,c({trend:1})))===0&&/Easy Ride/.test(day(12,d,c({trend:1})).label)));
+  // PT-day edits in the last weeks: at most three impact days in a row, no own run on a PT day
+  const four=[];for(const pt of subsets)for(const w of [29,30,31,32,33]){const cc=c({acadPT:{[w]:pt}});cc.acadPlan=academyWeeks9({ownPre:OWN,ctx:cc});let row=0;for(let d=0;d<7;d++){const p=day(w,d,cc),r=runM(p)>0,P=ptOf9(w,cc).includes(d);if(r&&P)four.push(w+"-"+d+":"+pt.join("")+" on PT day");row=r||P?row+1:0;if(row>3&&r&&!(w===33&&d===3))four.push(w+"-"+d+":"+pt.join(""));}}
+  ok("changed PT days, Weeks 29–33: never a fourth impact day (the 40 s of strides before the final aside), never a run on a PT day",four.length===0,four.slice(0,8).join(" | "));
+  // growth from very short runs
+  const g=[6,7,9,15,20].map(n=>runM(day(25,5,c({today:dateOf(25,5),longest:n,comeback:null}))));ok("own runs grow by at least a minute, at most 10% above ten minutes",g[0]===7&&g[1]===8&&g[2]===10&&g[3]<=16&&g[4]<=22,g.join());
+  ok("no 1.5-mile trial when 12 min has not been run in 30 days",!hasAny(day(27,5,c({today:dateOf(27,5),longest:7,comeback:null})),["ttRun"])&&hasAny(day(27,5,c({today:dateOf(27,5),longest:20,comeback:null})),["ttRun"]));
+  // missed PT adds nothing later
+  const lg={};for(let w=14;w<=26;w++){const n=calOf(w).pt.length;if(n&&w!==22)lg[w]={run:n*15,per:15,days:n};}
+  const p0=academyWeeks9({logged:lg,ownPre:OWN,nowW:27,ctx:{acadPT:{},status:{}}}), p1=academyWeeks9({logged:lg,ownPre:OWN,nowW:27,ctx:{acadPT:{},status:{"22-0":"sick","22-2":"sick"}}});ok("PT days marked sick count 0 minutes, so later running does not go up",[27,28,29].every(w=>p1[w].own<=p0[w].own));
+  // counting days off
+  const ms=(L,s,w,d)=>{const r=missStreakBefore(Object.fromEntries(L.map(k=>[k,s])),dateOf(w,d));return r?r.days:0;};
+  ok("days off: Mon–Wed is 3, across a planned day off 6, around New Year 4",ms(["27-0","27-1","27-2"],"skipped",27,5)===3&&ms(["27-1","27-2","27-3"],"skipped",27,5)===3&&ms(["28-3","28-4","29-0","29-1"],"sick",29,4)===6&&ms(["12-2","12-3","12-5"],"sick",13,3)===4,[ms(["27-0","27-1","27-2"],"skipped",27,5),ms(["28-3","28-4","29-0","29-1"],"sick",29,4),ms(["12-2","12-3","12-5"],"sick",13,3)].join());
+  const m4=sk(30,5,{"30-1":"skipped","30-2":"skipped","30-3":"skipped","30-4":"skipped"});ok("four skipped days before the mock: sit-ups, push-ups, one easy run, and the title says so",/Sit-Ups . Push-Ups/.test(m4.label)&&!hasAny(m4,["t300","ttRun"])&&!/after the 300|Event 3/.test(txt(m4))&&!!m4.adjust,m4.label);
+  const t4=sk(27,5,{"27-1":"skipped","27-2":"skipped","27-3":"skipped","27-4":"skipped"});ok("… before the 17 Apr trial: Easy Run, and why",!/Trial/.test(t4.label)&&/no time trial/.test(txt(t4)),t4.label);
+  // a comeback never lifts more than was written
+  const vol=x=>{const q=/^([0-9]+) sets? × ([0-9]+)/.exec(x.sr||"");return q?q[1]*q[2]:null;}, more=[];
+  for(let w=12;w<=33;w++)for(let d=0;d<6;d++)for(const n of [3,5,8,15])for(const s of ["skipped","sick"]){const st={};for(let i=1;i<=n;i++){const y=dayOf(new Date(+dateOf(w,d)-864e5*i+432e5));if(y.w>=12)st[y.w+"-"+y.d]=s;}
+    const a=day(w,d),p=sk(w,d,st);items(p).forEach(x=>{if(!["squat","dl"].includes(x.id))return;const o=items(a).find(y=>y.id===x.id);if(o&&vol(x)>vol(o))more.push(w+"-"+d+" "+x.id+" "+vol(o)+"→"+vol(x));});
+    if(p.adjust&&/no max efforts/.test(p.adjust.join())&&(/ALL.OUT/.test(txt(p))||p.retest||/maxes are first today/.test(p.adjust.join())))more.push(w+"-"+d+" max "+s+n);
+    if(p.adjust&&/no jumps/.test(p.adjust.join())&&/40 jumping jacks/.test(txt(p)))more.push(w+"-"+d+" jacks");
+    if(/after the 300/.test(txt(p))&&!hasAny(p,["t300","speedEnd"]))more.push(w+"-"+d+" 'after the 300'");}
+  ok("back from days off: no extra sets, no max, no jacks, no mention of a missing 300",more.length===0,[...new Set(more)].slice(0,8).join(" | "));
+  // swaps and the ladder
+  const sw=[];for(const o of [{sub:"bike"},{sub:"row"},{rtr:5},{trend:1}])for(let w=12;w<=33;w++)for(let d=0;d<6;d++){const p=day(w,d,c(o));if(/after the 300/.test(txt(p))&&!hasAny(p,["t300","speedEnd"]))sw.push(w+"-"+d+JSON.stringify(o));if(/40 jumping jacks/.test(txt(p))&&w===12&&d===2)sw.push("jacks"+JSON.stringify(o));}
+  ok("swap, ladder or flag: no mention of a missing 300, no jacks",sw.length===0,sw.slice(0,6).join(" "));
+  ok("swapping the 20 May mile gives an easy ride",!/hard/i.test(items(day(32,3,c({sub:"bike"}))).filter(x=>["pz","z2","acid","recov"].includes(x.id)).map(x=>x.sr).join()));
+  // PT-day edits in the ordinary weeks
+  const pe=[];for(const pt of subsets)for(let w=13;w<=29;w++){if(w===16||w===21)continue;const cc=c({acadPT:{[w]:pt}});cc.acadPlan=academyWeeks9({ownPre:OWN,ctx:cc});const W=[0,1,2,3,4,5].map(d=>day(w,d,cc)),tag=w+":"+pt.join("");
+    if((MAX_FRI.includes(w)||w===MAX_MON)&&pt.length<5&&!W.some(p=>hasAny(p,["suAmrap"])))pe.push(tag+" no max");
+    if(pt.length<=2&&w>=14&&w!==17&&w!==22&&!W.some(p=>hasAny(p,["pz"])))pe.push(tag+" no hard ride");
+    if(pt.length<=3&&w>=18&&w!==22&&W.filter(p=>hasAny(p,PU_IDS)).length<2)pe.push(tag+" one push-up day");
+    W.forEach((p,d)=>{if(hasAny(p,["ttRun","quality"])&&hasAny(p,["pz"]))pe.push(tag+" fast run and hard ride "+d);});
+    if(w===13&&(!/Exam/i.test(W[1].label)||items(W[1]).filter(x=>x.id!=="acadPT").length))pe.push(tag+" exam "+W[1].label);}
+  ok("any PT days: maxes, a hard ride and two push-up days stay, the exam day stays empty, one hard effort a day",pe.length===0,pe.slice(0,8).join(" | "));
+  // a final on another date
+  const F4=iso=>mk({T:[...TESTS.slice(0,2),{date:iso,label:"Academy FINAL assessment",d:parseISO(iso)}]}), f4=F4("2027-06-04");
+  const u4=day(23,4,{...f4,today:dateOf(23,4),status:{"23-1":"skipped"}});ok("a moved final leaves the missed-Upper-A rule on",ids(u4).includes("bench")&&!!u4.adjust);
+  const mf=[];for(const iso of ["2027-05-25","2027-05-26","2027-05-27","2027-06-02","2027-06-03","2027-06-04"]){const cc=F4(iso),f=parseISO(iso);let su=null,bench=0;for(let n=24;n>=1;n--){const t=new Date(f);t.setDate(t.getDate()-n);const x=dayOf(t),p=day(x.w,x.d,cc);if(hasAny(p,SU_IDS))su=n;if(ids(p).includes("bench"))bench++;if(n>8&&ptOf9(x.w,cc).includes(x.d)&&hasAny(p,["pz","dl"]))mf.push(iso+" hard work on PT day T-"+n);}if(su>4||su<2)mf.push(iso+" last sit-ups T-"+su);if(bench<1)mf.push(iso+" no bench");}
+  ok("a moved final: sit-up touch 2–4 days out, bench stays, nothing hard on a PT evening",mf.length===0,mf.join(" | "));
+  const LL={};[28,29,30].forEach(w=>{LL[w]={run:calOf(w).pt.length*35,per:35,days:calOf(w).pt.length};});LL[31]={run:105,per:35,days:3};const cf={...f4,today:dateOf(31,5)};cf.acadPlan=academyWeeks9({logged:LL,ownPre:OWN,nowW:31,ctx:cf,peak:false});ok("a moved mock drops its runs when PT has used the ceiling",runM(day(31,5,cf))===0&&/PT has used/.test(day(31,5,cf).msg||""));
+  // a finished day, swapped by mistake and back
+  const A={...day(12,2),_sub:null},B2={...day(12,2,c({sub:"bike"})),_sub:"bike"},full={};A.am.forEach((x,i)=>full["k-am-"+i]=true);A.pm.forEach((x,i)=>full["k-pm-"+i]=true);const x1=moveTicks("k",A,B2,full)||full,x2=moveTicks("k",B2,A,x1)||x1;ok("a finished day swapped and back stays finished",Object.keys(full).every(k=>x2[k]));
+  // first session of a lift after four weeks is two sets; neck adds reps before weight; core in Week 30
+  ok("squat and deadlift come back at two sets on 13 Feb, 20 Mar and 27 Mar",[[18,5],[23,5],[24,5]].every(([w,d])=>/^2 sets/.test(items(day(w,d)).find(x=>x.id==="squat"||x.id==="dl").sr)));
+  ok("neck raises: no plate on 12 Mar",/no plate yet/.test(items(day(22,4)).find(x=>x.id==="neckPlate").sr));ok("Week 30 keeps a core day",cnt(30,CORE_IDS)>=1);}
   // the last month
   {const lbl=(w,d,c)=>day(w,d,c).label;
   ok("mock PFT on Sat 8 May, final on Fri 28 May",day(30,5).mock&&/FINAL ASSESSMENT/.test(lbl(33,4)),lbl(30,5));
