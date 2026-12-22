@@ -20,7 +20,7 @@ vm.runInContext(eng.join("\n")+`
   const dtf=(w,d)=>{const day=dateOf(w,d),nx=T.find(x=>x.d>=day);if(!nx)return null;const n=daysBetween(day,nx.d);return n<=(nx.d>=dateOf(ACADEMY_WK,0)?ACAD_TAPER_WINDOW:TAPER_WINDOW)?n:null;};
   LIFTS.forEach(L=>{const v=e1Track((b.lifts||[]).filter(x=>x.k===L.k));e1[L.k]=v||{squat:300,bench:225,dl:365,ohp:135,sol:200}[L.k];});
   const ctx={puMax:last("pushups")||30,suMax:last("situps")||37,run15:parseMMSS(last("run15"))||792,e1,trend:0,acadPT,dtf,testsD:T.map(x=>x.d),mock15:mock15Of(b.scores),last15:last15Of(b.scores),
-    acadPlan:academyWeeks9({logged:acadLoggedOf(b.acad),ownPre:ownTotalsPre(null),ctx:{acadPT}}),gradT:gradOf(T),screenDone:true,programDays:60,today:dateOf(__f,0)};
+    acadPlan:academyWeeks9({logged:acadLoggedOf(b.acad),ownPre:ownTotalsPre(null),ctx:{acadPT,gradT:gradOf(T)},peak:isGrad9({gradT:gradOf(T)})}),gradT:gradOf(T),screenDone:true,programDays:60,today:dateOf(__f,0)};
   const out=[];for(let w=__f;w<=__t;w++)for(let d=0;d<7;d++){const p=buildDay(w,d,dtf(w,d),ctx);
     out.push({w,d,date:isoOf(dateOf(w,d)),label:p.label,note:p.msg||p.offMsg||null,cls:p.cls||null,items:[...p.am,...p.pm].map(x=>({id:x.id,opt:!!x.opt,n:(LIBS[x.id]||{n:x.id}).n,rm:x.rm||0,sr:x.sr||(LIBS[x.id]||{}).sr||""}))});}
   __r={out,ctx:{pu:ctx.puMax,su:ctx.suMax,run15:ctx.run15,pt:Object.fromEntries(Array.from({length:__t-__f+1},(_,i)=>[__f+i,ptOf9(__f+i,ctx)]))},core:typeof CORE_IDS!=="undefined"?CORE_IDS:["kneeRaise"]};

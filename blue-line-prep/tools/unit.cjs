@@ -336,7 +336,47 @@ const harness=`
   ok("Week 31 has no own running",[0,1,2,3,4,5].reduce((a,d)=>a+runM(day(31,d)),0)===0);
   let row=0,worst=0;for(let w=13;w<=33;w++)for(let d=0;d<7;d++){const r=runM(day(w,d))>0||ptOf9(w,c0).includes(d);row=r?row+1:0;worst=Math.max(worst,row);}ok("never more than three impact days in a row, PT included",worst<=3,"worst "+worst);
   const tT=mk({T:[{date:"2027-06-01",label:"Final",d:parseISO("2027-06-01")}]});ok("a final moved to Tue 1 June still gets its mock and test day",[...Array(35)].some((_,i)=>{const x=dayOf(new Date(2027,4,i));return day(x.w,x.d,tT).mock;})&&/FINAL ASSESSMENT/.test(lbl(34,1,tT)));
-  ok("the program ends on 8 June",/Program Complete/.test(lbl(35,1))&&items(day(35,2)).length===0);}
+  // after the final: training goes on to graduation (his call, 21 Dec 2026)
+  ok("graduation is marked on Wed 9 June and never called certain",/Graduation Day .Expected/.test(lbl(35,2))&&items(day(35,2)).length===0&&/not announced/.test(day(35,2).offMsg)&&isoOf(dateOf(35,2))===GRAD_DAY);
+  const wkRun=(w,c)=>[0,1,2,3,4,5].reduce((a,d)=>a+runM(day(w,d,c)),0), cnt=(w,I,c)=>[0,1,2,3,4,5].filter(d=>hasAny(day(w,d,c),I)).length;
+  ok("Weeks 34 and 35 run, lift, and train sit-ups and core twice",[34,35].every(w=>wkRun(w)===35&&cnt(w,SU_IDS)===2&&cnt(w,CORE_IDS)===2&&cnt(w,["bench"])===1&&cnt(w,["ohp"])===1&&cnt(w,["squat","dl"])===1));
+  ok("the only empty days from 31 May are graduation and the state exam",[...Array(12)].map((_,i)=>[34+Math.floor(i/6),i%6]).filter(([w,d])=>!items(day(w,d)).length).map(x=>x.join("-")).join()==="35-2,35-3");
+  const bad=[];for(let n=0;n<32;n++){const f=new Date(2027,4,10+n);if(f.getDay()%6===0||isoOf(f)>"2027-06-08")continue;const iso=isoOf(f),T=[...TESTS.slice(0,2),{date:iso,label:"Academy FINAL assessment",d:parseISO(iso)}];
+    for(const acadPT of [{},{34:[2],35:[1]},{34:[0,1,2],35:[0,1]}]){const c=mk({T,acadPT});c.acadPlan=academyWeeks9({ownPre:OWN,ctx:c,peak:isGrad9(c)});let row=0;
+      for(let w=30;w<=35;w++){let sum=0;for(let d=0;d<7;d++){const p=day(w,d,c),r=runM(p),pt=ptOf9(w,c).includes(d),dG=daysBetween(dateOf(w,d),f);sum+=r;row=r||pt?row+1:0;
+          if(r&&pt&&w>=34)bad.push(iso+" "+w+"-"+d+" run on PT day");if(row>3&&dG<0)bad.push(iso+" "+w+"-"+d+" four in a row");
+          if(dG===-1||dG===-2){if(r||hasAny(p,["squat","dl","bench","ohp"]))bad.push(iso+" "+w+"-"+d+" hard inside two days");}
+          else if(dG<=-3&&d===5&&!items(p).length)bad.push(iso+" "+w+"-"+d+" empty Saturday");
+          if(dG<0&&(p.mock||/^T/.test(p.label)))bad.push(iso+" "+w+"-"+d+" countdown after the final: "+p.label);}
+        if(w>=34&&daysBetween(dateOf(w,0),f)<0&&sum!==c.acadPlan[w].own+c.acadPlan[w].easy)bad.push(iso+" W"+w+" plan "+(c.acadPlan[w].own+c.acadPlan[w].easy)+" built "+sum);}}}
+  ok("any final date: training resumes on day three and its running matches the plan",bad.length===0,bad.length+": "+bad.slice(0,6).join(" | "));
+  // second review, 21 Dec 2026
+  {const FX=(iso,o)=>{const c=mk({T:[...TESTS.slice(0,2),{date:iso,label:"Academy FINAL assessment",d:parseISO(iso)}],...o});c.acadPlan=academyWeeks9({ownPre:OWN,ctx:c,peak:isGrad9(c)});return c;};
+  const imp=c=>{let row=0,w4=0;for(let w=33;w<=35;w++)for(let d=0;d<7;d++){row=runM(day(w,d,c))>0||ptOf9(w,c).includes(d)?row+1:0;w4=Math.max(w4,row);}return w4;};
+  const p34=mk({acadPT:{34:[3,4]}});p34.acadPlan=academyWeeks9({ownPre:OWN,ctx:p34});
+  const p44=mk({acadPT:{34:[0,1,2,3]}});p44.acadPlan=academyWeeks9({ownPre:OWN,ctx:p44});
+  ok("D1 PT moved in Week 34: never four impact days in a row, no hard ride on PT, none of his own with 4 PT days",imp(p34)<=3&&[0,1,2,3,4,5].every(d=>!(ptOf9(34,p34).includes(d)&&hasAny(day(34,d,p34),["pz"])))&&[0,1,2,3,4,5].every(d=>!hasAny(day(34,d,p44),["pz"])&&runM(day(34,d,p44))===0),"row "+imp(p34));
+  const p35=mk({acadPT:{35:[0,1]}});p35.acadPlan=academyWeeks9({ownPre:OWN,ctx:p35});ok("D1 PT moved in Week 35: graduation and exam days stay empty",/Graduation/.test(day(35,2,p35).label)&&!items(day(35,3,p35)).length&&/state certification/.test(day(35,3,p35).offMsg||""));
+  const H={built:{"33-1":{am:[],pm:[{id:"quality",rm:14,sr:"x"}]},"33-2":{am:[],pm:[{id:"easyRun",rm:12,sr:"x"}]},"33-3":{am:[],pm:[{id:"strides",rm:1,sr:"x"}]},"34-2":{am:[],pm:[{id:"easyRun",rm:15,sr:"x"}]}},status:{"34-2":"skipped"},done:{},acad:{},pmPain:{},pmShape:{},amPain:{},flags:{},runAct:{},subs:{}};
+  const h2=runHistory9(H,dateOf(34,5));ok("D2 the 1-minute strides before the final are not his last run",h2.comeback==null||h2.comeback>=12,JSON.stringify(h2));
+  const sk3=day(35,5,mk({today:dateOf(35,5),status:{"35-0":"sick","35-1":"sick","35-4":"sick"}}));ok("D3 sick around graduation: Saturday is a comeback, not goal pace",!hasAny(sk3,FAST)&&runM(sk3)<=15,runM(sk3)+" "+sk3.label);
+  ok("D4 a missed Upper A after a moved final is made up on Friday",["2027-05-27","2027-05-21"].every(iso=>hasAny(day(35,4,FX(iso,{today:dateOf(35,4),status:{"35-0":"skipped"}})),["bench"])));
+  ok("D5 graduation is shown whatever the final date",["2027-06-07","2027-06-08","2027-05-21"].every(iso=>/Graduation/.test(day(35,2,FX(iso)).label)));
+  const e10=FX("2027-05-10");ok("D6 an early final: his own runs come back, and the plan matches the days",[31,32,33].every(w=>{const b=[0,1,2,3,4,5].reduce((a,d)=>a+runM(day(w,d,e10)),0);return b===e10.acadPlan[w].own+e10.acadPlan[w].easy;})&&[32,33].every(w=>runM(day(w,5,e10))>0),[31,32,33].map(w=>w+":"+e10.acadPlan[w].own).join(" "));
+  ok("D7 nothing fast within four days after any final",["2027-06-01","2027-06-02","2027-06-08","2027-05-28"].every(iso=>{const f=parseISO(iso);for(let w=33;w<=35;w++)for(let d=0;d<7;d++){const n=daysBetween(f,dateOf(w,d));if(n>0&&n<=4&&hasAny(day(w,d,FX(iso)),FAST))return false;}return true;}));
+  // third review, 21 Dec 2026
+  const txt=p=>JSON.stringify(items(p));
+  ok("R1 no strides written within four days after any final",["2027-06-01","2027-06-02","2027-06-04","2027-06-08","2027-05-28"].every(iso=>{const f=parseISO(iso),c=FX(iso);for(let w=33;w<=35;w++)for(let d=0;d<7;d++){const n=daysBetween(f,dateOf(w,d));if(n>0&&n<=4&&/strides|fast/.test(txt(day(w,d,c))))return false;}return true;}));
+  const mis=[];for(let n=0;n<37;n++){const f=new Date(2027,4,3+n);if(f.getDay()%6===0)continue;const iso=isoOf(f);for(const acadPT of [{},{33:[1,3]},{34:[1,2]},{35:[0,1]}]){const c=FX(iso,{acadPT});
+    for(let w=30;w<=35;w++){let b=0,any=false;for(let d=0;d<6;d++){if(daysBetween(dateOf(w,d),f)<=-3){any=true;b+=runM(day(w,d,c));}}const pl=c.acadPlan[w].own+c.acadPlan[w].easy;if(any&&b!==pl)mis.push(iso+" "+JSON.stringify(acadPT)+" W"+w+" plan "+pl+" built "+b);}}}
+  ok("R2 after any final, the plan's own running equals what the days build",mis.length===0,mis.length+": "+mis.slice(0,4).join(" | "));
+  const e17=FX("2027-05-17");ok("R3 a Monday final: Saturday has an easy run again, and squat comes back at 2 sets",runM(day(32,5,e17))>0&&!hasAny(day(32,5,e17),FAST)&&/^2 sets/.test((items(day(32,5,e17)).find(x=>x.id==="squat"||x.id==="dl")||{}).sr||""),day(32,5,e17).label);
+  ok("R4 a missed Upper A after an early final is made up",hasAny(day(33,4,FX("2027-05-17",{today:dateOf(33,4),status:{"33-1":"skipped"}})),["bench"])||hasAny(day(33,4,FX("2027-05-17",{today:dateOf(33,4),status:{"33-0":"skipped"}})),["bench"]));
+  ok("R5 Sat 29 May is not bridged as an empty day when it has training",!/Back after 4/.test(JSON.stringify(day(34,1,FX("2027-05-10",{today:dateOf(34,1),status:{"33-4":"sick","34-0":"sick"}})))));
+  ok("R6 PT on graduation or exam day: the words say PT",(()=>{const c=mk({acadPT:{35:[2,3]}});return /Nothing after PT/.test(day(35,2,c).offMsg)&&/PT Only/.test(day(35,3,c).label);})());
+  const c7=FX("2027-06-07",{acadPT:{35:[1]}});ok("R7 one PT day in a short last week still gets its core block placed",slots9(35,c7).some(t=>t.split(" ").includes("trunk"))&&!("undefined" in slots9(35,c7)));
+  ok("a PT day right after a moved final says PT, not Day Off",(()=>{const c=FX("2027-05-26",{acadPT:{33:[3]}});return /PT Only/.test(day(33,3,c).label);})());}
+  const m34=day(34,4,mk({today:dateOf(34,4),status:{"34-1":"skipped"}}));ok("a missed Upper A in Week 34 is made up on Friday, at full effort",hasAny(m34,["bench"])&&/1 short of failure/.test(JSON.stringify(items(m34))));}
   // food
   {let bad=[];for(let n=0;n<=3;n++){const c=carbDays9(n),t=(n+1)*c.hi+c.sun+(5-n)*c.other;if(Math.abs(t)>30)bad.push(n+":"+t);}ok("carbs by day add up to the daily number (within 30 g a week)",bad.length===0,bad.join(" "));}
   // jumping, run caps and lift log
