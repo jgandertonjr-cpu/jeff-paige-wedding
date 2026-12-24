@@ -7,24 +7,24 @@
   },
   "section_order": [
     "welcome",
-    "countdown",
     "photos",
-    "quick_links",
-    "save_the_date"
+    "countdown",
+    "save_the_date",
+    "quick_links"
   ],
   "hero": {
-    "eyebrow": "We're Getting Married",
-    "photo": "/images/119812256_unknown.webp",
-    "photo_alt": "Jeff and Paige together on vacation"
+    "eyebrow": "Save the Date",
+    "photo": "/images/she_said_yes.jpg",
+    "photo_alt": "Paige hugs Jeff and shows her engagement ring after the proposal."
   },
   "countdown": {
     "label": "Until We Say I Do",
-    "title": "Counting Down the Days"
+    "title": "Counting Down"
   },
   "welcome": {
     "label": "Welcome",
     "title": "You're a Big Part of This",
-    "text": "It started with a tap on the shoulder at a bar — and somehow turned into all of this. We're getting married on August 5, 2028 at HollyHedge Estate in New Hope — and we can't wait to celebrate with good food, a wide-open dance floor, and the people who got us here. We can't picture it without you."
+    "text": "It started with a tap on the shoulder at a bar. Now we get to bring our favorite people together in New Hope for dinner, dancing, and a wedding we can’t imagine without you."
   },
   "photos": {
     "label": "The Two of Us",
@@ -38,13 +38,13 @@
       },
       {
         "image": "/images/img_5076.webp",
-        "alt": "Jeff and Paige on a boat in Boston Harbor",
+        "alt": "Jeff and Paige smiling together on an evening out",
         "caption": "the everyday",
         "focus": "left"
       },
       {
         "image": "/images/img_0440.webp",
-        "alt": "Paige hugging Jeff at home",
+        "alt": "Jeff and Paige dressed up at a candlelit reception",
         "caption": "the forever",
         "focus": "center"
       }
@@ -54,13 +54,14 @@
     "label": "Explore",
     "title": "Everything You Need to Know",
     "our_story": "How Jeff and Paige found each other and fell in love.",
-    "details": "Ceremony & reception info, schedule, and venue details.",
-    "rsvp": "RSVPs will open when formal invitations go out.",
-    "wedding_party": "Meet the bridesmaids and groomsmen standing by our side."
+    "details": "Directions, parking, attire, and the celebration.",
+    "rsvp": "RSVPs open with formal invitations.",
+    "wedding_party": "Meet the bridesmaids and groomsmen standing by our side.",
+    "faq": "What to wear, where to park, and who to contact."
   },
   "save_the_date": {
     "label": "Save the Date",
-    "text": "Nothing about this day works without the people we love in the room. Invitations and RSVPs will follow — for now, mark your calendar."
+    "text": "We can’t wait to see you in New Hope."
   },
   "labels": {
     "plan_your_trip": "Plan Your Trip",

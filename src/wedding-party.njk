@@ -66,6 +66,7 @@ headerDark: true
     </section>
 {%- endmacro %}
 {%- block main %}
+    {%- if party.show_party %}
     <!-- ── PAGE HERO ── -->
     <section class="page-hero" aria-label="Page header">
       <span class="section-label">{{ party.hero.label }}</span>
@@ -82,4 +83,10 @@ headerDark: true
     {{ cta(s.alt) }}
     {%- endif %}
     {%- endfor %}
+    {%- else %}
+    <section class="page-hero">
+      <h1 class="page-hero__title">{{ party.hero.title }}</h1>
+    </section>
+    {{ cta(false) }}
+    {%- endif %}
 {% endblock %}

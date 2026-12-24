@@ -7,8 +7,7 @@ canonical: ""
 {%- from "add-to-calendar.njk" import addToCalendar -%}
 {%- set c = site.couple -%}
 {%- set v = site.venue -%}
-{#- The arch crops a wide photo to a tall frame, so the photo is drawn about twice as wide as the frame. -#}
-{%- set heroSizes = "(min-width: 920px) 700px, 88vw" -%}
+{%- set heroSizes = "(min-width: 920px) 400px, (min-width: 700px) 280px, 52vw" -%}
 {%- block preload %}
   <link rel="preload" as="image" href="{{ home.hero.photo | relUrl }}" imagesrcset="{{ home.hero.photo | srcset }}" imagesizes="{{ heroSizes }}">
 {%- endblock -%}
@@ -70,17 +69,10 @@ canonical: ""
     </section>
 {%- endmacro %}
 {%- macro countdown() %}
-    <!-- ── COUNTDOWN — sage band, days only ── -->
-    <section class="section section--dark section--sage countdown-band" aria-label="Countdown to the wedding">
-      <div class="container container--narrow text-center">
-        <span class="section-label reveal">{{ home.countdown.label }}</span>
-        <h2 class="section-title reveal">{{ home.countdown.title }}</h2>
         <div class="countdown reveal" data-countdown>
           <span class="countdown__number" data-days>---</span>
-          <span class="countdown__label">{{ home.labels.days }}</span>
+          <span class="countdown__label">{{ home.labels.days }} {{ home.countdown.label }}</span>
         </div>
-      </div>
-    </section>
 {%- endmacro %}
 {%- macro photos(alt) %}
     <!-- ── PHOTO TRIO ── -->
@@ -119,8 +111,9 @@ canonical: ""
           {%- for row in [
             { "url": "our-story.html", "title": home.labels.card_our_story, "desc": home.quick_links.our_story },
             { "url": "details.html", "title": home.labels.card_details, "desc": home.quick_links.details },
-            { "url": "rsvp.html", "title": home.labels.card_rsvp, "desc": home.quick_links.rsvp },
-            { "url": "wedding-party.html", "title": home.labels.card_wedding_party, "desc": home.quick_links.wedding_party }
+            { "url": "rsvp.html", "title": home.labels.card_rsvp, "desc": rsvp.form_intro.label if rsvp.rsvp_open else home.quick_links.rsvp },
+            { "url": "wedding-party.html", "title": home.labels.card_wedding_party, "desc": home.quick_links.wedding_party } if party.show_party else
+            { "url": "faq.html", "title": faq.hero.title, "desc": home.quick_links.faq }
           ] %}
           <li>
             <a href="{{ row.url }}" class="index-list__row">
@@ -133,20 +126,17 @@ canonical: ""
       </div>
     </section>
 {%- endmacro %}
-{%- macro save_the_date(alt) %}
-    <!-- ── RSVP CTA BAND ── -->
-    <section class="section{% if alt %} section--alt{% endif %}" aria-labelledby="cta-heading">
+{%- macro save_the_date(merged) %}
+    <section class="section section--dark section--sage date-band" aria-labelledby="cta-heading">
       <div class="container container--narrow text-center">
+        {%- if merged %}
+        {{ countdown() }}
+        {%- else %}
         <span class="section-label reveal">{{ home.save_the_date.label }}</span>
-        <h2 id="cta-heading" class="section-title reveal reveal--delay-1">{{ site.wedding_date | dateFormat('long') }}</h2>
-        <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
-        <p class="section-subtitle mb-8 reveal reveal--delay-2">
-          {{ home.save_the_date.text }}
-        </p>
-        <div class="flex flex--center reveal reveal--delay-3">
-          <a href="travel.html" class="btn btn--primary">{{ home.labels.plan_your_trip }}</a>
-          {{ addToCalendar(calendar) }}
-        </div>
+        {%- endif %}
+        <h2 id="cta-heading" class="section-title reveal">{{ site.wedding_date | dateFormat('long') }}</h2>
+        <p class="section-subtitle mb-8 reveal">{{ home.save_the_date.text }}</p>
+        <a href="travel.html" class="btn btn--primary reveal">{{ home.labels.plan_your_trip }}</a>
       </div>
     </section>
 {%- endmacro %}
@@ -173,27 +163,40 @@ canonical: ""
           <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
           <p class="hero__date">{{ site.wedding_date | dateFormat('weekday') }} &middot; {{ site.wedding_date | dateFormat('long') }}</p>
           <p class="hero__location">{{ v.name }}<span class="hero__sep"> &middot; </span>{{ (v.city + ", " + v.state) | nbsp | safe }}</p>
-          {#- The four things guests come for, one tap from the first screen #}
-          <nav class="essentials" aria-label="Wedding essentials">
-            {%- for item in nav.essentials %}
-            <a href="{{ item.url }}" class="essentials__link{% if item.rsvp %} essentials__link--rsvp{% endif %}">{{ item.label }}</a>
-            {%- endfor %}
-          </nav>
+          <div class="hero__actions">
+            <div class="hero__buttons">
+              {%- if rsvp.rsvp_open %}
+              <a href="rsvp.html" class="btn btn--rsvp">{{ home.labels.card_rsvp }}</a>
+              {{ addToCalendar(calendar) }}
+              {%- else %}
+              {{ addToCalendar(calendar, true) }}
+              <a href="details.html" class="btn btn--outline hero__details">{{ home.labels.card_details }}</a>
+              {%- endif %}
+            </div>
+            {%- if not rsvp.rsvp_open %}
+            <p class="hero__note">{{ home.quick_links.rsvp }}</p>
+            {%- endif %}
+          </div>
         </div>
       </div>
     </section>
 
-    {%- for s in home.section_order | sectionOrder(["welcome", "countdown", "photos", "quick_links", "save_the_date"], "home", ["countdown"]) %}
+    {%- for s in home.section_order | sectionOrder(["welcome", "countdown", "photos", "quick_links", "save_the_date"], "home", ["countdown", "save_the_date"]) %}
     {%- if s.name == "welcome" %}
     {{ welcome(s.alt) }}
     {%- elif s.name == "countdown" %}
-    {{ countdown() }}
+    {%- if home.section_order[loop.index] != "save_the_date" %}
+    <section class="section section--dark section--sage countdown-band text-center">
+      <h2 class="section-title reveal">{{ home.countdown.title }}</h2>
+      {{ countdown() }}
+    </section>
+    {%- endif %}
     {%- elif s.name == "photos" %}
     {{ photos(s.alt) }}
     {%- elif s.name == "quick_links" %}
     {{ quick_links(s.alt) }}
     {%- elif s.name == "save_the_date" %}
-    {{ save_the_date(s.alt) }}
+    {{ save_the_date(loop.index0 > 0 and home.section_order[loop.index0 - 1] == "countdown") }}
     {%- endif %}
     {%- endfor %}
 {% endblock %}

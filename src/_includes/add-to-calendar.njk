@@ -3,9 +3,9 @@
     is built from Site Settings in src/_data/calendar.js.
     Usage: {%- from "add-to-calendar.njk" import addToCalendar -%}
            {{ addToCalendar(calendar) }} -#}
-{%- macro addToCalendar(calendar, extraClass="") -%}
-<details class="add-cal {{ extraClass }}" data-add-cal>
-  <summary class="btn btn--outline add-cal__toggle">{{ calendar.labels.add_to_calendar }}</summary>
+{%- macro addToCalendar(calendar, primary=false) -%}
+<details class="add-cal" data-add-cal>
+  <summary class="btn {{ "btn--primary" if primary else "btn--outline" }} add-cal__toggle">{{ calendar.labels.add_to_calendar }}</summary>
   <ul class="add-cal__menu" aria-label="Choose your calendar">
     <li data-cal="apple"><a href="/{{ calendar.icsPath }}">{{ calendar.labels.apple_calendar }}<span>{{ calendar.labels.apple_calendar_hint }}</span></a></li>
     <li data-cal="google"><a href="{{ calendar.googleUrl }}" target="_blank" rel="noopener">{{ calendar.labels.google_calendar }}<span>{{ calendar.labels.google_calendar_hint }}</span></a></li>

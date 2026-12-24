@@ -63,3 +63,35 @@ for (const [label, order] of [
     }
   });
 }
+
+test("the wedding party switch restores the page and its links together", () => {
+  const { result, out, tmp } = buildVariant("party.json", (party) => { party.show_party = true; });
+  try {
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+    assert.equal((html.match(/href="wedding-party.html"/g) || []).length, 4);
+    const party = fs.readFileSync(path.join(out, "wedding-party.html"), "utf8");
+    assert.doesNotMatch(party, /content="noindex"/);
+    assert.match(party, /id="bridesmaids-heading"/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("the schedule displays just events with confirmed times", () => {
+  const { result, out, tmp } = buildVariant("details.json", (d) => {
+    d.schedule.events = [
+      { time: "", title: "Untimed event", description: "Pending" },
+      { time: "4:30 PM", title: "Timed event", description: "Confirmed" },
+    ];
+  });
+  try {
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const html = fs.readFileSync(path.join(out, "details.html"), "utf8");
+    assert.match(html, /4:30 PM/);
+    assert.match(html, /Timed event/);
+    assert.doesNotMatch(html, /Untimed event/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

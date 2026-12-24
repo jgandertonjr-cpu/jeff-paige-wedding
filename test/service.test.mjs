@@ -490,6 +490,9 @@ test("a photo that the change never uses is dropped", async () => {
 test("a long title drops leading steps, not the end; publish and the saved title match", async () => {
   const t = await setup();
   try {
+    await otherEdit(t, "details", (d) => {
+      d.ceremony.items[0] = { label: "Time", value: "Will be provided soon", note: "" };
+    });
     const r = await propose(t.deps, { ops: [set("details", "/ceremony/items/0/value", "4:30 PM")] });
     assert.equal(r.summary[0], "Details (ceremony, reception, schedule) → Ceremony → Ceremony details → “Time” → Value: Will be provided soon → 4:30 PM");
     const p = seen(await publish(t.deps, r.id));
@@ -985,12 +988,13 @@ test("undo restores what still matches and names what it skipped", async () => {
 test("undo leaves added photos in place", async () => {
   const t = await setup();
   try {
+    const originalPhoto = (await t.readData("src/_data/home.json")).hero.photo;
     const r = await propose(t.deps, { ops: usePhoto(1), photos: [PHOTO] });
     const name = (await t.store.get(`proposal:${r.id}`)).photos[0].name;
     await publish(t.deps, r.id);
     const u = await undo(t.deps, (await t.repo.edits(1))[0].sha);
     assert.equal(u.ok, true);
-    assert.equal((await t.readData("src/_data/home.json")).hero.photo, "/images/119812256_unknown.webp");
+    assert.equal((await t.readData("src/_data/home.json")).hero.photo, originalPhoto);
     await fs.access(path.join(t.root, "src/images", name));
   } finally {
     await t.cleanup();

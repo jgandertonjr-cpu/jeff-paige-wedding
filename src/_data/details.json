@@ -13,7 +13,7 @@
   ],
   "hero": {
     "label": "Plan Your Visit",
-    "title": "The Details",
+    "title": "The Wedding Day",
     "subtitle": "Everything you need to know about the day — ceremony, reception, and everything in between."
   },
   "ceremony": {
@@ -22,84 +22,79 @@
     "items": [
       {
         "label": "Time",
-        "value": "Will be provided soon",
+        "value": "",
         "note": ""
       },
       {
-        "label": "Dress Code",
-        "value": "Cocktail/Semi-Formal Attire",
-        "note": "Please no jeans."
+        "label": "Parking",
+        "value": "Valet parking is available.",
+        "note": "Pull up to the first barn when you arrive."
       },
       {
-        "label": "Parking",
-        "value": "On-site at HollyHedge Estate",
-        "note": "Valet parking will be available. Pull up to the first barn and the HollyHedge team will be there to assist you."
+        "label": "Dress Code",
+        "value": "Cocktail or semi-formal attire",
+        "note": "Please leave jeans at home."
       }
     ]
   },
   "reception": {
     "label": "HollyHedge Estate",
-    "title": "Reception",
+    "title": "The Celebration",
     "subtitle": "The reception immediately follows the ceremony at the same venue — no travel required!",
     "box_heading": "Reception Details",
     "items": [
       {
-        "label": "Location",
-        "value": "HollyHedge Estate",
+        "label": "Ceremony",
+        "value": "Circle Garden, weather permitting",
+        "note": "Please put phones and cameras away for the ceremony."
+      },
+      {
+        "label": "Reception",
+        "value": "Cocktails, dinner and dancing at the estate",
         "note": ""
       },
       {
-        "label": "Cocktail Hour",
-        "value": "Immediately following the ceremony",
-        "note": "Drinks and bites to kick off the celebration"
-      },
-      {
-        "label": "Dinner",
-        "value": "Menu details to come",
-        "note": ""
-      },
-      {
-        "label": "Dancing",
-        "value": "To close out the evening",
-        "note": ""
+        "label": "After Party",
+        "value": "Join us in the Stone Barn after the reception.",
+        "note": "All wedding guests are welcome."
       }
     ]
   },
   "schedule": {
     "label": "Day Of",
     "title": "The Flow of the Day",
-    "subtitle": "Times are approximate and may shift a little on the day.",
+    "subtitle": "We’ll share arrival and ceremony times here once they’re confirmed.",
     "events": [
       {
-        "time": "Time TBD",
+        "time": "",
         "title": "Guests Arrive",
-        "description": "Details will be provided soon"
+        "description": "Pull up to the first barn for valet parking."
       },
       {
-        "time": "Time TBD",
+        "time": "",
         "title": "Ceremony",
-        "description": "The wedding ceremony begins in the Circle Garden. Please silence and put away your phones. Please enjoy the ceremony and allow our photographer to capture the moment."
+        "description": "Please put phones and cameras away in the Circle Garden."
       },
       {
-        "time": "Time TBD",
+        "time": "",
         "title": "Cocktail Hour",
-        "description": "Details will be provided soon."
+        "description": "Join us for drinks and bites."
       },
       {
-        "time": "Time TBD",
+        "time": "",
         "title": "Reception",
-        "description": "Details will be provided soon."
+        "description": "Dinner and dancing at HollyHedge Estate."
       },
       {
-        "time": "Time TBD",
+        "time": "",
         "title": "Reception Ends",
-        "description": "Thank you for celebrating with us! Please join us for the after party!"
+        "description": "Meet us in the Stone Barn for the after party."
       }
     ]
   },
   "cta": {
-    "title": "Ready to Celebrate?",
-    "text": "Invitations and RSVPs will go out closer to the day. In the meantime, start planning your trip."
+    "title": "Spending the Weekend?",
+    "text": "Find travel tips and room block updates for New Hope."
   },
   "labels": {
     "venue": "Venue",

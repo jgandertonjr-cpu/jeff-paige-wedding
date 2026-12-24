@@ -789,7 +789,7 @@ main p a:not(.btn):hover,
 /* =============================================================
    HERO — THE INVITATION  (homepage)
    An ivory card resting on Dusty Sage: photo, names, date, venue,
-   and the four things guests come for.
+   and an action that follows the invitation stage.
    ============================================================= */
 .hero {
   position: relative;
@@ -921,13 +921,13 @@ main p a:not(.btn):hover,
   text-wrap: balance;
 }
 
-.hero .essentials {
-  order: 7;
-  margin-top: var(--space-6);
-}
+.hero__actions { order: 7; margin-top: var(--space-6); max-width: 100%; }
+.hero__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+.hero__note { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--fs-sm); }
+.hero__photo img { object-position: center 40%; }
 
 /* ── Essentials — Details, Travel, Registry, RSVP as a small ruled table.
-      Used in the hero card and (as .essentials-bar) pinned to the bottom of
+      Pinned to the bottom of
       every page on phones. ── */
 .essentials {
   width: 100%;
@@ -1009,12 +1009,6 @@ main p a:not(.btn):hover,
   .hero__date     { font-size: 1.9rem; }
   .hero__location { font-size: 1.3rem; margin-top: var(--space-2); }
 
-  .hero .essentials {
-    grid-template-columns: repeat(4, 1fr);
-    max-width: 480px;
-    margin-top: var(--space-10);
-  }
-  .hero .essentials__link { min-height: 56px; font-size: 0.875rem; }
 }
 
 /* Tablets: the same single card, a size up */
@@ -1026,7 +1020,6 @@ main p a:not(.btn):hover,
   .hero__names { font-size: 4.25rem; margin-top: var(--space-6); }
   .hero__date { font-size: 1.85rem; }
   .hero__location { font-size: 1.3rem; }
-  .hero .essentials { grid-template-columns: repeat(4, 1fr); margin-top: var(--space-8); }
 }
 
 /* Very wide screens: the card grows a little so it doesn't float in the sage */
@@ -1045,7 +1038,6 @@ main p a:not(.btn):hover,
   .hero__photo-wrap { width: min(34vw, 132px); margin-top: var(--space-4); }
   .hero__names { margin-top: var(--space-4); }
   .hero .section-ornament { margin: var(--space-2) auto; }
-  .hero .essentials { margin-top: var(--space-5); }
 }
 
 /* A phone held sideways: the card opens out, photo beside the wording, so
@@ -1085,8 +1077,6 @@ main p a:not(.btn):hover,
   .hero .section-ornament { height: 24px; margin: var(--space-2) auto; }
   .hero__date { font-size: 1.35rem; }
   .hero__location { font-size: 1.05rem; margin-top: 0; }
-  .hero .essentials { grid-template-columns: repeat(4, 1fr); margin-top: var(--space-4); }
-  .hero .essentials__link { min-height: 44px; }
 }
 
 /* Script ampersand — the only use of Pinyon Script on the site */
@@ -1166,7 +1156,7 @@ main p a:not(.btn):hover,
    PAGE HERO — interior pages
    ============================================================= */
 .page-hero {
-  padding: calc(var(--safe-area-top) + var(--header-height) + clamp(3.5rem, 9vw, 6.5rem)) var(--gutter) clamp(3.5rem, 8vw, 5.5rem);
+  padding: calc(var(--safe-area-top) + var(--header-height) + clamp(2rem, 4vw, 3rem)) var(--gutter) clamp(2rem, 4vw, 2.75rem);
   background-color: var(--color-dusty-sage);
   color: var(--color-dark);
   text-align: center;
@@ -1185,7 +1175,7 @@ main p a:not(.btn):hover,
 
 .page-hero__title {
   font-family: var(--font-display);
-  font-size: var(--fs-display);
+  font-size: clamp(3rem, 6vw, 4.125rem);
   font-weight: var(--fw-light);
   letter-spacing: var(--tracking-display);
   line-height: 1.05;
@@ -2139,6 +2129,10 @@ main .form-success .section-ornament { display: block; }
   border: none;
 }
 
+.gallery-item img.gallery-focus-center { object-position: center 46%; }
+.gallery-item img.gallery-focus-left { object-position: left center; }
+.gallery-item img.gallery-focus-top { object-position: center top; }
+
 .gallery-item:hover img,
 .gallery-item:hover .img-placeholder { transform: scale(1.03); }
 
@@ -3013,7 +3007,7 @@ main:focus { outline: none; }
   .js [data-enter] .section-ornament,
   .js [data-enter] .hero__date,
   .js [data-enter] .hero__location,
-  .js [data-enter] .essentials { animation: fadeRise var(--duration-max) var(--ease) 240ms both; }
+  .js [data-enter] .hero__actions { animation: fadeRise var(--duration-max) var(--ease) 240ms both; }
 }
 
 /* =============================================================
@@ -3276,9 +3270,123 @@ main { overflow-x: clip; }
   .flex--center:has(> :nth-child(3)) .btn { padding-inline: 1.5em; white-space: nowrap; }
 }
 
-/* =============================================================
-   REDUCED MOTION
-   ============================================================= */
+/* The invitation menu opens toward the photograph, clear of the bottom bar. */
+.hero__buttons .btn { width: auto; padding-inline: 1.45em; }
+.hero__buttons .add-cal { width: auto; }
+.hero__buttons .add-cal__menu {
+  position: absolute;
+  inset: auto auto calc(100% + var(--space-2)) 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: min(240px, 82vw);
+  max-width: min(340px, 85vw);
+  max-height: min(52svh, 22rem);
+  overflow-y: auto;
+}
+@media (max-width: 1059px) and (min-height: 521px), (max-width: 519px) and (orientation: portrait) {
+  .hero { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  .hero__details { display: none; }
+}
+@media (max-width: 699px) {
+  .hero__buttons .add-cal__toggle { padding-inline: 2em; }
+  .hero__buttons:has(.btn--rsvp) { flex-direction: column; }
+}
+@media (max-height: 700px) {
+  .hero__actions { margin-top: var(--space-4); }
+}
+.date-band .countdown { margin-bottom: var(--space-5); }
+.date-band.section { padding-block: clamp(3rem, 5vw, 5rem); }
+.page-hero--compact .page-hero__title { margin-bottom: 0; }
+@media (max-width: 699px) {
+  .page-hero--compact .page-hero__title { font-size: clamp(2rem, 10.25vw, 2.5rem); }
+}
+
+/* Put guest information first. Keep a single reading order on small screens. */
+.day-layout, .travel-layout {
+  --plan-space: clamp(2rem, 5vw, 4.25rem);
+  --plan-gap: clamp(2.25rem, 4vw, 3.25rem);
+}
+.day-layout .detail-block, .travel-layout .detail-block { padding-top: 1.35rem; }
+.day-layout .detail-block__heading, .travel-layout .detail-block__heading {
+  font-size: clamp(1.95rem, 3.3vw, 2.375rem);
+  margin-bottom: 1rem;
+}
+.day-layout .detail-block { max-width: 660px; margin-inline: auto; }
+.day-layout .detail-list { gap: 0; }
+.day-layout .detail-list__item { padding-block: 14px; border-bottom: 1px solid var(--color-border); }
+.day-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.day-actions .btn { width: auto; padding-inline: 1.25em; }
+#venue-map[hidden] { display: none; }
+#venue-map { margin-top: var(--space-5); }
+.day-layout--paired {
+  display: grid;
+  padding-top: var(--plan-space);
+  gap: var(--plan-gap) 0;
+}
+.day-layout--paired > .section:nth-child(-n+2) { padding: 0 var(--gutter); background: transparent; }
+.day-layout--pending > [aria-labelledby="schedule-heading"] p { max-width: 660px; margin-inline: auto; }
+.day-layout--paired.day-layout--pending > [aria-labelledby="schedule-heading"] {
+  margin-top: calc(1.25rem - var(--plan-gap));
+  padding: 0 var(--gutter);
+}
+.travel-layout { display: grid; gap: var(--plan-gap); padding-block: var(--plan-space); }
+.travel-layout > .section { grid-column: 1 / -1; padding: var(--space-6) 0; }
+.flight-list { list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-6); }
+.flight-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.flight-list li span:last-child { max-width: 12em; }
+@media (max-width: 560px) {
+  .day-layout--paired { padding-inline: var(--gutter); }
+  .day-layout--paired > [aria-label="Next steps"],
+  .day-layout--paired:not(.day-layout--pending) > [aria-labelledby="schedule-heading"] { margin-inline: calc(-1 * var(--gutter)); }
+  .day-actions .btn { flex: 1 0 auto; padding-inline: .85em; }
+  .travel-layout { padding-inline: calc(2 * var(--gutter)); }
+  .flight-list li span:last-child { grid-column: 2; }
+  .flight-list li { gap: 0 10px; }
+}
+@media (min-width: 900px) {
+  .day-layout--paired {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2.5rem, 5.3vw, 4.75rem);
+    padding-inline: max(var(--gutter), (100% - var(--max-width)) / 2 + var(--gutter));
+  }
+  .day-layout--paired > .section:nth-child(-n+2) { padding-inline: 0; }
+  .day-layout--paired > .section:nth-child(n+3) {
+    grid-column: 1 / -1;
+    margin-inline: calc(-1 * max(var(--gutter), (100vw - var(--max-width)) / 2 + var(--gutter)));
+  }
+  .day-layout--paired.day-layout--pending > :first-child { grid-row: span 2; }
+  .day-layout--paired.day-layout--pending > [aria-labelledby="schedule-heading"] {
+    grid-column: 2;
+    padding: 0;
+    margin-inline: 0;
+  }
+  .travel-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 5.3vw, 4.75rem); }
+  .travel-airports:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+@media (min-width: 920px) and (min-height: 521px) and (max-height: 849px) {
+  .hero { padding-block: calc(var(--safe-area-top) + var(--header-height) + 1.5rem) 1.5rem; }
+  .hero__card { padding-block: 2.35rem; }
+  .hero__names { font-size: clamp(4.5rem, 11svh, 6rem); margin-top: 1rem; }
+  .hero .section-ornament { margin-block: 1rem .75rem; }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  .hero__photo-wrap { width: min(30vw, 16svh); margin-top: 10px; }
+  .hero__card { padding-top: 18px; }
+  .hero__names, .hero__note, .hero__actions { margin-top: 8px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero__buttons .add-cal__menu { max-height: 40svh; }
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -3478,5 +3586,5 @@ main .rsvp-plus-header .section-ornament {
   [data-enter] .section-ornament,
   [data-enter] .hero__date,
   [data-enter] .hero__location,
-  [data-enter] .essentials { animation: none !important; opacity: 1 !important; transform: none !important; }
+  [data-enter] .hero__actions { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
