@@ -82,17 +82,28 @@ canonical: ""
           <span class="section-label reveal">{{ home.photos.label }}</span>
           <h2 class="section-title reveal reveal--delay-1">{{ home.photos.title }}</h2>
         </div>
-        <div class="photo-strip">
+        <div class="photo-strip" id="favorite-photos">
           {%- for item in home.photos.items %}
           {%- set size = item.image | imgSize %}
           <figure class="photo-strip__item reveal{% if loop.index0 % 3 %} reveal--delay-{{ loop.index0 % 3 }}{% endif %}">
-            <div class="photo-strip__frame">
+            <a class="photo-strip__frame" href="{{ item.image | relUrl }}" aria-label="View larger: {{ item.alt }}">
               <img src="{{ item.image | relUrl }}" srcset="{{ item.image | srcset }}" sizes="(min-width: 1200px) 480px, (min-width: 700px) 42vw, 100vw" width="{{ size.width }}" height="{{ size.height }}" alt="{{ item.alt }}" loading="lazy" decoding="async"{% if item.focus and item.focus != 'center' %} class="img-focus-{{ item.focus }}"{% endif %}>
-            </div>
+            </a>
             <figcaption class="photo-strip__caption">{{ item.caption }}</figcaption>
           </figure>
           {%- endfor %}
         </div>
+        {%- if home.photos.items | length > 1 %}
+        <div class="photo-strip__controls" hidden>
+          <button type="button" aria-label="Previous photo" aria-controls="favorite-photos" class="photo-strip__prev">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
+          </button>
+          <span class="photo-strip__count" role="status" aria-atomic="true"></span>
+          <button type="button" aria-label="Next photo" aria-controls="favorite-photos" class="photo-strip__next">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        {%- endif %}
         <div class="text-center mt-12">
           <a href="gallery.html" class="btn btn--outline reveal">{{ home.labels.view_the_gallery }}</a>
         </div>

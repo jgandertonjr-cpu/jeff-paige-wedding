@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import schema from "../netlify/editor/schema.gen.mjs";
+import schema from "./nested-list.mjs";
 import { applyOps } from "../netlify/editor/ops.mjs";
 import {
   PAGE_ORDER, fileOrder, buildIndex, search, opFor, applyLocal, checkLocal, describe, formatDate, formatTime,
@@ -17,7 +17,11 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const content = Object.fromEntries(
-  Object.entries(schema.files).map(([k, f]) => [k, JSON.parse(fs.readFileSync(path.join(ROOT, f.path), "utf8"))]),
+  Object.entries(schema.files).map(([k, f]) => [k, k === "guests" ? {
+    guests: ["Avery Test", "Example Two", "Example Three", "Example Four"].map((name, i) => ({
+      id: String(i + 1), name, party: [{ name: "Companion " + (i + 1) }]
+    }))
+  } : JSON.parse(fs.readFileSync(path.join(ROOT, f.path), "utf8"))]),
 );
 const index = buildIndex(schema, content);
 
@@ -53,8 +57,8 @@ test("the page list follows the site's own page order and names every file once"
   const order = fileOrder(schema);
   assert.deepEqual([...order].sort(), Object.keys(schema.files).sort());
   assert.deepEqual(order.slice(0, 10), ["home", "story", "details", "travel", "registry", "rsvp", "party", "afterparty", "faq", "gallery"]);
-  assert.deepEqual(order.slice(10), ["site", "theme", "nav", "guests", "notfound"]);
-  assert.deepEqual(PAGE_ORDER, order);
+  assert.deepEqual(order.slice(10), ["site", "theme", "nav", "notfound", "guests"]);
+  assert.deepEqual(PAGE_ORDER, order.slice(0, -1));
 });
 
 test("the index has every editable leaf and every list of every file, and nothing hidden", () => {

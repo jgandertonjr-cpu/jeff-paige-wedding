@@ -99,6 +99,8 @@ collections:
             collapsed: true
             hint: "The words on the Get directions links, Show map buttons and the Add to Calendar menu, which appear on several pages."
             fields:
+              - { name: copy_address, label: Copy address button, widget: string }
+              - { name: copied, label: Confirmation after copying, widget: string }
               - { name: get_directions, label: "Link: Get directions", widget: string }
               - { name: show_map, label: "Map button: Show map", widget: string }
               - { name: opens_in_new_tab, label: "Hidden note for screen readers on links that open a new tab", widget: string }
@@ -289,7 +291,7 @@ collections:
             fields:
               - { name: label, label: Small text above the title, widget: string }
               - { name: title, label: Page title, widget: string }
-              - { name: subtitle, label: Text under the title, widget: text }
+              - { name: subtitle, label: Text under the title, widget: text, required: false }
           - name: events
             label: Timeline
             label_singular: Moment
@@ -486,7 +488,7 @@ collections:
             label: RSVPs are open
             widget: boolean
             default: false
-            hint: "Off: guests see a Save the Date message. On: guests see the RSVP form. **[See RSVP responses →](/admin/rsvps/)**"
+            hint: "Off: guests see a Save the Date message. On: guests enter their private invitation code. Set up invitations in the dashboard first. **[See RSVP responses →](/admin/rsvps/)**"
           - name: deadline
             label: Reply-by date
             widget: datetime
@@ -497,6 +499,7 @@ collections:
             label: Message while RSVPs are closed
             widget: object
             fields:
+              - { name: label, label: Small text above RSVP, widget: string }
               - { name: title, label: Heading, widget: string }
               - { name: text, label: Message, widget: text }
           - name: form_intro
@@ -520,9 +523,9 @@ collections:
             collapsed: true
             hint: "Asked only of guests who accept. Answers appear on the **[RSVP responses](/admin/rsvps/)** page and in its downloads."
             fields:
-              - { name: afterparty_show, label: Ask about the after party, widget: boolean, default: true, hint: "Asks the guest and everyone in their party who's coming. The place and timing note under it come from Pages → After Party." }
+              - { name: afterparty_show, label: Ask about the after party, widget: boolean, default: true, hint: "Asks the guest and everyone in their party who's coming." }
               - { name: afterparty_label, label: After party question, widget: string }
-              - { name: wedding_song_show, label: Ask married guests for their wedding song, widget: boolean, default: true, hint: "Optional for guests. For the cocktail-hour playlist. Shown in its own \"For Married Guests\" box." }
+              - { name: wedding_song_show, label: Ask married guests for their wedding song, widget: boolean, default: true, hint: "Optional for guests. For the cocktail-hour playlist." }
               - { name: wedding_song_heading, label: Wedding song box heading, widget: string }
               - { name: wedding_song_label, label: Wedding song field label, widget: string }
               - { name: wedding_song_hint, label: Text under the wedding song heading, widget: string, required: false }
@@ -608,6 +611,12 @@ collections:
         fields:
           - *seo
           - *hero
+          - name: walk
+            label: Local recommendation
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Description, widget: text }
           - name: section_order
             label: Order of sections
             widget: select
@@ -707,6 +716,7 @@ collections:
             collapsed: true
             hint: "The words on this page's buttons and small labels. Rarely needs changing."
             fields:
+              - { name: directions, label: Directions button, widget: string }
               - { name: block_deadline, label: "Label: Block deadline", widget: string }
               - { name: to_be_announced, label: "Text when there is no deadline yet", widget: string }
               - { name: book_your_room, label: "Button: Book your room", widget: string }
@@ -721,6 +731,7 @@ collections:
         fields:
           - *seo
           - *hero
+          - { name: expanded, label: Show full venue map and extra after party sections, widget: boolean, default: false }
           - name: section_order
             label: Order of sections
             widget: select
@@ -776,6 +787,7 @@ collections:
               - { name: address, label: "Label: Address", widget: string }
               - { name: time, label: "Label: Time", widget: string }
               - { name: dress_code, label: "Label: Dress code", widget: string }
+              - { name: plan_ride, label: Plan your ride button, widget: string }
               - { name: open_to, label: "Label: Open to", widget: string }
               - { name: wedding_details, label: "Button: Wedding details", widget: string }
 
@@ -896,37 +908,3 @@ collections:
             fields:
               - { name: back_to_home, label: "Button: Back to home", widget: string }
               - { name: rsvp, label: "Button: RSVP", widget: string }
-
-  # ── Guest list ───────────────────────────────────────────────────────────
-  - name: guest_list
-    label: Guest List
-    icon: group
-    description: "Names the RSVP form recognizes as guests type, and who's on each invitation. Note: this list is part of the public website code, so anyone who knows where to look can see it."
-    format: json
-    editor:
-      preview: false
-    files:
-      - name: guests
-        preview_path: rsvp
-        label: Guest List
-        file: src/_data/guests.json
-        fields:
-          - name: guests
-            label: Guests
-            label_singular: Guest
-            widget: list
-            collapsed: true
-            summary: "{{fields.name}}"
-            hint: "One entry per invitation. When this person RSVPs, the form also asks about everyone listed under \"Others on this invitation\". **[See who has replied →](/admin/rsvps/)**"
-            fields:
-              - { name: id, label: Guest number, widget: string, hint: "Any number not used by another guest — just use the next one." }
-              - { name: name, label: Full name, widget: string, hint: "Exactly as written on the invitation." }
-              - name: party
-                label: Others on this invitation
-                label_singular: Person
-                widget: list
-                required: false
-                summary: "{{fields.name}}"
-                hint: "Plus-one, spouse, kids — add one entry per extra person, in any number. Leave a name blank if they can bring a guest of their choosing. Leave the list empty if the invitation is just for them."
-                fields:
-                  - { name: name, label: Name, widget: string, required: false, hint: "Optional. Fills in this person's name on the RSVP form; the guest can still correct it." }

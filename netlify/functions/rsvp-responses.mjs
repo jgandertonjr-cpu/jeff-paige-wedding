@@ -8,9 +8,8 @@
 // access token kept in the NETLIFY_RSVP_TOKEN environment variable, so it never
 // reaches the browser. See ADMIN-SETUP.md → "RSVP dashboard".
 //
-// The answer also carries the guest list (src/_data/guests.json as it was when
-// the site was built), so the dashboard page itself holds no names and the
-// list is only ever sent to someone who is signed in.
+// Legacy Netlify Forms replies are read alongside the private invitation book.
+import { readLedger } from "./invitations.mjs";
 import * as sessionApi from "../editor/session.mjs";
 import { siteIdFrom } from "../editor/site.mjs";
 
@@ -72,7 +71,7 @@ const SAID = {
 
 // `log(event, fields)` records the cause by name only, never a message or a value.
 // `loadGuests()` resolves to the guest list's entries.
-export function createRsvpHandler({ sessionApi, env, now, fetchSubmissions: load, loadGuests = async () => [], log = () => {} }) {
+export function createRsvpHandler({ sessionApi, env, now, fetchSubmissions: load, loadGuests = async () => [], loadBook, log = () => {} }) {
   return async (req) => {
     if (req.method !== "GET") return json(405, { error: "Method not allowed" });
 
@@ -81,12 +80,26 @@ export function createRsvpHandler({ sessionApi, env, now, fetchSubmissions: load
     }
 
     const netlifyToken = env.NETLIFY_RSVP_TOKEN;
-    if (!netlifyToken) {
+    if (!netlifyToken && !loadBook) {
       log("rsvp_setup", { missing: ["NETLIFY_RSVP_TOKEN"] });
       return json(500, { error: SAID.notConnected, setup: true });
     }
 
     try {
+      if (loadBook) {
+        const book = await loadBook();
+        let history;
+        try {
+          if (netlifyToken) history = await load(netlifyToken);
+        } catch {
+          log("legacy_forms_unavailable", {});
+        }
+        return json(200, {
+          formId: history?.formId ?? null, fetchedAt: new Date(now()).toISOString(),
+          submissions: [...(history?.submissions || []), ...book.submissions],
+          guests: book.guests, version: book.version, historyUnavailable: !history
+        });
+      }
       const { submissions, formId } = await load(netlifyToken);
       // Without the guest list the replies still show (as "not on the guest list"), so say so rather than fail.
       let guests = [];
@@ -110,14 +123,12 @@ export function createRsvpHandler({ sessionApi, env, now, fetchSubmissions: load
   };
 }
 
-// The guest list file, bundled with the function when the site is built.
-export const bundledGuests = async () =>
-  (await import("../../src/_data/guests.json", { with: { type: "json" } })).default.guests;
-
-export default async (req) =>
-  createRsvpHandler({
-    sessionApi, env: process.env, now: () => Date.now(), fetchSubmissions, loadGuests: bundledGuests,
+export default async (req, context) => {
+  if (context?.deploy?.context !== "production") return json(403, { error: "Open the dashboard on the live site." });
+  return createRsvpHandler({
+    sessionApi, env: process.env, now: () => Date.now(), fetchSubmissions, loadBook: readLedger,
     log: (event, fields) => console.error(JSON.stringify({ event, ...fields })),
   })(req);
+};
 
 export const config = { path: "/api/rsvp-responses" };

@@ -161,6 +161,8 @@ export default function (eleventyConfig) {
       .replace(/ /g, "&nbsp;"));
 
   // Google Maps links built from the venue address.
+  eleventyConfig.addFilter("mapsDirectionsUrl", (address) =>
+    "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(address));
   eleventyConfig.addFilter("mapsSearchUrl", (query) =>
     "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query).replace(/%20/g, "+"));
   eleventyConfig.addFilter("mapsEmbedUrl", (query) =>
@@ -205,7 +207,7 @@ export default function (eleventyConfig) {
     JSON.stringify(value ?? null).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"));
 
   // Short fingerprint of any value, for cache-busting script URLs: when the
-  // guest list or wedding date changes, the URL changes, so no browser or CDN
+  // wedding date changes, the URL changes, so no browser or CDN
   // can keep serving an old copy.
   eleventyConfig.addFilter("fingerprint", (...values) =>
     crypto.createHash("sha256").update(JSON.stringify(values)).digest("hex").slice(0, 10));
@@ -216,12 +218,6 @@ export default function (eleventyConfig) {
     if (!m) throw new Error(`Expected a colour like #C9A04A, got "${hex}"`);
     return m.slice(1).map((h) => parseInt(h, 16)).join(", ");
   });
-
-  // Largest number of extra people on any one invitation (at least 1). The
-  // RSVP form renders this many guest blocks so Netlify Forms knows every
-  // field name in advance.
-  eleventyConfig.addFilter("maxPartySize", (guests) =>
-    Math.max(1, ...(guests || []).map((g) => (g.party || []).length)));
 
   return {
     dir: { input: INPUT, output: "_site", includes: "_includes", data: "_data" },

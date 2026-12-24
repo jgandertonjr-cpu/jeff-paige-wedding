@@ -171,11 +171,12 @@
     "rsvp.html": {
       "scripts": [
         "inline:ca542334353d2e46",
-        "src:js/guests.js",
         "src:js/main.js"
       ],
       "iframes": [],
-      "handlers": [],
+      "handlers": [
+        "onerror:35780920925841b8"
+      ],
       "forms": [
         "(no action)"
       ],

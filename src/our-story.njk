@@ -7,14 +7,16 @@ headerDark: true
 {%- extends "layouts/base.njk" -%}
 {%- block main %}
     <!-- ── PAGE HERO ── -->
-    <section class="page-hero" aria-label="Page header">
+    <section class="page-hero page-hero--short" aria-label="Page header">
       <span class="section-label">{{ story.hero.label }}</span>
       <h1 class="page-hero__title">{{ story.hero.title }}</h1>
+      {%- if story.hero.subtitle %}
       <p class="page-hero__subtitle">{{ story.hero.subtitle }}</p>
+      {%- endif %}
     </section>
 
     <!-- ── TIMELINE ── -->
-    <section class="section" aria-labelledby="timeline-heading">
+    <section class="section story-chapters" aria-labelledby="timeline-heading">
       <div class="container">
         <h2 id="timeline-heading" class="sr-only">Our milestones</h2>
         <div class="timeline">

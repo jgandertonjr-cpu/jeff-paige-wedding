@@ -298,7 +298,7 @@ async function main() {
   });
   const rsvp = createRsvpHandler({
     sessionApi, env, now: Date.now, fetchSubmissions: async () => ({ formId: null, submissions: [] }),
-    loadGuests: async () => JSON.parse(await fs.readFile(path.join(workDir, "src/_data/guests.json"), "utf8")).guests,
+    loadGuests: async () => [],
   });
 
   const server = http.createServer(async (req, res) => {

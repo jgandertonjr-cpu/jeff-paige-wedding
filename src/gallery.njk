@@ -25,20 +25,20 @@ headerDark: true
         <div class="gallery-grid" role="group" aria-label="Photo gallery">
           {%- for photo in gallery.photos %}
           {%- set size = photo.image | imgSize %}
-          <div class="gallery-item reveal" role="button"
-               data-src="{{ photo.image | relUrl }}" data-alt="{{ photo.alt }}"
-               tabindex="0" aria-label="View larger: {{ photo.alt }}">
+          <a class="gallery-item reveal" href="{{ photo.image | relUrl }}"
+             aria-label="View larger: {{ photo.alt }}">
             {#- Sizes follow the mosaic (every 5th tile is full width on phones, every 6th is double width on
                 desktop). Square tiles ask for a little more than their width because they crop wide photos to fill. #}
             <img{% if photo.focus %} class="gallery-focus-{{ photo.focus }}"{% endif %} src="{{ photo.image | relUrl }}" srcset="{{ photo.image | srcset }}" sizes="(max-width: 359px) 100vw, (min-width: 1200px) {{ '730px' if loop.index0 % 6 == 0 else '370px' }}, (min-width: 900px) {{ '64vw' if loop.index0 % 6 == 0 else '32vw' }}, {{ '100vw' if loop.index0 % 5 == 0 else '55vw' }}" width="{{ size.width }}" height="{{ size.height }}" alt="{{ photo.alt }}"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
-          </div>
+          </a>
           {%- endfor %}
         </div>
       </div>
     </section>
 
     <!-- ── WEDDING PHOTOS NOTE ── -->
-    <section class="section section--alt text-center" aria-labelledby="wedding-photos-note">
+    <section class="section section--alt text-center" aria-labelledby="wedding-photos-note"
+             data-wedding-photos-after="{{ site.wedding_date | dateFormat('iso') }}T23:59:59{{ site.wedding_date | easternOffset }}" hidden>
       <div class="container container--narrow">
         <span class="section-label reveal">{{ gallery.wedding_photos.label }}</span>
         <h2 id="wedding-photos-note" class="section-title reveal reveal--delay-1">{{ gallery.wedding_photos.title }}</h2>
@@ -49,28 +49,4 @@ headerDark: true
         <a href="details.html" class="btn btn--primary reveal reveal--delay-4">{{ gallery.labels.see_the_details }}</a>
       </div>
     </section>
-{% endblock %}
-{%- block afterMain %}
-  <!-- ── LIGHTBOX ── -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
-    <button class="lightbox__prev" aria-label="Previous photo">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
-    </button>
-    <div class="lightbox__inner">
-      <button class="lightbox__close" aria-label="Close photo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-      <img class="lightbox__img" alt="">
-    </div>
-    <button class="lightbox__next" aria-label="Next photo">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
-    </button>
-  </div>
 {% endblock %}

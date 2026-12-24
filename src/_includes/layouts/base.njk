@@ -98,6 +98,7 @@
           {%- endif %}{% endfor %}
         </ul>
       </nav>
+      <a class="menu-fallback" href="#footer-nav">Menu</a>
       <button class="hamburger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span class="hamburger__line"></span>
         <span class="hamburger__line"></span>
@@ -136,7 +137,7 @@
 
       <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
 
-      <nav class="footer__nav" aria-label="Footer navigation">
+      <nav id="footer-nav" class="footer__nav" aria-label="Footer navigation">
         <a href="{{ root }}{{ homeLink.url }}" class="footer__nav-link">{{ homeLink.label }}</a>
         {%- for item in nav.essentials %}
         <a href="{{ root }}{{ item.url }}" class="footer__nav-link">{{ item.label }}</a>

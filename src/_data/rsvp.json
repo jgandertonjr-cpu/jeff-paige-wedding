@@ -8,16 +8,17 @@
   "hero": {
     "label": "Kindly Reply",
     "title": "RSVP",
-    "subtitle": "We can't wait to celebrate with you. RSVPs will open when formal invitations go out."
+    "subtitle": "Enter the code on your invitation to reply for your party."
   },
   "rsvp_open": false,
   "deadline": "",
   "closed_notice": {
-    "title": "Save the Date",
-    "text": "We're still planning the details. Formal invitations — and this RSVP form — will go out closer to the day. For now, please mark your calendar!"
+    "label": "Save the Date",
+    "title": "No Reply Needed Yet",
+    "text": "We’ll open RSVPs when formal invitations go out. For now, we’d love for you to save the date."
   },
   "form_intro": {
-    "label": "One Form Per Guest",
+    "label": "One reply per invitation",
     "title": "Your Response"
   },
   "meal_options": [
@@ -49,6 +50,6 @@
   },
   "thank_you": {
     "title": "Thank You!",
-    "text": "We've received your RSVP. Jeff and Paige can't wait to celebrate with you."
+    "text": "We’ve received your reply. Thank you for letting us know!"
   }
 }
