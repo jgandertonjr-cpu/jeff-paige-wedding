@@ -13,7 +13,7 @@
   "hero": {
     "label": "Keep the Celebration Going",
     "title": "After Party",
-    "subtitle": "The reception ends — the night doesn't. Head to the Stone Barn for a proper send-off."
+    "subtitle": "One more round in the Stone Barn, just steps from the reception."
   },
   "details": {
     "label": "The Details",
@@ -21,9 +21,9 @@
     "venue_name": "The Stone Barn at HollyHedge Estate",
     "address": "6987 Upper York Road, New Hope, PA 18938",
     "map_address": "HollyHedge Estate, 6987 Upper York Road, New Hope, PA 18938",
-    "time": "More details will be provided soon",
-    "time_note": "Starts as soon as the reception ends — no travel needed",
-    "dress_code": "Keep your cocktail look or dress it down — you've earned it.",
+    "time": "Right after the reception",
+    "time_note": "No driving needed",
+    "dress_code": "Stay dressed up or change into something comfortable.",
     "open_to": "All wedding guests",
     "map_note": "HollyHedge Estate"
   },
@@ -33,29 +33,29 @@
     "items": [
       {
         "icon": "mug",
-        "title": "Drinks & Good Times",
-        "text": "Get ready for cold drinks, shots with the crew, and the kind of laughs you'll still be talking about next year."
+        "title": "One More Toast",
+        "text": "Raise a glass with us before the night winds down."
       },
       {
         "icon": "billiard",
-        "title": "Bar Games & Shenanigans",
-        "text": "Bar games and zero obligations. This is the part of the night where everyone loosens their tie and actually has fun."
+        "title": "A Little Friendly Competition",
+        "text": "Pick a partner for a round of bar games. Bragging rights are on the line."
       },
       {
         "icon": "people",
-        "title": "Smaller Crowd, More You",
-        "text": "A smaller, looser crowd after the big party. More face time with the people who matter most — no seating charts required."
+        "title": "Time to Catch Up",
+        "text": "Come find us for the conversation we started on the dance floor."
       },
       {
         "icon": "star",
-        "title": "No Agenda. Just Joy.",
-        "text": "No toasts, no timeline, no pressure. Just Jeff and Paige and the people they love most, doing what they do best — having a great time."
+        "title": "Stay as Long as You Like",
+        "text": "Swing by for a quick hug or stay for another game."
       }
     ]
   },
   "cta": {
-    "title": "See You There",
-    "text": "No need to go anywhere — when the reception wraps up, just follow the crowd to the Stone Barn."
+    "title": "Meet Us at the Barn",
+    "text": "When the music wraps up, follow us over."
   },
   "labels": {
     "address": "Address",

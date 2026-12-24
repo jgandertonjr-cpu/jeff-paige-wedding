@@ -186,7 +186,7 @@ collections:
             dropdown_threshold: 0
             min: 5
             max: 5
-            hint: "The order the sections appear on the page, top to bottom. Keep every section in the list; drag to change the order. The colours alternate down the page by themselves. The countdown keeps its green band wherever it goes."
+            hint: "The order the sections appear on the page, top to bottom. Keep every section in the list; drag to change the order. The colours alternate down the page by themselves. Keep Countdown and Save the Date together for a single green band."
             options: [{ label: Welcome, value: welcome }, { label: Countdown, value: countdown }, { label: Photos, value: photos }, { label: "Explore links", value: quick_links }, { label: "Save the date", value: save_the_date }]
           - name: hero
             label: Top of page
@@ -248,8 +248,9 @@ collections:
               - { name: title, label: Heading, widget: string }
               - { name: our_story, label: Our Story card text, widget: string }
               - { name: details, label: Details card text, widget: string }
-              - { name: rsvp, label: RSVP card text, widget: string, hint: "Update this when RSVPs open." }
+              - { name: rsvp, label: RSVP note before invitations, widget: string }
               - { name: wedding_party, label: Wedding Party card text, widget: string }
+              - { name: faq, label: FAQ card text, widget: string }
           - name: save_the_date
             label: Save the Date band
             widget: object
@@ -362,7 +363,7 @@ collections:
                 hint: Rows shown under the address, e.g. Time, Dress Code, Parking.
                 fields:
                   - { name: label, label: Label, widget: string, hint: "e.g. Time" }
-                  - { name: value, label: Value, widget: string, hint: "e.g. 4:30 PM" }
+                  - { name: value, label: Value, widget: string, required: false, hint: "Leave blank to hide this row until the time is set." }
                   - { name: note, label: Extra note, widget: text, required: false, hint: "Optional smaller text underneath." }
           - name: reception
             label: Reception
@@ -393,9 +394,9 @@ collections:
                 label_singular: Event
                 widget: list
                 summary: "{{fields.time}} {{fields.title}}"
-                hint: In order. Drag to reorder.
+                hint: The schedule appears once you enter times. Only events with a time appear.
                 fields:
-                  - { name: time, label: Time, widget: string, required: false, hint: "e.g. 4:30 PM. Leave empty to show a number (01, 02, …) instead." }
+                  - { name: time, label: Time, widget: string, required: false, hint: "e.g. 4:30 PM. Leave empty to hide this event." }
                   - { name: title, label: Event, widget: string }
                   - { name: description, label: Description, widget: text }
           - name: cta
@@ -421,6 +422,7 @@ collections:
         label: Wedding Party
         file: src/_data/party.json
         fields:
+          - { name: show_party, label: Show the Wedding Party page and menu links, widget: boolean, default: false }
           - *seo
           - *hero
           - name: section_order
@@ -630,8 +632,8 @@ collections:
                 widget: datetime
                 type: date
                 required: false
-                hint: 'Leave empty to show "To be announced".'
-              - { name: booking_note, label: Group code / booking note, widget: string }
+                hint: 'Leave empty to hide the deadline.'
+              - { name: booking_note, label: Group code / booking note, widget: string, required: false }
               - { name: booking_url, label: Booking link, widget: string, required: false, pattern: ['^https?://\S+$', "Paste the full web address, starting with https://"], hint: "The full web address, starting with https://" }
           - name: nearby
             label: Nearby hotels
@@ -666,6 +668,7 @@ collections:
                 widget: list
                 summary: "{{fields.name}}"
                 fields:
+                  - { name: code, label: Airport code, widget: string, required: false }
                   - { name: name, label: Airport, widget: string, hint: "e.g. Philadelphia International (PHL)" }
                   - { name: details, label: Distance and notes, widget: text }
               - { name: footnote, label: Small print, widget: string }
@@ -854,6 +857,7 @@ collections:
             fields:
               - { name: image, label: Photo, widget: image }
               - { name: alt, label: Photo description, widget: string, hint: "For screen readers, e.g. \"Jeff and Paige at a Phillies game\"." }
+              - { name: focus, label: Photo crop, widget: select, required: false, default: high, options: [high, center, top, left] }
           - name: wedding_photos
             label: Wedding photos note
             widget: object

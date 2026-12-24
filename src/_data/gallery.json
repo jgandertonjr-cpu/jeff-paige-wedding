@@ -20,7 +20,8 @@
     },
     {
       "image": "/images/gallery2.jpg",
-      "alt": "Jeff and Paige smiling in a car selfie"
+      "alt": "Jeff and Paige smiling in a car selfie",
+      "focus": "center"
     },
     {
       "image": "/images/gallery3.jpg",
@@ -36,7 +37,8 @@
     },
     {
       "image": "/images/gallery6.jpg",
-      "alt": "Jeff and Paige in the stands at a stadium concert"
+      "alt": "Jeff and Paige in the stands at a stadium concert",
+      "focus": "top"
     },
     {
       "image": "/images/gallery7.jpg",
@@ -52,11 +54,13 @@
     },
     {
       "image": "/images/gallery10.jpg",
-      "alt": "Jeff and Paige on a boat in Boston Harbor"
+      "alt": "Jeff and Paige on a boat in Boston Harbor",
+      "focus": "left"
     },
     {
       "image": "/images/gallery11.jpg",
-      "alt": "Jeff and Paige cheek to cheek at the beach"
+      "alt": "Jeff and Paige cheek to cheek at the beach",
+      "focus": "top"
     },
     {
       "image": "/images/gallery12.jpg",
@@ -64,7 +68,8 @@
     },
     {
       "image": "/images/gallery13.jpg",
-      "alt": "Jeff and Paige in sunglasses, taking a poolside selfie"
+      "alt": "Jeff and Paige in sunglasses, taking a poolside selfie",
+      "focus": "top"
     },
     {
       "image": "/images/gallery14.jpg",

@@ -6,95 +6,56 @@ headerDark: true
 ---
 {%- extends "layouts/base.njk" -%}
 {%- from "add-to-calendar.njk" import addToCalendar -%}
-{%- from "icons.njk" import icon -%}
+{%- set timedEvents = details.schedule.events | selectattr("time") | list -%}
 {%- macro ceremony(alt) %}
-{%- set v = site.venue -%}
+{%- set v = site.venue %}
 {%- set fullAddress = v.name + ", " + v.street + ", " + v.city + ", " + v.state + " " + v.zip %}
-    <!-- ── CEREMONY ── -->
     <section class="section{% if alt %} section--alt{% endif %}" aria-labelledby="ceremony-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label reveal">{{ site.wedding_date | dateFormat('weekdayLong') }}</span>
-          <h2 id="ceremony-heading" class="section-title reveal reveal--delay-1">{{ details.ceremony.title }}</h2>
-          <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
-        </div>
-
-        <div class="venue-grid">
-          <div class="detail-block reveal">
-            <h3 class="detail-block__heading">{{ details.ceremony.box_heading }}</h3>
-            <address class="detail-list">
-              <div class="detail-list__item">
-                <span class="detail-list__label">{{ details.labels.venue }}</span>
-                <span class="detail-list__value">{{ v.name }}</span>
-              </div>
-              <div class="detail-list__item">
-                <span class="detail-list__label">{{ details.labels.address }}</span>
-                <span class="detail-list__value">{{ v.street }}<br>{{ v.city }}, {{ v.state }} {{ v.zip }}
-                  <p><a href="{{ fullAddress | mapsSearchUrl }}" target="_blank" rel="noopener">{{ site.labels.get_directions }}</a></p>
-                </span>
-              </div>
-              {%- for item in details.ceremony.items %}
-              {% include "detail-item.njk" %}
-              {%- endfor %}
-            </address>
+      <div class="detail-block reveal">
+        <h2 id="ceremony-heading" class="detail-block__heading">{{ v.name }}</h2>
+        <div class="detail-list">
+          <div class="detail-list__item">
+            <span class="detail-list__label">{{ details.labels.address }}</span>
+            <span class="detail-list__value">{{ v.street }}<br>{{ v.city }}, {{ v.state }} {{ v.zip }}</span>
           </div>
-          <div class="reveal reveal--delay-1">
-            {#- The map loads when asked for: Google's embed is about 1.8 MB of script. #}
-            <div class="map-embed" data-map-src="{{ fullAddress | mapsEmbedUrl }}" data-map-title="Map of {{ v.name }}, {{ v.city }}, {{ v.state }}">
-              <button type="button" class="map-embed__load">
-                {{ icon("pin", 26, true) }}
-                <span class="map-embed__place">{{ v.name }}</span>
-                <span class="map-embed__cue">{{ site.labels.show_map }}</span>
-              </button>
-            </div>
-          </div>
+          {%- for item in details.ceremony.items %}
+            {%- if item.value %}
+            {% include "detail-item.njk" %}
+            {%- endif %}
+          {%- endfor %}
         </div>
+        <div class="day-actions">
+          <a href="{{ fullAddress | mapsSearchUrl }}" target="_blank" rel="noopener" class="btn btn--primary">{{ site.labels.get_directions }}</a>
+          <button type="button" class="btn btn--outline" aria-controls="venue-map">{{ site.labels.show_map }}</button>
+        </div>
+        <div hidden id="venue-map" class="map-embed" data-map-src="{{ fullAddress | mapsEmbedUrl }}" data-map-title="Map of {{ v.name }}, {{ v.city }}, {{ v.state }}"></div>
       </div>
     </section>
 {%- endmacro %}
 {%- macro reception(alt) %}
-    <!-- ── RECEPTION ── -->
     <section class="section{% if alt %} section--alt{% endif %}" aria-labelledby="reception-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label reveal">{{ details.reception.label }}</span>
-          <h2 id="reception-heading" class="section-title reveal reveal--delay-1">{{ details.reception.title }}</h2>
-          <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
-          <p class="section-subtitle{% if details.reception.subtitle | length > 120 %} section-subtitle--long{% endif %}">{{ details.reception.subtitle }}</p>
-        </div>
-
-        <div class="detail-block card--centered reveal">
-          <h3 class="detail-block__heading">{{ details.reception.box_heading }}</h3>
-          <div class="detail-list">
-            {%- for item in details.reception.items %}
+      <div class="detail-block reveal">
+        <h2 id="reception-heading" class="detail-block__heading">{{ details.reception.title }}</h2>
+        <div class="detail-list">
+          {%- for item in details.reception.items %}
             {% include "detail-item.njk" %}
-            {%- endfor %}
-          </div>
+          {%- endfor %}
         </div>
       </div>
     </section>
 {%- endmacro %}
 {%- macro schedule(alt) %}
-    <!-- ── SCHEDULE ── -->
     <section class="section{% if alt %} section--alt{% endif %}" aria-labelledby="schedule-heading">
+      {%- if timedEvents.length %}
       <div class="container container--narrow">
         <div class="section-header">
           <span class="section-label reveal">{{ details.schedule.label }}</span>
-          <h2 id="schedule-heading" class="section-title reveal reveal--delay-1">{{ details.schedule.title }}</h2>
-          <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
-          {%- if details.schedule.subtitle %}
-          <p class="section-subtitle{% if details.schedule.subtitle | length > 120 %} section-subtitle--long{% endif %}">{{ details.schedule.subtitle }}</p>
-          {%- endif %}
+          <h2 id="schedule-heading" class="section-title reveal">{{ details.schedule.title }}</h2>
         </div>
-
-        <div class="schedule reveal reveal--delay-3">
-          {%- for event in details.schedule.events %}
+        <div class="schedule reveal">
+          {%- for event in timedEvents %}
           <div class="schedule__item">
-            {%- if event.time %}
             <span class="schedule__time">{{ event.time }}</span>
-            {%- else %}
-            <span class="schedule__time" aria-hidden="true">{{ loop.index | pad2 }}</span>
-            {%- endif %}
             <div>
               <p class="schedule__event-title">{{ event.title }}</p>
               <p class="schedule__event-desc">{{ event.description }}</p>
@@ -103,6 +64,10 @@ headerDark: true
           {%- endfor %}
         </div>
       </div>
+      {%- else %}
+      <h2 class="sr-only" id="schedule-heading">{{ details.schedule.title }}</h2>
+      <p class="reveal">{{ details.schedule.subtitle }}</p>
+      {%- endif %}
     </section>
 {%- endmacro %}
 {%- macro cta(alt) %}
@@ -119,14 +84,14 @@ headerDark: true
     </section>
 {%- endmacro %}
 {%- block main %}
-    <!-- ── PAGE HERO ── -->
-    <section class="page-hero" aria-label="Page header">
-      <span class="section-label">{{ details.hero.label }}</span>
+    <section class="page-hero page-hero--compact" aria-label="Page header">
+      <span class="section-label">{{ site.wedding_date | dateFormat('weekdayLong') }}</span>
       <h1 class="page-hero__title">{{ details.hero.title }}</h1>
-      <p class="page-hero__subtitle">{{ details.hero.subtitle }}</p>
     </section>
-
-    {%- for s in details.section_order | sectionOrder(["ceremony", "reception", "schedule", "cta"], "details") %}
+    {%- set sections = details.section_order | sectionOrder(["ceremony", "reception", "schedule", "cta"], "details") %}
+    {%- set paired = sections[0].name == "ceremony" and sections[1].name == "reception" and sections[2].name == "schedule" %}
+    <div class="day-layout{% if paired %} day-layout--paired{% endif %}{% if not timedEvents.length %} day-layout--pending{% endif %}">
+    {%- for s in sections %}
     {%- if s.name == "ceremony" %}
     {{ ceremony(s.alt) }}
     {%- elif s.name == "reception" %}
@@ -137,4 +102,5 @@ headerDark: true
     {{ cta(s.alt) }}
     {%- endif %}
     {%- endfor %}
+    </div>
 {% endblock %}

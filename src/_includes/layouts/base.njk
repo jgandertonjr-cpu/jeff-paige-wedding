@@ -37,9 +37,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>{{ seo.title }}</title>
   <meta name="description" content="{{ seo.description }}">
-{%- if bare %}
+{%- if bare or (pageKey == "party" and not party.show_party) %}
   <meta name="robots" content="noindex">
-{%- else %}
+{%- endif %}
+{%- if not bare %}
   <link rel="canonical" href="https://jeffandpaige.net/{{ canonical }}">
   <meta property="og:title" content="{{ seo.social_title or seo.title }}">
   <meta property="og:description" content="{{ seo.social_description or seo.description }}">
@@ -88,7 +89,9 @@
           <li><a href="{{ root }}{{ item.url }}" class="site-nav__link">{{ item.label }}</a></li>
           {%- endif %}{% endfor %}
           {%- for item in nav.more %}
+          {%- if party.show_party or item.url != "wedding-party.html" %}
           <li><a href="{{ root }}{{ item.url }}" class="site-nav__link">{{ item.label }}</a></li>
+          {%- endif %}
           {%- endfor %}
           {%- for item in nav.essentials %}{% if item.rsvp %}
           <li><a href="{{ root }}{{ item.url }}" class="site-nav__link site-nav__link--rsvp">{{ item.label }}</a></li>
@@ -113,7 +116,9 @@
     <div class="mobile-nav__more">
       <a href="{{ root }}{{ homeLink.url }}" class="mobile-nav__link">{{ homeLink.label }}</a>
       {%- for item in nav.more %}
+      {%- if party.show_party or item.url != "wedding-party.html" %}
       <a href="{{ root }}{{ item.url }}" class="mobile-nav__link">{{ item.label }}</a>
+      {%- endif %}
       {%- endfor %}
     </div>
     <p class="mobile-nav__note">{{ site.wedding_date | dateFormat('long') }} &middot; {{ (site.venue.city + ", " + site.venue.state) | nbsp | safe }}</p>
@@ -137,7 +142,9 @@
         <a href="{{ root }}{{ item.url }}" class="footer__nav-link">{{ item.label }}</a>
         {%- endfor %}
         {%- for item in nav.more %}
+        {%- if party.show_party or item.url != "wedding-party.html" %}
         <a href="{{ root }}{{ item.url }}" class="footer__nav-link">{{ item.label }}</a>
+        {%- endif %}
         {%- endfor %}
       </nav>
       <div class="footer__divider"></div>

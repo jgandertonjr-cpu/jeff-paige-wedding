@@ -81,5 +81,6 @@
   },
   "labels": {
     "see_the_details": "See the Details"
-  }
+  },
+  "show_party": false
 }

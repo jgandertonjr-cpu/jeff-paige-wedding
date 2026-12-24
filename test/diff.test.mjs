@@ -413,8 +413,7 @@ test("invert: seeded property check (2,000 cases)", () => {
 });
 
 // Fix round 2, O4: a small change inside long text shows where it is.
-import { readFileSync } from "node:fs";
-const homeData = JSON.parse(readFileSync(new URL("../src/_data/home.json", import.meta.url), "utf8"));
+const homeData = { welcome: { text: "It started with a tap on the shoulder at a bar — and somehow turned into all of this. We're getting married on August 5, 2028 at HollyHedge Estate in New Hope — and we can't wait to celebrate with good food, a wide-open dance floor, and the people who got us here. We can't picture it without you." } };
 const welcomeLine = (fn) => {
   const after = structuredClone(homeData);
   after.welcome.text = fn(after.welcome.text);

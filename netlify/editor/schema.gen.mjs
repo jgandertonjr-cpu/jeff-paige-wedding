@@ -616,13 +616,19 @@ export default {
             },
             {
               "name": "rsvp",
-              "label": "RSVP card text",
+              "label": "RSVP note before invitations",
               "type": "string",
               "required": true
             },
             {
               "name": "wedding_party",
               "label": "Wedding Party card text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "faq",
+              "label": "FAQ card text",
               "type": "string",
               "required": true
             }
@@ -985,7 +991,7 @@ export default {
                   "name": "value",
                   "label": "Value",
                   "type": "string",
-                  "required": true
+                  "required": false
                 },
                 {
                   "name": "note",
@@ -1159,6 +1165,13 @@ export default {
       "path": "src/_data/party.json",
       "label": "Wedding Party",
       "fields": [
+        {
+          "name": "show_party",
+          "label": "Show the Wedding Party page and menu links",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        },
         {
           "name": "seo",
           "label": "Search & Sharing",
@@ -1984,7 +1997,7 @@ export default {
               "name": "booking_note",
               "label": "Group code / booking note",
               "type": "string",
-              "required": true
+              "required": false
             },
             {
               "name": "booking_url",
@@ -2092,6 +2105,12 @@ export default {
               "type": "list",
               "required": true,
               "fields": [
+                {
+                  "name": "code",
+                  "label": "Airport code",
+                  "type": "string",
+                  "required": false
+                },
                 {
                   "name": "name",
                   "label": "Airport",
@@ -2724,6 +2743,19 @@ export default {
               "label": "Photo description",
               "type": "string",
               "required": true
+            },
+            {
+              "name": "focus",
+              "label": "Photo crop",
+              "type": "select",
+              "required": false,
+              "options": [
+                "high",
+                "center",
+                "top",
+                "left"
+              ],
+              "default": "high"
             }
           ]
         },
