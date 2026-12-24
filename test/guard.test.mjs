@@ -5,7 +5,7 @@ import { classifyPath } from "../netlify/editor/guard.mjs";
 test("allowed paths classify by kind; the stylesheet and templates are no longer allowed", () => {
   const cases = {
     "src/_data/faq.json": "content",
-    "src/_data/guests.json": "content",
+    "src/_data/guests.json": null,
     "src/images/photo-20261112-ab12cd.jpg": "image",
     "src/images/a.webp": "image",
     "src/images/a.JPG": null,

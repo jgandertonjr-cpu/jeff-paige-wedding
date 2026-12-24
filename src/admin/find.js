@@ -15,7 +15,7 @@
 // The order pages are listed in, and the order search results tie-break on.
 export const PAGE_ORDER = [
   "home", "story", "details", "travel", "registry", "rsvp", "party", "afterparty", "faq", "gallery",
-  "site", "theme", "nav", "guests", "notfound",
+  "site", "theme", "nav", "notfound",
 ];
 
 // Every file in the field description, in page order (any file not named above goes last).

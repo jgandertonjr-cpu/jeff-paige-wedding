@@ -35,6 +35,8 @@
     "outlook": "Outlook",
     "outlook_hint": "Outlook.com and Hotmail",
     "other_calendar": "Other calendar",
-    "other_calendar_hint": "Download the event file"
+    "other_calendar_hint": "Download the event file",
+    "copy_address": "Copy Address",
+    "copied": "Copied!"
   }
 }

@@ -16,3 +16,6 @@ design-review/
 
 # Machine-specific Claude Code permissions
 .claude/settings.local.json
+
+# Invitations belong only in the private dashboard.
+/src/_data/guests.json

@@ -17,21 +17,21 @@ headerDark: true
     <section class="section" aria-labelledby="faq-heading">
       <div class="container container--narrow">
         <h2 class="sr-only" id="faq-heading">{{ faq.list_header.title }}</h2>
-        <div class="accordion reveal reveal--delay-3" role="list">
+        <div class="accordion reveal reveal--delay-3">
           {%- for item in faq.questions %}
-          <div class="accordion__item" role="listitem">
-            <button class="accordion__trigger" aria-expanded="false">
+          <details class="accordion__item" name="faq">
+            <summary class="accordion__trigger">
               {{ item.question }}
               <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
               </svg>
-            </button>
+            </summary>
             <div class="accordion__body">
               {%- for para in item.answer | paragraphs %}
               <p class="accordion__answer">{{ para | markdownInline | safe }}</p>
               {%- endfor %}
             </div>
-          </div>
+          </details>
           {%- endfor %}
         </div>
       </div>

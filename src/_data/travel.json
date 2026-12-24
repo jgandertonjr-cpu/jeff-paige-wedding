@@ -63,7 +63,7 @@
       {
         "icon": "car",
         "title": "Getting Around",
-        "text": "HollyHedge Estate offers valet parking. If you’re using a rideshare, plan your ride home ahead of time. Late-night pickups can take longer in New Hope."
+        "text": "Valet parking is available at the first barn. If you’re using a rideshare, plan your ride home ahead of time. Late-night pickups can take longer in New Hope."
       }
     ]
   },
@@ -72,6 +72,11 @@
     "to_be_announced": "To be announced",
     "book_your_room": "Book Your Room",
     "booking_link_coming_soon": "Booking link coming soon",
-    "visit_website": "Visit Website"
+    "visit_website": "Visit Website",
+    "directions": "Directions"
+  },
+  "walk": {
+    "title": "A Walk We Love",
+    "text": "The river path behind Stella is where Jeff proposed. If you have a little time before the wedding, take a walk along the water and look for the bridge."
   }
 }

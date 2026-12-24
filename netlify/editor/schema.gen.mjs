@@ -146,6 +146,18 @@ export default {
           "required": true,
           "fields": [
             {
+              "name": "copy_address",
+              "label": "Copy address button",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "copied",
+              "label": "Confirmation after copying",
+              "type": "string",
+              "required": true
+            },
+            {
               "name": "get_directions",
               "label": "Link: Get directions",
               "type": "string",
@@ -773,7 +785,7 @@ export default {
               "name": "subtitle",
               "label": "Text under the title",
               "type": "text",
-              "required": true
+              "required": false
             }
           ]
         },
@@ -938,7 +950,7 @@ export default {
               "name": "subtitle",
               "label": "Text under the title",
               "type": "text",
-              "required": true
+              "required": false
             }
           ]
         },
@@ -1229,7 +1241,7 @@ export default {
               "name": "subtitle",
               "label": "Text under the title",
               "type": "text",
-              "required": true
+              "required": false
             }
           ]
         },
@@ -1448,7 +1460,7 @@ export default {
               "name": "subtitle",
               "label": "Text under the title",
               "type": "text",
-              "required": true
+              "required": false
             }
           ]
         },
@@ -1471,6 +1483,12 @@ export default {
           "type": "object",
           "required": true,
           "fields": [
+            {
+              "name": "label",
+              "label": "Small text above RSVP",
+              "type": "string",
+              "required": true
+            },
             {
               "name": "title",
               "label": "Heading",
@@ -1660,7 +1678,7 @@ export default {
               "name": "subtitle",
               "label": "Text under the title",
               "type": "text",
-              "required": true
+              "required": false
             }
           ]
         },
@@ -1925,6 +1943,26 @@ export default {
             {
               "name": "subtitle",
               "label": "Text under the title",
+              "type": "text",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "walk",
+          "label": "Local recommendation",
+          "type": "object",
+          "required": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "text",
+              "label": "Description",
               "type": "text",
               "required": true
             }
@@ -2197,6 +2235,12 @@ export default {
           "required": true,
           "fields": [
             {
+              "name": "directions",
+              "label": "Directions button",
+              "type": "string",
+              "required": true
+            },
+            {
               "name": "block_deadline",
               "label": "Label: Block deadline",
               "type": "string",
@@ -2291,9 +2335,16 @@ export default {
               "name": "subtitle",
               "label": "Text under the title",
               "type": "text",
-              "required": true
+              "required": false
             }
           ]
+        },
+        {
+          "name": "expanded",
+          "label": "Show full venue map and extra after party sections",
+          "type": "boolean",
+          "required": true,
+          "default": false
         },
         {
           "name": "section_order",
@@ -2475,6 +2526,12 @@ export default {
             {
               "name": "dress_code",
               "label": "Label: Dress code",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "plan_ride",
+              "label": "Plan your ride button",
               "type": "string",
               "required": true
             },
@@ -2702,7 +2759,7 @@ export default {
               "name": "subtitle",
               "label": "Text under the title",
               "type": "text",
-              "required": true
+              "required": false
             }
           ]
         },
@@ -2854,46 +2911,6 @@ export default {
               "label": "Button: RSVP",
               "type": "string",
               "required": true
-            }
-          ]
-        }
-      ]
-    },
-    "guests": {
-      "path": "src/_data/guests.json",
-      "label": "Guest List",
-      "fields": [
-        {
-          "name": "guests",
-          "label": "Guests",
-          "type": "list",
-          "required": true,
-          "fields": [
-            {
-              "name": "id",
-              "label": "Guest number",
-              "type": "string",
-              "required": true
-            },
-            {
-              "name": "name",
-              "label": "Full name",
-              "type": "string",
-              "required": true
-            },
-            {
-              "name": "party",
-              "label": "Others on this invitation",
-              "type": "list",
-              "required": false,
-              "fields": [
-                {
-                  "name": "name",
-                  "label": "Name",
-                  "type": "string",
-                  "required": false
-                }
-              ]
             }
           ]
         }
