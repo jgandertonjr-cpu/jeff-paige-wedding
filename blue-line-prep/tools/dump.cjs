@@ -10,14 +10,14 @@ const harness=`
   const v9=typeof academyWeeks9==="function", same=L=>{const o={};for(let w=14;w<=29;w++)o[w]=L;return o;};
   const PL=pt=>v9?academyWeeks9({ownPre:OWN,ctx:{acadPT:pt?same(pt):{}}}):academyWeeks({},ACAD_PER_PT*2,OWN,2);
   const acadPlan=PL(null);
-  const base={puMax:30,suMax:37,run15:792,e1:{squat:300,bench:225,dl:365,ohp:135,sol:200},acadPlan,trend:0,ptDays:[1,3],ptTemplate:"auto",gradT:parseISO(GRAD_T_DEFAULT),screenDone:true,programDays:30,today:new Date(2026,10,4)};
+  const base={e1:{},acadPlan,trend:0,ptDays:[],ptTemplate:"auto",gradT:parseISO(GRAD_T_DEFAULT),screenDone:true,programDays:30,today:dateOf(4,2)};
   const ctxs={
     A:base,
     B:{...base,trend:1},
     C:{...base,sub:"bike"},
     D:{...base,rtr:5},
-    E:{...base,puMax:undefined,suMax:undefined,e1:{},run15:undefined},
-    F:{...base,today:new Date(2026,9,12),status:{"2-0":"skipped","3-2":"sick","3-3":"sick","4-0":"skipped","4-3":"skipped"}},
+    E:{...base,sub:"row"},
+    F:{...base,today:dateOf(1,0),status:{"2-0":"skipped","3-2":"sick","3-3":"sick","4-0":"skipped","4-3":"skipped"}},
     G:{...base,ptDays:[0,2,4],...(v9?{acadPT:same([0,2,4]),acadPlan:PL([0,2,4])}:{})},
     H:{...base,ptDays:[0,1,2,3],...(v9?{acadPT:same([0,1,2,3]),acadPlan:PL([0,1,2,3])}:{})},
   };

@@ -1,31 +1,51 @@
 #!/bin/sh
-# Blue Line Prep — engine checks. Run from the repo root BEFORE every commit
-# that touches src/blue-line-prep.html:
-#
-#   sh blue-line-prep/tools/check.sh [git-ref] [weeks]
-#
-#   git-ref  the version whose output must not change for weeks already
-#            trained (default: HEAD)
-#   weeks    how many weeks, counted from Week 1, must build byte-identically
-#            (default: 4 — raise it to the last COMPLETED week as time passes)
-#
-# It pulls the pure-JS engine out of the app file (everything from
-# `const STORE=` up to the icons section), runs it in Node, and:
-#   1. compares every day of the protected weeks, under eight contexts,
-#      against the reference version — any difference can orphan check-offs
-#      on his phone, because they are keyed by item POSITION;
-#   2. checks that every item id has a library entry;
-#   3. runs the rule checks in unit.cjs (shin rules, run caps, missed days).
-# See blue-line-prep/HANDOFF.md §1 and §9.
-set -e
+# Provide BLP_SCHEDULE as the absolute path of the local profile.
+# Usage from root: sh blue-line-prep/tools/check.sh origin/main <protected weeks>
+# Keep all intermediate output private and fail on missing / partial comparisons.
+set -eu
+umask 077
+: "${BLP_SCHEDULE:?Set BLP_SCHEDULE to an external schedule JSON}"
+export TZ=America/New_York
 REF="${1:-HEAD}"; WEEKS="${2:-4}"
 T="$(cd "$(dirname "$0")" && pwd)"; D="$(mktemp -d)"
+trap 'rm -rf "$D"' EXIT
 ex(){ awk '/^const STORE="blp-v6";/{p=1} /^\/\* ── icons /{p=0} p' "$1" > "$2"; }
 git show "$REF:src/blue-line-prep.html" > "$D/base.html"
 ex "$D/base.html" "$D/base.js"
 ex src/blue-line-prep.html "$D/new.js"
-node "$T/dump.cjs" "$D/base.js" "$D/base.json" > /dev/null
-node "$T/dump.cjs" "$D/new.js" "$D/new.json" | head -1
-node "$T/cmp.cjs" "$D/base.json" "$D/new.json" "$WEEKS"
-node "$T/unit.cjs" "$D/new.js" | grep -v "^PASS" || true
-echo "week-by-week: node $T/show.cjs $D/new.json A 5,6,7   (contexts A–H are defined in dump.cjs)"
+
+for engine in "$D/base.js" "$D/new.js"; do
+  if grep -q '^const SCHEDULE_KEY=' "$engine"; then
+    node "$T/prepare.cjs" "$engine"
+  fi
+done
+case "$WEEKS" in ''|*[!0-9]*|0) echo "Invalid protected range" >&2; exit 2;; esac
+[ "$WEEKS" -le 35 ] || exit 2
+node "$T/dump.cjs" "$D/base.js" "$D/base.json" > "$D/base.log"
+node "$T/dump.cjs" "$D/new.js" "$D/new.json" > "$D/new.log"
+head -1 "$D/new.log"
+grep -Eq '^days dumped per ctx: 245 [|] missing lib ids: none$' "$D/new.log"
+node "$T/cmp.cjs" "$D/base.json" "$D/new.json" "$WEEKS" > "$D/comparison" || { cat "$D/comparison"; exit 1; }
+cat "$D/comparison"
+grep -Fxq "compared $((WEEKS * 56)) day-builds for weeks 1-$WEEKS: 0 differences" "$D/comparison"
+run_suite(){
+  suite="$1"
+  dir="$2"
+  log="$D/$suite.log"
+  if ! node "$dir/$suite.cjs" "$D/new.js" > "$log"; then
+    grep -v "^PASS " "$log" || :
+    echo "$suite crashed or returned failure" >&2
+    exit 1
+  fi
+  grep -v "^PASS " "$log" || :
+  awk '/^PASS / {passes++;next}
+       /^[0-9]+ passed, [0-9]+ failed$/ {summaries++;count=$1;errors=$3;next}
+       NF {bad=1}
+       END {exit !(passes>0 && summaries==1 && count==passes && errors==0 && !bad)}' "$log" || {
+    echo "Invalid or failing $suite summary" >&2; exit 1;
+  }
+}
+for name in unit impact fuzz capacity; do run_suite "$name" "$T"; done
+if [ -n "${BLP_PRIVATE_TESTS:-}" ]; then
+  for name in unit impact fuzz capacity; do run_suite "$name" "$BLP_PRIVATE_TESTS"; done
+fi
