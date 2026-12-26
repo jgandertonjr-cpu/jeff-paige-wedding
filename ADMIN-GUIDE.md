@@ -8,7 +8,7 @@ Open the wedding website and add **/admin** to the end of the address. Type the 
 
 ## Finding what to change
 
-Type a few words in the box under **What would you like to change?**, or tap a page under **Or pick a page**. Tap a match to open it. If nothing matches, try different words. Here are ten searches that work:
+Type a few words in the box under **What would you like to change?**, or tap a page under **Or pick a page**. Tap a match to open it. If nothing matches, try different words. These examples show where to look.
 
 1. **hotel deadline** finds the room block booking deadline.
 2. **ceremony time** finds the ceremony time on the Details page.
@@ -17,7 +17,7 @@ Type a few words in the box under **What would you like to change?**, or tap a p
 5. **registry link** finds the registry link.
 6. **wedding date** finds the wedding date.
 7. **pink** finds the pink colours.
-8. **Avery** (any guest's first name) finds that guest on the guest list.
+8. **Invitations & RSVPs** opens the private dashboard. Add or find guests there. Each invitation gets one code. Saving an invitation takes effect immediately.
 9. **welcome** finds the welcome message on the home page.
 10. **footer** finds the footer text at the bottom of every page.
 

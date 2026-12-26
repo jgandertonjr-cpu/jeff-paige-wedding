@@ -11,20 +11,20 @@
     "cta"
   ],
   "hero": {
-    "label": "Keep the Celebration Going",
+    "label": "After the Reception",
     "title": "After Party",
-    "subtitle": "One more round in the Stone Barn, just steps from the reception."
+    "subtitle": "When the music wraps up, walk over with us for a drink and a few rounds of bar games."
   },
   "details": {
     "label": "The Details",
     "title": "Where & When",
-    "venue_name": "The Stone Barn at HollyHedge Estate",
+    "venue_name": "The Stone Barn",
     "address": "6987 Upper York Road, New Hope, PA 18938",
     "map_address": "HollyHedge Estate, 6987 Upper York Road, New Hope, PA 18938",
     "time": "Right after the reception",
     "time_note": "No driving needed",
     "dress_code": "Stay dressed up or change into something comfortable.",
-    "open_to": "All wedding guests",
+    "open_to": "All wedding guests are welcome.",
     "map_note": "HollyHedge Estate"
   },
   "expect": {
@@ -59,9 +59,11 @@
   },
   "labels": {
     "address": "Address",
-    "time": "Time",
+    "time": "When",
     "dress_code": "Dress Code",
     "open_to": "Open To",
-    "wedding_details": "Wedding Details"
-  }
+    "wedding_details": "Wedding Details",
+    "plan_ride": "Plan Your Ride"
+  },
+  "expanded": false
 }

@@ -97,7 +97,7 @@ What a failure at this stage means (the function log is under **Logs → Functio
 
 On GitHub: the repo → **Settings** → **General** → **Danger Zone** → **Change repository visibility** → **Make private**.
 
-Why: while the repo is public, the guest list file and every edit Paige makes (each is recorded in the open history) can be read by anyone. Making it private closes that. It won't hide the guest names completely, because the RSVP form needs them and they are served in the site's own code, so anyone who knows where to look can still read them there. Netlify keeps working; it reads the repo through its existing GitHub connection. The editor reads it with your token, which is unaffected.
+Earlier guest lists remain visible in public Git history. Making the repository private restricts access to that history, though copies may already exist. New invitations and codes are stored outside the repository. After changing visibility, check the GitHub connection in Netlify and the editor.
 
 ---
 
@@ -114,7 +114,7 @@ Why: while the repo is public, the guest list file and every edit Paige makes (e
 
 ## 5. The safety checks
 
-**What the editor can change:** it writes only the content files (`src/_data/*.json`, which include the guest list), new photos added to `src/images/`, and the colour lines of `DESIGN.md` (only when a theme colour changes, so the design notes stay true). It never writes templates, the stylesheet, scripts, the private apps or the search-engine files (`robots.txt`, `sitemap.xml`), or anything else. This is enforced by code with an allowlist, not by good behaviour. It cannot change how pages are styled; those requests come to you.
+**What the editor can change:** it writes only the content files (`src/_data/*.json`, excluding invitations), new photos added to `src/images/`, and the colour lines of `DESIGN.md` (only when a theme colour changes, so the design notes stay true). It never writes templates, the stylesheet, scripts, the private apps or the search-engine files (`robots.txt`, `sitemap.xml`), or anything else. This is enforced by code with an allowlist, not by good behaviour. It cannot change how pages are styled; those requests come to you.
 
 **Site check:** every build ends with `scripts/check-site.mjs`. It fails if a page is missing, a link or image is broken, a private page loses its `noindex`, or a protected file has changed. A failed check fails the preview; on `main`, Netlify keeps the previous version live.
 
@@ -150,7 +150,7 @@ When you no longer want it: delete `src/admin/forms/` and uninstall the provider
 | A deploy failed | Open the deploy log. The line after `site check` says what it found. The previous version stays live. |
 | Locked out | Wait 15 minutes. |
 | The RSVP dashboard asks to sign in | Sign in at `/admin/` first, then open the dashboard. |
-| The dashboard says "The RSVP list isn't connected yet" | `NETLIFY_RSVP_TOKEN` is missing, wrong or expired. In **Logs → Functions** the line with event `rsvp_setup` (missing) or `rsvp_error` with status `401` (rejected) says which. Create a new token (step c), update `NETLIFY_RSVP_TOKEN`, trigger a deploy. |
+| Older replies are missing | Check the Netlify Forms access token and dashboard warning. New replies use the private invitation store. |
 | The dashboard says "I can't load the responses right now" | Netlify did not answer. Wait a minute and reload; if it keeps happening, look for event `rsvp_error` in **Logs → Functions** (it shows the error name and status only). |
 
 ---
@@ -175,7 +175,7 @@ Editable content is in `src/_data/`, one JSON file per page or section. The edit
 | `faq.json` | FAQ questions and answers |
 | `gallery.json` | Gallery photos and the wedding-photos note |
 | `notfound.json` | The "Page Not Found" message |
-| `guests.json` | Guest list for the RSVP name lookup, with everyone on each invitation |
+| Private invitations | Managed in the signed-in dashboard, outside the public content files |
 
 Most page files also hold a `labels` block (the words on buttons and small labels). Home, Details, Travel, After Party and Wedding Party hold a `section_order` list, which is how Paige reorders sections.
 
@@ -185,9 +185,13 @@ Elsewhere: pages are built by [Eleventy](https://www.11ty.dev/) from `src/*.njk`
 
 ## 9. The RSVP dashboard
 
-**https://jeffandpaige.net/admin/rsvps/** shows live totals, meal counts, every response, and who hasn't replied yet. Sign in at `/admin/` first; the same password and sign-in cover the dashboard. It is also linked from the editor as **RSVP responses**.
+**https://jeffandpaige.net/admin/rsvps/** shows live totals, meal counts, every response, and who hasn't replied yet. Sign in at `/admin/` first; the same password and sign-in cover the dashboard. It is also linked from the editor as **Invitations & RSVPs**.
 
-**Connecting it:** the dashboard reads responses from Netlify using `NETLIFY_RSVP_TOKEN`, set up in step c. If it says the RSVP list isn't connected yet, the token is missing or has expired: make a new one and trigger a deploy. Guests' IP addresses and other Netlify metadata are never sent to the page.
+**Before opening RSVPs** sign in on the live site and select **Invitations & RSVPs**. When the list is empty, import the original JSON backup, review it and confirm once. The file must contain a guests list with a unique numeric id, a name and optional party members for each invitation. Leave an optional companion name blank. Keep the original backup outside version control.
+
+**Codes** are generated when invitations are saved. Copy or print them privately and include one per invitation. Anyone with a code can view the named people on that invitation and submit a replacement reply when RSVPs open. They cannot read previous responses. Changing the names or party issues a new code, and removing the invitation cancels it. Invitations with replies are locked.
+
+**Storage** uses a private Netlify Blobs document in the wedding-invitations store. Only the production site can use this dashboard. The /api/invitations function accepts codes only when RSVP is open. Dashboard edits require the editor sign-in. The older Forms archive uses NETLIFY_RSVP_TOKEN. If it is unavailable, check the warning before relying on totals.
 
 - **Filters** (top row): Everyone / Attending / Declined / Awaiting, meal, dietary group, and a search box (names, emails, notes, songs). Every number, chart, list and the table follow the filters. Clicking a bar or a segment in any chart filters by it; click it again to undo. **Clear filters** resets everything.
 - **Totals:** people attending, declined and awaiting, plus the response rate for the guest list.
@@ -204,16 +208,16 @@ Elsewhere: pages are built by [Eleventy](https://www.11ty.dev/) from `src/*.njk`
 - **Google Sheets:** in Google Sheets choose **File → Import → Upload** and pick the Excel file (or drag it into Google Drive and open it with Google Sheets).
 - **CSV:** the People sheet as a plain CSV.
 - **Refresh** loads new responses.
-- **Raw responses** are still in Netlify → **Forms** → **rsvp**. There, `guest_1_…`, `guest_2_…` are the people in each party in the order listed, and `party_size` is that response's head count.
+- **Older replies** remain in Netlify Forms. New replies appear in the dashboard and its downloads. Codes are excluded from the downloads.
 
 ---
 
 ## 10. Good to know
 
 - **Wedding date:** changing it updates the countdown, the home page, the Details and RSVP pages and the search-engine info. Sentences that mention the date are separate words and need changing by hand; searching `wedding date` is a good start.
-- **Only names on the guest list can RSVP.** Guests type and must choose their name; if a name can't be found the form asks them to email you. Add them to the guest list (spelled as on the invitation) and they can reply right after the next publish.
+- **Each person** must accept or decline separately. A named companion can attend if the first person declines. An unnamed guest who accepts needs a name.
 - **Opening RSVPs:** on the **RSVP** page Paige turns on **RSVPs are open** and sets the **Reply-by date**. Check the RSVP card text on the Home page and the RSVP page subtitle read right too.
-- **Guest-list privacy:** the guest list has always been part of the public site code (the RSVP form needs it), so anyone who knows where to look can read the names. See section 3.
+- **Privacy** Keep the guest list, codes, downloads and any backups out of Git. The old public history still exists. See section 3.
 - **Don't drag-and-drop deploy.** Netlify builds the site from GitHub. Dragging the `src` folder into Netlify would publish raw templates instead of the finished site.
 
 ---

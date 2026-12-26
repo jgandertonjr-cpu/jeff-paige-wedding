@@ -191,534 +191,270 @@ eleventyExcludeFromCollections: true
      6. LIGHTBOX GALLERY — open / close / prev / next / keyboard
      ============================================================= */
   function initLightbox() {
-    var lightbox  = qs('.lightbox');
-    var lightImg  = qs('.lightbox__img');
-    var closeBtn  = qs('.lightbox__close');
-    var prevBtn   = qs('.lightbox__prev');
-    var nextBtn   = qs('.lightbox__next');
-    var items     = qsa('.gallery-item[data-src]');
-    var current   = 0;
+    var note = qs('[data-wedding-photos-after]');
+    if (note && Date.now() > Date.parse(note.dataset.weddingPhotosAfter)) note.hidden = false;
 
-    if (!lightbox) return;
+    var items = qsa('a.gallery-item, a.photo-strip__frame');
+    if (!items.length) return;
 
-    /* "3 / 15" photo counter */
-    var countEl = document.createElement('div');
-    countEl.className = 'lightbox__count';
-    countEl.setAttribute('aria-hidden', 'true');
-    lightbox.appendChild(countEl);
+    function updateControls(index, prev, next, count) {
+      prev.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === items.length - 1));
+      count.textContent = (index + 1) + ' of ' + items.length;
+    }
 
-    function openLightbox(index) {
-      current = index;
-      var item = items[current];
+    /* Native horizontal scrolling works by touch and when tabbing through the photos. */
+    var strip = qs('.photo-strip');
+    var controls = qs('.photo-strip__controls');
+    if (strip && controls && items.length > 1) {
+      var back = qs('.photo-strip__prev', controls);
+      var forward = qs('.photo-strip__next', controls);
+      var counter = qs('.photo-strip__count', controls);
+      var slide = -1;
+      var step = function () { return items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left; };
+      var sync = function () {
+        var index = Math.round(strip.scrollLeft / step()) || 0;
+        index = Math.max(0, Math.min(index, items.length - 1));
+        if (index === slide) return;
+        slide = index;
+        updateControls(slide, back, forward, counter);
+      };
+      var move = function (index) {
+        if (!items[index]) return;
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        strip.scrollTo({ left: step() * index, behavior: calm ? 'auto' : 'smooth' });
+      };
+      back.addEventListener('click', function () { move(slide - 1); });
+      forward.addEventListener('click', function () { move(slide + 1); });
+      strip.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+      controls.hidden = false;
+    }
+
+    /* In older browsers the links still open the full-size photographs. */
+    var lightbox = document.createElement('dialog');
+    if (!lightbox.showModal) return;
+    lightbox.id = 'lightbox';
+    lightbox.className = 'lightbox';
+    lightbox.setAttribute('aria-label', 'Photo viewer');
+    lightbox.innerHTML =
+      '<button class="lightbox__prev" type="button" aria-label="Previous photo">' +
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>' +
+      '<button class="lightbox__close" type="button" aria-label="Close photo" autofocus>' +
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+      '<div class="lightbox__inner"><img class="lightbox__img" alt=""></div>' +
+      '<button class="lightbox__next" type="button" aria-label="Next photo">' +
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>' +
+      '<div class="lightbox__count" role="status" aria-atomic="true"><span></span><span class="sr-only"></span></div>';
+    document.body.appendChild(lightbox);
+
+    var img = qs('.lightbox__img', lightbox);
+    var prev = qs('.lightbox__prev', lightbox);
+    var next = qs('.lightbox__next', lightbox);
+    var count = qs('.lightbox__count span', lightbox);
+    var description = qs('.lightbox__count .sr-only', lightbox);
+    var current = 0;
+    var opener;
+    var start;
+
+    function show(index) {
+      var item = items[index];
       if (!item) return;
-      if (lightImg) {
-        lightImg.src = item.dataset.src;
-        lightImg.alt = item.dataset.alt || '';
-      }
-      countEl.textContent = (current + 1) + ' / ' + items.length;
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      updateNavButtons();
-      if (closeBtn) closeBtn.focus();
+      current = index;
+      img.src = item.href;
+      img.alt = qs('img', item).alt;
+      updateControls(index, prev, next, count);
+      description.textContent = '. ' + img.alt;
     }
 
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
-      if (lightImg) { lightImg.removeAttribute('src'); lightImg.alt = ''; }
-      var opener = items[current];
-      if (opener) opener.focus();
-    }
-
-    function showPrev() {
-      if (current > 0) openLightbox(current - 1);
-    }
-
-    function showNext() {
-      if (current < items.length - 1) openLightbox(current + 1);
-    }
-
-    function updateNavButtons() {
-      if (prevBtn) prevBtn.setAttribute('aria-disabled', current === 0 ? 'true' : 'false');
-      if (nextBtn) nextBtn.setAttribute('aria-disabled', current === items.length - 1 ? 'true' : 'false');
-    }
-
-    items.forEach(function (item, idx) {
-      item.setAttribute('tabindex', '0');
-      item.setAttribute('role', 'button');
-      item.setAttribute('aria-label', 'View larger: ' + (item.dataset.alt || 'photo ' + (idx + 1)));
-
-      item.addEventListener('click', function () { openLightbox(idx); });
-      item.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openLightbox(idx);
-        }
+    items.forEach(function (item, index) {
+      item.setAttribute('aria-haspopup', 'dialog');
+      item.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        opener = item;
+        show(index);
+        lightbox.classList.add('open');
+        lightbox.showModal();
+        document.body.style.overflow = 'hidden';
       });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-    if (prevBtn)  prevBtn.addEventListener('click', showPrev);
-    if (nextBtn)  nextBtn.addEventListener('click', showNext);
-
+    lightbox.addEventListener('close', function () {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      img.removeAttribute('src');
+      opener.focus({ preventScroll: true });
+    });
+    qs('.lightbox__close', lightbox).addEventListener('click', function () { lightbox.close(); });
     lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox) lightbox.close();
+    });
+    prev.addEventListener('click', function () { show(current - 1); });
+    next.addEventListener('click', function () { show(current + 1); });
+    lightbox.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
     });
 
-    document.addEventListener('keydown', function (e) {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape')      closeLightbox();
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); showPrev(); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); }
-      if (e.key === 'Tab') {
-        /* Trap focus inside the dialog while it's open */
-        var focusable = qsa('button:not([aria-disabled="true"])', lightbox);
-        if (!focusable.length) return;
-        var first = focusable[0];
-        var last  = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault(); last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault(); first.focus();
-        } else if (!lightbox.contains(document.activeElement)) {
-          e.preventDefault(); first.focus();
-        }
-      }
-    });
+    /* A single horizontal swipe changes photo. Leave pinch zoom to the browser. */
+    lightbox.addEventListener('touchstart', function (e) {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, { passive: true });
+    lightbox.addEventListener('touchcancel', function () { start = null; });
+    lightbox.addEventListener('touchend', function (e) {
+      if (!start || e.touches.length) return;
+      var dx = e.changedTouches[0].clientX - start.clientX;
+      var dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   /* =============================================================
      7. FAQ ACCORDION
      ============================================================= */
   function initAccordion() {
-    var items = qsa('.accordion__item');
-    if (!items.length) return;
-
+    var items = qsa('details.accordion__item');
     items.forEach(function (item) {
-      var trigger = qs('.accordion__trigger', item);
-      var body    = qs('.accordion__body', item);
-      if (!trigger || !body) return;
-
-      trigger.setAttribute('aria-expanded', 'false');
-      var answerId = 'acc-' + Math.random().toString(36).slice(2, 7);
-      body.id = answerId;
-      trigger.setAttribute('aria-controls', answerId);
-
-      trigger.addEventListener('click', function () {
-        var isOpen = item.classList.contains('open');
-
-        items.forEach(function (other) {
-          if (other !== item && other.classList.contains('open')) {
-            other.classList.remove('open');
-            qs('.accordion__trigger', other).setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        item.classList.toggle('open', !isOpen);
-        trigger.setAttribute('aria-expanded', String(!isOpen));
+      item.addEventListener('toggle', function () {
+        item.classList.toggle('open', item.open);
+        if (!item.open) return;
+        /* Keep one answer open in browsers without native details grouping. */
+        items.forEach(function (other) { if (other !== item) other.open = false; });
       });
     });
   }
 
-  /* =============================================================
-     8. RSVP FORM — fetch() submission for Netlify (no page reload)
-     ============================================================= */
+  /* RSVP — only the invitation matching the submitted code is returned. */
   function initRsvpForm() {
-    var form      = qs('form[name="rsvp"]');
-    var wrapper   = qs('#rsvp-form-wrapper');
-    var successEl = qs('#rsvp-success');
-    if (!form) return;
+    const form = qs('#invitation');
+    const code = qs('#invitation-code');
+    if (!form || !code) return;
+    const start = qs('#invitation-start');
+    const party = qs('#invitation-party');
+    const invitees = qs('#invitees');
+    const error = qs('#invitation-error');
+    const summary = qs('.reply-total', form);
+    let revision;
+    let busy = false;
 
-    function encode(data) {
-      return Object.keys(data)
-        .map(function (key) {
-          return encodeURIComponent(key) + '=' + encodeURIComponent(data[key]);
-        })
-        .join('&');
-    }
-
-    function showError(field, msg) {
-      field.classList.add('error');
-      field.setAttribute('aria-invalid', 'true');
-      var errEl = form.querySelector('[data-error-for="' + field.id + '"]');
-      if (errEl) { errEl.textContent = msg; errEl.classList.add('visible'); }
-    }
-
-    function clearError(field) {
-      field.classList.remove('error');
-      field.removeAttribute('aria-invalid');
-      var errEl = form.querySelector('[data-error-for="' + field.id + '"]');
-      if (errEl) { errEl.textContent = ''; errEl.classList.remove('visible'); }
-    }
-
-    function validateEmail(val) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
-    }
-
-    /* A required radio question. Questions that are switched off (a disabled
-       fieldset) don't count. The message goes in the question's form-group. */
-    function radioErrorEl(name) {
-      var first = qs('input[name="' + name + '"]', form);
-      var group = first && first.closest('.form-group');
-      return group ? qs('.form-error-msg', group) : null;
-    }
-    function requireRadio(name, msg) {
-      var radios = qsa('input[name="' + name + '"]', form).filter(function (r) { return !r.matches(':disabled'); });
-      var errEl = radioErrorEl(name);
-      if (!radios.length || radios.some(function (r) { return r.checked; })) {
-        if (errEl) { errEl.textContent = ''; errEl.classList.remove('visible'); }
-        return true;
-      }
-      if (errEl) { errEl.textContent = msg; errEl.classList.add('visible'); }
-      return false;
-    }
-    ['attending', 'afterparty'].forEach(function (name) {
-      qsa('input[name="' + name + '"]', form).forEach(function (r) {
-        r.addEventListener('change', function () {
-          var errEl = radioErrorEl(name);
-          if (errEl) { errEl.textContent = ''; errEl.classList.remove('visible'); }
-        });
+    function answers() {
+      return qsa('.invitee', form).map(row => {
+        const attending = qs('input:checked', row)?.value;
+        const options = qs('.invitee-options', row);
+        options.hidden = options.disabled = attending !== 'yes';
+        const answer = { attending };
+        if (!options.disabled) qsa('[data-key]', row).forEach(el => { answer[el.dataset.key] = el.value.trim(); });
+        return answer;
       });
-    });
-
-    qsa('.form-input, .form-select, .form-textarea', form).forEach(function (field) {
-      field.addEventListener('blur', function () {
-        if (field.required && !field.value.trim()) {
-          showError(field, 'This field is required.');
-        } else if (field.type === 'email' && field.value && !validateEmail(field.value)) {
-          showError(field, 'Please enter a valid email address.');
+    }
+    function update() {
+      const people = answers();
+      const yes = people.filter(p => p.attending === 'yes').length;
+      const no = people.filter(p => p.attending === 'no').length;
+      const pending = people.length - yes - no;
+      qs('#attending-extras').hidden = !yes;
+      summary.textContent = yes + ' attending · ' + no + ' declining' + (pending ? ' · ' + pending + ' unanswered' : '');
+    }
+    function showParty(result) {
+      revision = result.revision;
+      qs('#invitation-update').hidden = revision === 'new';
+      let optional = 0;
+      const multiple = result.names.filter(name => !name).length > 1;
+      result.names.forEach((name, i) => {
+        const row = qs('#invitee').content.cloneNode(true);
+        qs('legend', row).textContent = name || 'Optional guest' + (multiple ? ' ' + (++optional) : '');
+        if (name) qs('[data-plus]', row).remove();
+        qsa('input[type="radio"]', row).forEach(el => { el.name = 'response-' + i; });
+        invitees.append(row);
+      });
+      start.hidden = code.disabled = true;
+      party.hidden = false;
+      update();
+      (revision === 'new' ? invitees : qs('#invitation-update')).focus();
+    }
+    function reset() {
+      if (busy) return;
+      form.reset();
+      invitees.replaceChildren();
+      revision = null;
+      error.textContent = '';
+      start.hidden = code.disabled = false;
+      party.hidden = true;
+      qsa('input, textarea, select', party).forEach(el => { el.disabled = true; });
+      code.focus();
+    }
+    qs('#invitation-reset').addEventListener('click', reset);
+    invitees.addEventListener('change', update);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (busy) return;
+      const reply = !!revision;
+      const payload = { action: reply ? 'reply' : 'lookup', code: code.value };
+      if (reply) {
+        payload.people = answers();
+        payload.revision = revision;
+        qsa('[name]:not([type="radio"])', party).forEach(el => { payload[el.name] = el.value; });
+      }
+      error.textContent = '';
+      busy = true;
+      form.inert = true;
+      form.setAttribute('aria-busy', 'true');
+      try {
+        const res = await fetch('/api/invitations', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        form.inert = false;
+        if (!res.ok) {
+          error.textContent = result.error || 'Please try again or email us.';
+          error.focus();
+        } else if (!reply) {
+          qsa('input, textarea, select', party).forEach(el => { el.disabled = false; });
+          showParty(result);
         } else {
-          clearError(field);
+          const done = qs('#rsvp-success');
+          qs('.reply-total', done).textContent = summary.textContent;
+          form.hidden = true;
+          form.reset();
+          invitees.replaceChildren();
+          done.classList.add('visible');
+          done.focus();
         }
-      });
-      field.addEventListener('input', function () {
-        if (field.classList.contains('error')) {
-          if (field.required && field.value.trim()) clearError(field);
-          if (field.type === 'email' && validateEmail(field.value)) clearError(field);
-        }
-      });
+      } catch {
+        form.inert = false;
+        error.textContent = 'We couldn’t confirm that. Check your connection and try again, or email us.';
+        error.focus();
+      } finally {
+        busy = false;
+        form.inert = false;
+        form.removeAttribute('aria-busy');
+      }
     });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var valid = true;
-
-      /* Only names picked from the guest list can reply. */
-      var nameField = qs('#rsvp-name', form);
-      var guestIdField = qs('#rsvp-guest-id', form);
-      if (nameField && !(guestIdField && guestIdField.value)) {
-        /* The other questions aren't on screen yet, so they aren't checked. */
-        showError(nameField, 'Please choose your name from the guest list.');
-        nameField.focus();
-        return;
-      }
-
-      var emailField = qs('#rsvp-email', form);
-      if (emailField) {
-        if (!emailField.value.trim()) {
-          showError(emailField, 'Please enter your email address.');
-          valid = false;
-        } else if (!validateEmail(emailField.value)) {
-          showError(emailField, 'Please enter a valid email address.');
-          valid = false;
-        }
-      }
-
-      if (!requireRadio('attending', 'Please let us know if you can attend.')) valid = false;
-      if (!requireRadio('afterparty', 'Please let us know about the after party.')) valid = false;
-
-      if (!valid) {
-        var firstErr = qs('.form-input.error, .form-select.error, .form-textarea.error, .form-error-msg.visible', form);
-        if (firstErr) {
-          /* An unanswered question: put focus on its first choice, not on the message. */
-          var target = firstErr;
-          if (firstErr.classList.contains('form-error-msg')) {
-            var group = firstErr.closest('.form-group');
-            target = (group && qs('input:not(:disabled), select:not(:disabled)', group)) || firstErr;
-          }
-          firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          target.focus({ preventScroll: true });
-        }
-        return;
-      }
-
-      var submitBtn = qs('[type="submit"]', form);
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
-      var oldBanner = qs('#rsvp-submit-error', form);
-      if (oldBanner) oldBanner.textContent = '';
-
-      var data = Object.fromEntries(new FormData(form).entries());
-      /* Party slots left without a name (a guest-of-their-choice they're not
-         bringing) aren't part of the response. */
-      Object.keys(data).forEach(function (key) {
-        var m = key.match(/^guest_(\d+)_name$/);
-        if (m && !String(data[key]).trim()) {
-          ['name', 'attending', 'meal', 'afterparty'].forEach(function (f) { delete data['guest_' + m[1] + '_' + f]; });
-        }
-      });
-      var body = encode(data);
-
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error('Network response was not ok');
-          if (wrapper)   wrapper.style.display = 'none';
-          if (successEl) { successEl.classList.add('visible'); successEl.focus(); }
-        })
-        .catch(function () {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send My RSVP'; }
-          var errBanner = qs('#rsvp-submit-error', form);
-          if (!errBanner) {
-            errBanner = document.createElement('p');
-            errBanner.id = 'rsvp-submit-error';
-            errBanner.setAttribute('role', 'alert');
-            errBanner.style.cssText = 'color:var(--color-error);text-align:center;margin-top:var(--space-4);font-size:var(--fs-sm)';
-            form.appendChild(errBanner);
-          }
-          errBanner.textContent = 'Something went wrong. Please try again or email us directly.';
-        });
-    });
+    qsa('input, textarea, select', party).forEach(el => { el.disabled = true; });
+    qs('#reply-fallback').hidden = true;
+    form.hidden = false;
   }
 
-  /* =============================================================
-     9. RSVP GUEST-LIST LOOKUP — autocomplete + the guest's party
-        (plus-one, kids…): one block per person on the invitation
-     ============================================================= */
-  function initRsvpLookup() {
-    var nameInput   = qs('#rsvp-name');
-    if (!nameInput) return;
-
-    var listbox     = qs('#rsvp-name-listbox');
-    var statusBar   = qs('#rsvp-lookup-status');
-    var welcomeSpan = qs('#rsvp-lookup-welcome');
-    var resetBtn    = qs('#rsvp-lookup-reset');
-    var guestIdEl   = qs('#rsvp-guest-id');
-    var plusSection = qs('#rsvp-plus-section');
-    var plusTitle   = qs('#rsvp-plus-title');
-    var partySizeEl = qs('#rsvp-party-size');
-    var partyBlocks = qsa('[data-party-guest]');
-    var detailsEl   = qs('#rsvp-details');
-    var noMatchEl   = qs('#rsvp-lookup-nomatch');
-    var hintEl      = qs('#rsvp-name-hint');
-    var apGroup     = qs('#rsvp-afterparty-group');
-    var apFieldset  = qs('#rsvp-afterparty');
-    var songGroup   = qs('#rsvp-wedding-song-group');
-    var songInput   = qs('#rsvp-wedding-song');
-    var form        = nameInput.form;
-    var partyCount  = 0;
-
-    var guests       = window.WEDDING_GUESTS || [];
-    var activeIndex  = -1;
-    var lastResults  = [];
-
-    /* Suggestions start at this many characters, so the guest list can't be
-       browsed by typing a letter or two. */
-    var MIN_CHARS    = 5;
-
-    function norm(s) { return s.toLowerCase().trim().replace(/\s+/g, ' '); }
-
-    function search(q) {
-      var nq = norm(q);
-      if (nq.length < MIN_CHARS) return [];
-      var results = guests.filter(function (g) { return norm(g.name).includes(nq); });
-      results.sort(function (a, b) {
-        return (norm(a.name).startsWith(nq) ? 0 : 1) - (norm(b.name).startsWith(nq) ? 0 : 1);
+  function initAddressCopy() {
+    qsa('[data-copy-address]').forEach(button => {
+      const label = button.textContent;
+      button.setAttribute('aria-live', 'polite');
+      let timer;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyAddress);
+          button.textContent = {{ site.labels.copied | jsonScript | safe }};
+          clearTimeout(timer);
+          timer = setTimeout(() => { button.textContent = label; }, 2200);
+        } catch {
+          window.prompt(label, button.dataset.copyAddress);
+        }
       });
-      return results.slice(0, 6);
-    }
-
-    function setActive(items, idx) {
-      activeIndex = idx;
-      items.forEach(function (li, i) {
-        var on = i === activeIndex;
-        li.classList.toggle('guest-suggestion--active', on);
-        li.setAttribute('aria-selected', String(on));
-      });
-      nameInput.setAttribute('aria-activedescendant',
-        activeIndex >= 0 ? ('rsvp-sug-' + activeIndex) : '');
-    }
-
-    function renderSuggestions(results) {
-      lastResults = results;
-      activeIndex = -1;
-      if (!listbox) return;
-      listbox.innerHTML = '';
-      if (!results.length) {
-        listbox.hidden = true;
-        nameInput.setAttribute('aria-expanded', 'false');
-        return;
-      }
-      results.forEach(function (guest, i) {
-        var li = document.createElement('li');
-        li.id = 'rsvp-sug-' + i;
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', 'false');
-        li.className = 'guest-suggestion';
-        li.textContent = guest.name;
-        li.addEventListener('mousedown', function (e) {
-          e.preventDefault();
-          confirmGuest(guest);
-        });
-        listbox.appendChild(li);
-      });
-      listbox.hidden = false;
-      nameInput.setAttribute('aria-expanded', 'true');
-    }
-
-    function confirmGuest(guest) {
-      nameInput.value    = guest.name;
-      nameInput.readOnly = true;
-      nameInput.classList.add('guest-confirmed');
-      if (guestIdEl)   guestIdEl.value = guest.id;
-      if (listbox)     { listbox.hidden = true; listbox.innerHTML = ''; }
-      nameInput.setAttribute('aria-expanded', 'false');
-      if (noMatchEl)   noMatchEl.hidden = true;
-      if (hintEl)      hintEl.hidden = true;
-      if (detailsEl)   detailsEl.hidden = false;
-      var nameErr = form && form.querySelector('[data-error-for="rsvp-name"]');
-      nameInput.classList.remove('error');
-      if (nameErr) { nameErr.textContent = ''; nameErr.classList.remove('visible'); }
-
-      var party = (guest.party || []).slice(0, partyBlocks.length);
-      partyCount = party.length;
-      if (welcomeSpan) welcomeSpan.textContent =
-        partyCount === 0 ? 'Found! Your invitation is for 1 guest.' :
-        partyCount === 1 ? 'Found! Your invitation includes a plus-one.' :
-        'Found! Your invitation is for ' + (partyCount + 1) + ' guests.';
-      if (statusBar)   statusBar.hidden = false;
-      if (plusTitle)   plusTitle.textContent = partyCount > 1 ? 'Your Party' : 'Plus-One Details';
-
-      partyBlocks.forEach(function (block, i) {
-        var nameEl = qs('input', block);
-        if (!nameEl) return;
-        nameEl.value = i < partyCount ? party[i] : '';
-        nameEl.placeholder = (i < partyCount && !party[i])
-          ? "Guest's name, or leave blank"
-          : "Guest's full name";
-      });
-      updateParty();
-    }
-
-    /* Show one block per person on the invitation. Blocks that aren't shown
-       (or the whole party, if the guest declines) are disabled so they're
-       left out of the submission. */
-    function updateParty() {
-      var declined = !!(form && qs('input[name="attending"][value="no"]:checked', form));
-      var accepted = !!(form && qs('input[name="attending"][value="yes"]:checked', form));
-      var showParty = partyCount > 0 && !declined;
-      if (plusSection) plusSection.hidden = !showParty;
-      partyBlocks.forEach(function (block, i) {
-        var on = showParty && i < partyCount;
-        block.hidden = !on;
-        block.disabled = !on;
-      });
-      /* The after-party and wedding-song questions are for people who are coming. */
-      if (apGroup)    apGroup.hidden = !accepted;
-      if (apFieldset) apFieldset.disabled = !accepted;
-      if (songGroup)  songGroup.hidden = !accepted;
-      if (songInput)  songInput.disabled = !accepted;
-      updatePartyAfterParty();
-      updatePartySize();
-    }
-
-    function updatePartyAfterParty() {
-      partyBlocks.forEach(function (block) {
-        var att = qs('select[name$="_attending"]', block);
-        var wrap = qs('[data-party-afterparty]', block);
-        var sel = wrap && qs('select', wrap);
-        if (!wrap || !sel) return;
-        var coming = !block.disabled && att && att.value === 'yes';
-        wrap.hidden = !coming;
-        sel.disabled = !coming;
-      });
-    }
-
-    /* Head count for this response: the guest (if attending) plus everyone
-       in their party with a name who is marked "Will attend". */
-    function updatePartySize() {
-      if (!partySizeEl || !form) return;
-      var accepted = !!qs('input[name="attending"][value="yes"]:checked', form);
-      if (!accepted) { partySizeEl.value = qs('input[name="attending"]:checked', form) ? '0' : ''; return; }
-      var n = 1;
-      partyBlocks.forEach(function (block) {
-        var att = qs('select[name$="_attending"]', block);
-        var nm  = qs('input', block);
-        if (!block.disabled && att && att.value === 'yes' && nm && nm.value.trim()) n++;
-      });
-      partySizeEl.value = String(n);
-    }
-
-    function resetLookup() {
-      nameInput.value    = '';
-      nameInput.readOnly = false;
-      nameInput.classList.remove('guest-confirmed');
-      if (guestIdEl)   guestIdEl.value = '';
-      if (statusBar)   statusBar.hidden = true;
-      if (detailsEl)   detailsEl.hidden = true;
-      if (hintEl)      hintEl.hidden = false;
-      partyCount = 0;
-      partyBlocks.forEach(function (block) {
-        qsa('input', block).forEach(function (el) { el.value = ''; });
-        qsa('select', block).forEach(function (el) { el.selectedIndex = 0; });
-      });
-      updateParty();
-      nameInput.focus();
-    }
-
-    nameInput.addEventListener('input', function () {
-      if (nameInput.readOnly) return;
-      var results = search(nameInput.value);
-      renderSuggestions(results);
-      if (noMatchEl) noMatchEl.hidden = !(norm(nameInput.value).length >= MIN_CHARS && !results.length);
     });
-
-    nameInput.addEventListener('keydown', function (e) {
-      if (!listbox || listbox.hidden) return;
-      var items = qsa('li', listbox);
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setActive(items, Math.min(activeIndex + 1, items.length - 1));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setActive(items, Math.max(activeIndex - 1, -1));
-      } else if (e.key === 'Enter' && (activeIndex >= 0 || lastResults.length === 1)) {
-        /* Enter takes the highlighted name, or the only name on offer. */
-        e.preventDefault();
-        var chosen = lastResults[activeIndex >= 0 ? activeIndex : 0];
-        if (chosen) confirmGuest(chosen);
-      } else if (e.key === 'Escape') {
-        listbox.hidden = true;
-        listbox.innerHTML = '';
-        nameInput.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    nameInput.addEventListener('blur', function () {
-      setTimeout(function () {
-        if (!listbox) return;
-        listbox.hidden = true;
-        listbox.innerHTML = '';
-        nameInput.setAttribute('aria-expanded', 'false');
-      }, 160);
-    });
-
-    if (resetBtn) resetBtn.addEventListener('click', resetLookup);
-
-    if (form) {
-      qsa('input[name="attending"]', form).forEach(function (r) {
-        r.addEventListener('change', updateParty);
-      });
-      partyBlocks.forEach(function (block) {
-        var att = qs('select[name$="_attending"]', block);
-        if (att) att.addEventListener('change', function () { updatePartyAfterParty(); updatePartySize(); });
-        var nm = qs('input', block);
-        if (nm) nm.addEventListener('input', updatePartySize);
-      });
-    }
-    updateParty();
   }
 
   /* =============================================================
@@ -757,7 +493,7 @@ eleventyExcludeFromCollections: true
     var bar = qs('[data-essentials-bar]');
     if (!bar) return;
     /* Not on the RSVP page: it would sit over the form's own buttons */
-    if (qs('form[name="rsvp"]')) { bar.hidden = true; return; }
+    if (qs('#invitation')) { bar.hidden = true; return; }
 
     /* On Home the bar replaces the old invitation links. On other pages
        it appears after the title band. The footer has its own links. */
@@ -849,8 +585,14 @@ eleventyExcludeFromCollections: true
         if (!menu.open) return;
         menus.forEach(function (other) { if (other !== menu) other.open = false; });
       });
+      menu.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+      });
       qsa('a', menu).forEach(function (a) {
-        a.addEventListener('click', function () { menu.open = false; });
+        a.addEventListener('click', function () {
+          menu.open = false;
+          qs('summary', menu).focus({ preventScroll: true });
+        });
       });
     });
 
@@ -911,7 +653,7 @@ eleventyExcludeFromCollections: true
     initLightbox();
     initAccordion();
     initRsvpForm();
-    initRsvpLookup();
+    initAddressCopy();
     initActiveNav();
     initAddToCalendar();
     initMaps();

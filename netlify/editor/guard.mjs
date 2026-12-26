@@ -13,6 +13,7 @@ export function classifyPath(p) {
   if (p.split("/").some((s) => s === "" || s === "." || s === "..")) return null;
 
   if (p === "DESIGN.md") return "design";
+  if (p === "src/_data/guests.json") return null;
   if (CONTENT.test(p)) return "content";
   if (IMAGE.test(p)) return "image";
   return null;

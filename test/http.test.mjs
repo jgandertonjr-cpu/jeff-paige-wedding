@@ -614,11 +614,13 @@ test("rsvp: the guest list comes with the responses, and only to someone signed 
   assert.ok(!JSON.stringify(logs).includes("secret detail"));
 });
 
-test("rsvp: the bundled guest list is the site's guest list file", async () => {
-  const fs = await import("node:fs");
-  const { bundledGuests } = await import("../netlify/functions/rsvp-responses.mjs");
-  const onDisk = JSON.parse(fs.readFileSync(new URL("../src/_data/guests.json", import.meta.url), "utf8")).guests;
-  assert.deepEqual(await bundledGuests(), onDisk);
+test("rsvp: invitations are absent from content, scripts and the public editor", async () => {
+  const { existsSync } = await import("node:fs");
+  const { default: schema } = await import("../netlify/editor/schema.gen.mjs");
+  for (const file of ["src/_data/guests.json", "src/js/guests.js.njk"]) {
+    assert.equal(existsSync(new URL("../" + file, import.meta.url)), false);
+  }
+  assert.equal(schema.files.guests, undefined);
 });
 
 test("rsvp: the dashboard page itself is built without the guest list", async () => {

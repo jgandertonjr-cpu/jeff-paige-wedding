@@ -3399,163 +3399,12 @@ main { overflow-x: clip; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
-/* =============================================================
-   RSVP GUEST LOOKUP
-   ============================================================= */
-.name-lookup-wrap {
-  position: relative;
-}
-
-.guest-suggestions {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
-  z-index: 100;
-  list-style: none;
-  padding: var(--space-2) 0;
-  max-height: 240px;
-  overflow-y: auto;
-}
-
-.guest-suggestion {
-  padding: var(--space-3) var(--space-4);
-  cursor: pointer;
-  font-size: var(--fs-base);
-  color: var(--color-text);
-  transition: background-color var(--transition-fast);
-}
-
-.guest-suggestion:hover,
-.guest-suggestion--active {
-  background-color: var(--color-accent-tertiary);
-}
-
-.rsvp-lookup-status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid rgba(var(--color-gold-rgb), 0.35);
-  border-radius: var(--radius-sm);
-}
-
-.rsvp-lookup-welcome {
-  flex: 1;
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
-}
-
 /* Links that stand on a line of their own are at least 44px tall (DESIGN.md).
    Links inside a sentence keep the line's height. */
 .detail-list__value > p > a:only-child {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-
-.rsvp-lookup-reset {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-xs);
-  color: var(--color-accent-dark);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  white-space: nowrap;
-  padding: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: var(--font-body);
-}
-
-.rsvp-lookup-reset:hover { color: var(--color-text); }
-
-.form-input.guest-confirmed {
-  background-color: var(--color-surface);
-  cursor: default;
-}
-
-/* Everything after the name field, shown once a guest-list name is chosen */
-.rsvp-details {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.rsvp-afterparty-where {
-  margin-top: var(--space-1);
-}
-
-/* A self-contained question set apart from the rest of the form
-   (the married guests' wedding song) */
-.rsvp-panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  background: var(--color-white);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-card);
-}
-.rsvp-panel .section-label { margin: 0; text-indent: 0; }
-.rsvp-panel__title {
-  font-family: var(--font-display);
-  font-weight: var(--fw-medium);
-  font-size: var(--fs-xl);
-  line-height: 1.2;
-  color: var(--color-text);
-  margin: var(--space-2) 0;
-}
-
-.rsvp-plus-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-6);
-}
-
-.rsvp-plus-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-main .rsvp-plus-header .section-ornament {
-  display: block;
-  margin: 0;
-  width: auto;
-  height: 1px;
-  flex: 1;
-  background: var(--color-hairline);
-  -webkit-mask: none;
-          mask: none;
-}
-.rsvp-plus-header .section-label    { margin: 0; white-space: nowrap; }
-
-/* One block per person in the guest's party (plus-one, kids…) */
-.rsvp-party-guest {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  min-width: 0;
-}
-.rsvp-party-guest + .rsvp-party-guest {
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-6);
-}
-.rsvp-party-guest__title {
-  float: left;            /* lets the legend sit inside the flex column */
-  width: 100%;
-  padding: 0;
-  color: var(--color-accent-dark);
 }
 
 .fieldset-reset { border: none; padding: 0; margin: 0; }
@@ -3588,3 +3437,198 @@ main .rsvp-plus-header .section-ornament {
   [data-enter] .hero__location,
   [data-enter] .hero__actions { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* Short page titles leave room for the invitation or first chapter. */
+.page-hero--short .page-hero__title:last-child { margin-bottom: 0; }
+@media (min-width: 700px) and (min-height: 521px) {
+  .page-hero--short {
+    padding-top: calc(var(--safe-area-top) + var(--header-height) + 2.5rem);
+    padding-bottom: 2.375rem;
+  }
+}
+
+.story-chapters { padding-block: clamp(3rem, 5vw, 3.25rem); }
+.timeline__content blockquote { margin: 1.25rem 0; }
+.timeline__content blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.3vw, 2.375rem);
+  font-weight: var(--fw-medium);
+  color: var(--color-accent-dark);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+@media (max-width: 560px) {
+  .story-chapters .timeline__item { padding-left: var(--space-3); }
+}
+@media (min-width: 900px) {
+  .timeline__item:first-child { align-items: center; }
+  .timeline__item:first-child .timeline__img--landscape img { aspect-ratio: 1.26; }
+}
+
+.registry--single, .afterparty-note, .travel-walk { padding-block: clamp(2rem, 4vw, 3.25rem); }
+.registry--single .registry-photo { max-width: 800px; aspect-ratio: 1.52; }
+.registry--single .registry-card {
+  max-width: 650px;
+  padding: clamp(1.625rem, 3vw, 2.125rem) clamp(1.25rem, 4vw, 3rem);
+}
+.registry--single .registry-photo + .registry-card { margin-top: -1.75rem; }
+.registry--single .registry-card__heading { font-size: clamp(1.8125rem, 3vw, 2.25rem); }
+.registry--single .registry-card__lead { max-width: 540px; }
+.registry--single .registry-option__cta { margin-top: 1.5rem; padding-inline: 1.25rem; }
+@media (min-width: 900px) {
+  .registry--single .registry-photo { aspect-ratio: 2.8; }
+  .registry--single .registry-photo img:not([class]) { object-position: center 42%; }
+  .registry--single .registry-photo + .registry-card { margin-top: -3.5rem; }
+}
+@media (max-width: 899px) {
+  .registry--single .registry-photo { max-width: 650px; }
+}
+
+html:not(.js) .travel-actions [data-copy-address] { display: none; }
+.travel-venue {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5625rem, 2.5vw, 1.8125rem);
+  line-height: var(--lh-snug);
+}
+.travel-address { margin: .5rem auto 0; line-height: var(--lh-normal); text-wrap: balance; }
+.travel-actions, .afterparty-note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 1rem;
+}
+.travel-actions .btn, .afterparty-note__actions .btn { padding-inline: 1.125rem; }
+.travel-layout {
+  --plan-space: clamp(1.75rem, 4vw, 2.875rem);
+  --plan-gap: clamp(2rem, 3vw, 2.375rem);
+}
+.travel-walk p { max-width: 560px; margin-inline: auto; }
+#tips-heading { scroll-margin-top: calc(var(--header-total-height) + 2.5rem); }
+@media (max-width: 560px) {
+  .travel-address { max-width: 260px; }
+  .travel-actions .btn { flex: 1 0 auto; width: auto; padding-inline: .85em; }
+}
+
+.afterparty-note .container { max-width: calc(560px + 2 * var(--gutter)); }
+.afterparty-note p { max-width: 500px; margin-inline: auto; line-height: 1.65; }
+.afterparty-note .detail-list { margin-top: clamp(1.75rem, 3vw, 2.25rem); padding-top: 1.25rem; }
+.afterparty-note__actions { margin-top: 1.75rem; }
+
+/* A native disclosure keeps each answer available without scripts or a height limit. */
+.accordion__trigger { list-style: none; }
+.accordion__trigger::-webkit-details-marker { display: none; }
+.accordion__item[open] .accordion__icon { transform: rotate(135deg); }
+.accordion__item[open] .accordion__body {
+  max-height: none;
+  overflow: visible;
+  visibility: visible;
+  transition: none;
+}
+.accordion__answer, .accordion__trigger, main a[href^="mailto:"] { overflow-wrap: anywhere; }
+.accordion__trigger { scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+
+/* Let the menu take space in button rows so it cannot cover the contact link. */
+.flex:has(> .add-cal[open]) { align-items: flex-start; }
+.flex > .add-cal { max-width: 100%; }
+.flex > .add-cal .add-cal__menu {
+  position: static;
+  transform: none;
+  contain: inline-size;
+  margin-top: var(--space-2);
+  min-width: 0;
+  width: 100%;
+}
+.add-cal__menu a, .add-cal__toggle { overflow-wrap: anywhere; }
+
+/* A complete photo in the center of each phone, with nearby navigation. */
+.photo-strip__frame { display: block; cursor: zoom-in; }
+.photo-strip__frame:focus-visible { outline-offset: -4px; }
+.photo-strip__controls { display: none; }
+@media (max-width: 699px) {
+  .photo-strip {
+    max-width: 26rem;
+    margin-inline: auto;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+  .photo-strip .photo-strip__item {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .photo-strip__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+  .photo-strip__controls button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .photo-strip__controls button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+  .photo-strip__count { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+  html:not(.js) .photo-strip { display: grid; overflow: visible; }
+}
+
+/* Native modal behavior, with a clear counter even over bright photos. */
+dialog.lightbox:not([open]) { display: none; }
+dialog.lightbox {
+  margin: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  touch-action: pan-y pinch-zoom;
+}
+dialog.lightbox::backdrop { background: transparent; }
+.lightbox button { min-width: 48px; min-height: 48px; }
+.lightbox__count, .lightbox__prev, .lightbox__next { background: rgba(var(--color-dark-rgb), 0.65); }
+.lightbox__count { padding: 0.25em 0.75em; border-radius: var(--radius-sm); }
+.lightbox button[aria-disabled="true"] { pointer-events: auto; cursor: default; }
+
+/* If scripts fail, keep the essential links in view and hide inert controls. */
+html:not(.js) .hamburger,
+html:not(.js) .countdown,
+html:not(.js) .countdown-band,
+html:not(.js) button[aria-controls="venue-map"] { display: none; }
+html:not(.js) .essentials-bar { transform: none; pointer-events: auto; }
+.essentials-bar { grid-template-columns: repeat(auto-fit, minmax(min(4.8rem, 50%), 1fr)); }
+.essentials-bar .essentials__link { overflow-wrap: anywhere; }
+
+.menu-fallback { display: none; }
+@media (max-width: 1059px) {
+  html:not(.js) .menu-fallback { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.invitation { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.invitation .measure { max-width: 45ch; margin-inline: auto; text-wrap: pretty; }
+.invitation .section-title { text-wrap: balance; }
+.invitation .fine-print a { display: inline-flex; align-items: center; min-height: 44px; }
+#invitation-party, #attending-extras, .invitee-options, #invitees {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+#invitation-start { gap: var(--space-4); }
+#invitation-code { text-transform: uppercase; }
+#invitation[aria-busy="true"] { opacity: 0.65; }
+#invitation-error:empty { display: none; }
+#invitation-error { color: var(--color-error); }
+.invitee { padding: var(--space-4); border: 1px solid var(--color-border); min-width: 0; }
+.invitee legend, .reply-total {
+  font: var(--fw-medium) var(--fs-xl)/1.3 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.invitee .radio-label { min-height: 44px; }
+.invitee-options { margin-top: var(--space-4); }
+.invitation .form-group { min-width: 0; }

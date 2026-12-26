@@ -20,15 +20,23 @@ headerDark: true
 {%- set amazonReady = amazon.url and ("YOUR-REGISTRY-ID" not in amazon.url) -%}
 {%- set showRegistry = amazonReady and not registry.coming_soon.enabled -%}
 {%- set showFund = showRegistry and fund.enabled -%}
+{%- set singleRegistry = showRegistry and not showFund -%}
+{%- set amazonButton %}
+    <a href="{{ amazon.url }}" class="btn btn--primary registry-option__cta" target="_blank" rel="noopener noreferrer">
+      {{ amazon.button_text }}<span class="sr-only"> {{ site.labels.opens_in_new_tab }}</span>
+    </a>
+{%- endset %}
     <!-- ── PAGE HERO ── -->
-    <section class="page-hero" aria-label="Page header">
+    <section class="page-hero page-hero--short" aria-label="Page header">
       <span class="section-label">{{ registry.hero.label }}</span>
       <h1 class="page-hero__title">{{ registry.hero.title }}</h1>
+      {%- if registry.hero.subtitle %}
       <p class="page-hero__subtitle">{{ registry.hero.subtitle }}</p>
+      {%- endif %}
     </section>
 
     <!-- ── PHOTO + REGISTRY CARD ── -->
-    <section class="section registry" aria-labelledby="registry-intro">
+    <section class="section registry{% if singleRegistry %} registry--single{% endif %}" aria-labelledby="registry-intro">
       <div class="container">
         {%- if registry.photo %}
         {%- set size = registry.photo | imgSize %}
@@ -39,23 +47,22 @@ headerDark: true
 
         <div class="registry-card{% if showFund %} registry-card--wide{% endif %}{% if not registry.photo %} registry-card--flat{% endif %}">
           <div class="registry-card__intro">
-            <span class="section-label">{{ registry.intro.label }}</span>
+            {%- if not singleRegistry %}<span class="section-label">{{ registry.intro.label }}</span>{% endif %}
             <h2 id="registry-intro" class="registry-card__heading">{{ registry.intro.title }}</h2>
-            <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
-            <p class="registry-card__lead">{{ registry.intro.text }}</p>
+            {%- if not singleRegistry %}<div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>{% endif %}
+            <p class="registry-card__lead">{{ registry.intro.text }}{% if singleRegistry and registry.shipping_note.enabled %} {{ registry.shipping_note.text }}{% endif %}</p>
           </div>
 
-          {%- if showRegistry %}
-          <div class="registry-options{% if showFund %} registry-options--pair{% endif %}">
+          {%- if singleRegistry %}
+          {{ amazonButton | safe }}
+          {%- elif showFund %}
+          <div class="registry-options registry-options--pair">
             <div class="registry-option">
               <h3 class="registry-option__title">{{ amazon.title }}</h3>
               <p class="registry-option__text">{{ amazon.text }}</p>
-              <a href="{{ amazon.url }}" class="btn btn--primary registry-option__cta" target="_blank" rel="noopener noreferrer">
-                {{ amazon.button_text }}<span class="sr-only"> {{ site.labels.opens_in_new_tab }}</span>
-              </a>
+              {{ amazonButton | safe }}
             </div>
 
-            {%- if showFund %}
             <div class="registry-option">
               <h3 class="registry-option__title">{{ fund.title }}</h3>
               <p class="registry-option__text">{{ fund.text }}</p>
@@ -75,7 +82,6 @@ headerDark: true
               </a>
               {%- endif %}
             </div>
-            {%- endif %}
           </div>
           {%- else %}
           <div class="registry-options">
@@ -87,7 +93,7 @@ headerDark: true
           </div>
           {%- endif %}
         </div>
-        {%- if registry.shipping_note.enabled %}
+        {%- if registry.shipping_note.enabled and not singleRegistry %}
 
         <p class="registry-shipping">
           {{ icon("house", 16, true) }}

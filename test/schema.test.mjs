@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const KEYS = [
   "site", "theme", "nav", "home", "story", "details", "party", "rsvp",
-  "registry", "travel", "afterparty", "faq", "gallery", "notfound", "guests",
+  "registry", "travel", "afterparty", "faq", "gallery", "notfound",
 ];
 
 function field(fields, name) {

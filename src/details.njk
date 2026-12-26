@@ -25,7 +25,7 @@ headerDark: true
           {%- endfor %}
         </div>
         <div class="day-actions">
-          <a href="{{ fullAddress | mapsSearchUrl }}" target="_blank" rel="noopener" class="btn btn--primary">{{ site.labels.get_directions }}</a>
+          <a href="{{ fullAddress | mapsDirectionsUrl }}" target="_blank" rel="noopener" class="btn btn--primary">{{ site.labels.get_directions }}</a>
           <button type="button" class="btn btn--outline" aria-controls="venue-map">{{ site.labels.show_map }}</button>
         </div>
         <div hidden id="venue-map" class="map-embed" data-map-src="{{ fullAddress | mapsEmbedUrl }}" data-map-title="Map of {{ v.name }}, {{ v.city }}, {{ v.state }}"></div>

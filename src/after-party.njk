@@ -109,13 +109,42 @@ headerDark: true
 {%- endmacro %}
 {%- block main %}
     <!-- ── PAGE HERO ── -->
-    <section class="page-hero" aria-label="Page header">
+    <section class="page-hero page-hero--short" aria-label="Page header">
       <span class="section-label">{{ afterparty.hero.label }}</span>
       <h1 class="page-hero__title">{{ afterparty.hero.title }}</h1>
+      {%- if afterparty.expanded and afterparty.hero.subtitle %}
       <p class="page-hero__subtitle">{{ afterparty.hero.subtitle }}</p>
+      {%- endif %}
     </section>
 
-    {%- for s in afterparty.section_order | sectionOrder(["details", "expect", "cta"], "afterparty") %}
+    {%- set sections = afterparty.section_order | sectionOrder(["details", "expect", "cta"], "afterparty") %}
+    {%- if not afterparty.expanded %}
+    {%- set d = afterparty.details %}
+    <section class="section afterparty-note" aria-labelledby="afterparty-details-heading">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label">{{ site.venue.name }}</span>
+          <h2 id="afterparty-details-heading" class="section-title">{{ d.venue_name }}</h2>
+          <p>{{ afterparty.hero.subtitle }} {{ d.open_to }}</p>
+        </div>
+        <dl class="detail-block detail-list">
+          <div class="detail-list__item">
+            <dt class="detail-list__label">{{ afterparty.labels.time }}</dt>
+            <dd class="detail-list__value">{{ d.time }}</dd>
+          </div>
+          <div class="detail-list__item">
+            <dt class="detail-list__label">{{ afterparty.labels.dress_code }}</dt>
+            <dd class="detail-list__value">{{ d.dress_code }}</dd>
+          </div>
+        </dl>
+        <div class="afterparty-note__actions">
+          <a href="details.html" class="btn btn--primary">{{ afterparty.labels.wedding_details }}</a>
+          <a href="travel.html{% if travel.tips.list.length %}#tips-heading{% endif %}" class="btn btn--outline">{{ afterparty.labels.plan_ride }}</a>
+        </div>
+      </div>
+    </section>
+    {%- else %}
+    {%- for s in sections %}
     {%- if s.name == "details" %}
     {{ details(s.alt) }}
     {%- elif s.name == "expect" %}
@@ -124,4 +153,5 @@ headerDark: true
     {{ cta(s.alt) }}
     {%- endif %}
     {%- endfor %}
+    {%- endif %}
 {% endblock %}

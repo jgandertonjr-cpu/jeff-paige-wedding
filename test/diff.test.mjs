@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import schema from "../netlify/editor/schema.gen.mjs";
+import schema from "./nested-list.mjs";
 import { diffContent, summarize, invertChanges } from "../netlify/editor/diff.mjs";
 import { applyOps } from "../netlify/editor/ops.mjs";
 import { isDeepStrictEqual } from "node:util";
@@ -205,11 +205,11 @@ test("invert: a moved-only change is skipped once the list changed again", () =>
 });
 
 test("summary names the parent item for nested list changes", () => {
-  const before = { guests: { guests: [{ id: "2", name: "Avery Mullen", party: [{ name: "Colton Ellis" }] }] } };
+  const before = { guests: { guests: [{ id: "2", name: "Sample Person", party: [{ name: "Sample Companion" }] }] } };
   const after = structuredClone(before);
   after.guests.guests[0].party.push({ name: "Plus One" });
   const [line] = summarize(diffContent(before, after), schema);
-  assert.match(line, /Avery Mullen/);
+  assert.match(line, /Sample Person/);
   assert.match(line, /added “Plus One”/);
 });
 

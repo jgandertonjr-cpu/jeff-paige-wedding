@@ -79,20 +79,26 @@ headerDark: true
     </section>
 {%- endmacro %}
 {%- macro tips() %}
-{%- set v = site.venue %}
     <section class="detail-block reveal" aria-labelledby="tips-heading">
       <h2 id="tips-heading" class="detail-block__heading">{{ travel.tips.list[0].title if travel.tips.list.length == 1 else travel.tips.title }}</h2>
       {%- for tip in travel.tips.list %}
         {%- if travel.tips.list.length > 1 %}<h3 class="mt-6">{{ tip.title }}</h3>{% endif %}
         <p>{{ tip.text }}</p>
       {%- endfor %}
-      <a class="btn btn--primary mt-6" href="{{ (v.name + ', ' + v.street + ', ' + v.city + ', ' + v.state + ' ' + v.zip) | mapsSearchUrl }}" target="_blank" rel="noopener">{{ site.labels.get_directions }}</a>
     </section>
 {%- endmacro %}
 {%- block main %}
-    <section class="page-hero page-hero--compact" aria-label="Page header">
-      <span class="section-label">{{ travel.hero.label }}</span>
+    {%- set v = site.venue %}
+    {%- set address = v.street + ', ' + v.city + ', ' + v.state + ' ' + v.zip %}
+    <section class="page-hero page-hero--compact page-hero--short" aria-label="Page header">
+      <span class="section-label">{{ site.wedding_date | dateFormat('weekdayLong') }}</span>
       <h1 class="page-hero__title">{{ travel.hero.title }}</h1>
+      <p class="travel-venue">{{ v.name }}</p>
+      <p class="travel-address">{{ address }}</p>
+      <div class="travel-actions">
+        <a class="btn btn--primary" href="{{ (v.name + ', ' + address) | mapsDirectionsUrl }}" target="_blank" rel="noopener noreferrer">{{ travel.labels.directions }}<span class="sr-only"> {{ site.labels.opens_in_new_tab }}</span></a>
+        <button type="button" class="btn btn--outline" data-copy-address="{{ address }}">{{ site.labels.copy_address }}</button>
+      </div>
     </section>
     <div class="container travel-layout">
       {%- for s in travel.section_order | sectionOrder(["room_block", "nearby", "airports", "tips"], "travel") %}
@@ -107,4 +113,12 @@ headerDark: true
       {%- endif %}
       {%- endfor %}
     </div>
+    {%- if travel.walk and travel.walk.text %}
+    <section class="section section--alt travel-walk text-center" aria-labelledby="walk-heading">
+      <div class="container container--narrow">
+        <h2 id="walk-heading" class="section-title">{{ travel.walk.title }}</h2>
+        <p>{{ travel.walk.text }}</p>
+      </div>
+    </section>
+    {%- endif %}
 {% endblock %}

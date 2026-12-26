@@ -12,10 +12,9 @@ eleventyExcludeFromCollections: true
   <meta name="color-scheme" content="light">
   <title>RSVP Responses | {{ c.partner1_first }} &amp; {{ c.partner2_first }}</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    @font-face { font-family: Jost; font-weight: 300 500; font-display: swap; src: url(/fonts/jost-latin.woff2) format('woff2'); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 400; font-display: swap; src: url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2'); }
     /* Colors and type from DESIGN.md. Chart colors validated with the dataviz
        palette checker: --series-1 / --series-2 pass lightness, chroma, colorblind
        and normal-vision separation; --series-2 is light on white, so every value
@@ -76,7 +75,7 @@ eleventyExcludeFromCollections: true
     .meter span { display: block; height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
 
     /* Cards & layout */
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; margin-bottom: 16px; }
     .card { background: var(--white); border: 1px solid var(--hairline); border-radius: 12px; padding: 20px; margin-bottom: 16px; min-width: 0; }
     .grid2 .card { margin-bottom: 0; }
     .card-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
@@ -146,7 +145,35 @@ eleventyExcludeFromCollections: true
     .tip strong { display: block; font-size: 16px; font-weight: 500; }
     .is-loading #dashboard { opacity: 0.55; transition: opacity 0.2s; }
     [hidden] { display: none !important; }
+    /* Private invitation list */
+    #invitations summary { cursor: pointer; font-weight: 500; }
+    #invitations summary span { margin-left: 8px; font-weight: 400; }
+    #invitations .actions, #invite-form .actions { gap: 8px 16px; }
+    #invitations input, #invite-form input { min-width: 0; max-width: 100%; background: var(--white); color: inherit; font: 400 16px var(--body); border: 1px solid var(--sage-gray); padding: 8px 10px; border-radius: 8px; }
+    #inv-search { flex: 1 1 200px; }
+    #inv-list { padding: 0; margin: 0; list-style: none; max-height: 55vh; overflow: auto; }
+    #inv-list li { border-top: 1px solid var(--hairline); padding: 10px 4px; }
+    #inv-list .invite-names { flex: 1 1 220px; overflow-wrap: anywhere; }
+    #inv-list code { font-size: 16px; user-select: all; }
+    #inv-list .linkish, #invite-form .linkish { min-height: 44px; }
+    #invite-dialog { color: inherit; width: min(480px, 94%); max-height: 90vh; border: 1px solid var(--hairline); border-radius: 12px; padding: 24px; overflow-wrap: anywhere; }
+    #invite-dialog::backdrop { background: var(--deep-evergreen); opacity: .55; }
+    #invite-form label { display: block; font-weight: 400; margin-top: 12px; }
+    #invite-form input { flex: 1; width: 100%; }
+    #invite-form .companion { display: flex; gap: 10px; }
+    #invite-form p { margin: 12px 0; }
+    #inv-review { max-height: 30vh; overflow: auto; }
+    #print-codes { display: none; }
+    @media print {
+      #invitations, #invite-dialog { display: none; }
+      body.printing-codes > :not(#print-codes) { display: none; }
+      body.printing-codes #print-codes { display: block; columns: 2; }
+      #print-codes section { break-inside: avoid; text-align: center; padding: 16pt; border: 1px dashed var(--sage-gray); overflow-wrap: anywhere; }
+      #print-codes code { display: block; font-size: 16pt; }
+    }
     @media (max-width: 640px) {
+      .seg { flex-wrap: wrap; border-radius: 16px; }
+      .filters select { max-width: 100%; }
       .stat .num { font-size: 32px; }
       .filters { position: static; }
       .filters input[type=search] { max-width: none; width: 100%; }
@@ -191,6 +218,34 @@ eleventyExcludeFromCollections: true
     </div>
 
     <div id="dashboard" hidden>
+      <details id="invitations" class="card" hidden>
+        <summary>Manage invitations <span class="small" id="inv-count"></span></summary>
+        <p class="small">This private guest list is available only on the live site. Each invitation has one code for everyone listed. Share it only with that party. Once someone replies, the invitation is locked.</p>
+        <div class="actions">
+          <button type="button" class="btn" id="inv-add">Add invitation</button>
+          <button type="button" class="btn btn--ghost" id="inv-print">Print codes</button>
+          <input id="inv-search" type="search" autocomplete="off" aria-label="Search invitations" placeholder="Find a guest or companion">
+        </div>
+        <div id="inv-import" hidden>
+          <p><label for="inv-file">Or import your existing guests.json to start the list</label></p>
+          <input id="inv-file" type="file" accept=".json,application/json" aria-describedby="inv-help">
+          <p class="small" id="inv-help">You can review the names before saving. Import is available only while the list is empty.</p>
+        </div>
+        <p id="inv-message" role="status" class="small"></p>
+        <ul id="inv-list" aria-label="Private invitations"></ul>
+        <dialog id="invite-dialog" aria-labelledby="inv-title">
+          <form id="invite-form" autocomplete="off">
+            <h2 id="inv-title"></h2>
+            <p id="inv-description" class="small"></p>
+            <div id="inv-fields"></div>
+            <p id="inv-error" role="alert"></p>
+            <div class="actions">
+              <button class="btn" type="submit" id="inv-save">Save invitation</button>
+              <button class="btn btn--ghost" id="inv-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+      </details>
       <div class="filters" role="search" aria-label="Filter responses">
         <div class="seg" role="group" aria-label="Status" id="f-status">
           <button type="button" data-status="" aria-pressed="true">Everyone</button>
@@ -283,6 +338,7 @@ eleventyExcludeFromCollections: true
     </div>
   </main>
 
+  <div id="print-codes"></div>
   <div class="tip" id="tip" role="status" hidden></div>
 
   <script>
@@ -295,6 +351,7 @@ eleventyExcludeFromCollections: true
       xlsxIntegrity: "sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA=="
     };
   </script>
+  <script src="/admin/invitations.js"></script>
   <script>
 {% raw %}
   (function () {
@@ -384,30 +441,47 @@ eleventyExcludeFromCollections: true
     }
 
     function show(which) { ['signin', 'error', 'dashboard'].forEach(function (id) { $(id).hidden = id !== which; }); }
-    function showError(title, text) { $('error-title').textContent = title; $('error-text').textContent = text; $('meta').textContent = ''; show('error'); }
+    var updateInvitations = window.setupInvitations({ $: $, el: el, load: load, signOut: signOut });
+    function clearPrivateData() {
+      clearTimeout(searchTimer);
+      clearTimeout(resizeTimer);
+      updateInvitations(null, []);
+      GUESTS = [];
+      model = view = payload = null;
+      $('xlsx').disabled = $('csv').disabled = true;
+      $('f-search').value = state.q = '';
+      ['rows', 'tip', 'waiting', 'songs', 'wsongs', 'diet', 'meals', 'afterparty', 'active-filters', 'print-codes'].forEach(function (id) { $(id).textContent = ''; });
+      tipHide();
+    }
+    function signOut() {
+      clearPrivateData();
+      $('meta').textContent = '';
+      show('signin');
+    }
+    function showError(title, text) { clearPrivateData(); $('error-title').textContent = title; $('error-text').textContent = text; $('meta').textContent = ''; show('error'); }
 
     function load() {
+      if ($('refresh').disabled) return;
       $('refresh').disabled = true;
+      $('invitations').inert = true;
       document.body.classList.add('is-loading');
       if (!model) $('meta').textContent = 'Loading…';
-      fetch(API, { cache: 'no-store' })
+      return fetch(API, { cache: 'no-store' })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (body) { return { res: res, body: body }; }); })
         .then(function (r) {
-          if (r.res.status === 401) {
-            $('meta').textContent = '';
-            show('signin');
-            return;
-          }
+          if (r.res.status === 401) return signOut();
           if (!r.res.ok) { showError(r.body.setup ? 'Almost there' : 'Couldn’t load responses', r.body.error || ('The server answered ' + r.res.status + '.')); return; }
+          if (!Array.isArray(r.body.submissions)) return showError('Couldn’t read the replies', 'Try refreshing the dashboard.');
           payload = r.body;
           GUESTS = r.body.guests || [];
           model = buildModel(r.body.submissions || []);
+          updateInvitations(payload, model.invitations);
           fillFilterOptions();
           show('dashboard');
           render();
         })
         .catch(function () { showError('Couldn’t load responses', 'Check your connection and try again.'); })
-        .then(function () { $('refresh').disabled = false; document.body.classList.remove('is-loading'); });
+        .then(function () { $('invitations').inert = false; $('refresh').disabled = false; document.body.classList.remove('is-loading'); });
     }
 
     /* ── Model: invitations (each guest-list entry, plus unlisted replies)
@@ -415,25 +489,32 @@ eleventyExcludeFromCollections: true
     function partyFrom(d) {
       var party = [];
       for (var i = 1; i <= 50; i++) {
-        var hasName = ('guest_' + i + '_name') in d, hasAtt = ('guest_' + i + '_attending') in d;
-        if (!hasName && !hasAtt) { if (i > 1) break; else continue; }
-        var name = String(d['guest_' + i + '_name'] || '').trim();
-        if (name) party.push({ name: name, attending: d['guest_' + i + '_attending'] !== 'no', meal: d['guest_' + i + '_meal'] || '', afterparty: d['guest_' + i + '_afterparty'] || '' });
+        var prefix = 'guest_' + i + '_';
+        var name = String(d[prefix + 'name'] || '').trim();
+        var answer = norm(d[prefix + 'attending']);
+        // Empty optional slots on older forms were omitted from the reply.
+        if (!name && !(d.reply_version === '2' && answer)) continue;
+        party.push({ name: name || 'Guest of their choice', attending: answer !== 'no', meal: d[prefix + 'meal'] || '', afterparty: d[prefix + 'afterparty'] || '' });
       }
       if (!party.length && d.guest_name && String(d.guest_name).trim()) party.push({ name: String(d.guest_name).trim(), attending: true, meal: d.guest_meal || '' });
       return party;
     }
 
     function buildModel(submissions) {
-      var byId = {}, byName = {};
-      GUESTS.forEach(function (g) { byId[String(g.id)] = g; byName[norm(g.name)] = g; });
+      var byId = Object.create(null), byName = Object.create(null);
+      GUESTS.forEach(function (g) {
+        byId[String(g.id)] = g;
+        var key = norm(g.name);
+        byName[key] = key in byName ? null : g;
+      });
       var replies = {};
       submissions.slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); }).forEach(function (s) {
         var d = s.data || {};
-        var guest = byId[String(d.guest_id || '')] || byName[norm(d.name)] || null;
-        var key = guest ? 'g:' + guest.id : 'u:' + (norm(d.email) || norm(d.name) || s.id);
+        var id = String(d.guest_id == null ? '' : d.guest_id).trim();
+        var guest = id ? byId[id] : byName[norm(d.name)];
+        var key = guest ? 'g:' + guest.id : id ? 'id:' + id : 'u:' + (norm(d.email) || norm(d.name) || s.id);
         var prev = replies[key];
-        replies[key] = { key: key, guest: guest, d: d, received: s.created_at, first: prev ? prev.first : s.created_at, updates: prev ? prev.updates + 1 : 0 };
+        replies[key] = { key: key, d: d, received: s.created_at, first: prev ? prev.first : s.created_at, updates: prev ? prev.updates + 1 : 0 };
       });
       var invitations = [];
       GUESTS.forEach(function (g) { invitations.push(makeInvitation(g, replies['g:' + g.id])); delete replies['g:' + g.id]; });
@@ -445,19 +526,20 @@ eleventyExcludeFromCollections: true
 
     function makeInvitation(guest, reply) {
       var d = reply ? reply.d : {};
-      var status = !reply ? 'awaiting' : (String(d.attending || '').toLowerCase() === 'yes' ? 'attending' : 'declined');
+      var status = !reply ? 'awaiting' : (norm(d.attending || d.attendance) === 'yes' ? 'attending' : 'declined');
       var name = reply ? String(d.name || (guest && guest.name) || '(no name)') : guest.name;
       var inv = {
-        id: guest ? 'g:' + guest.id : reply.key, guest: guest, onList: !!guest, name: name, status: status,
+        id: guest ? 'g:' + guest.id : reply.key, onList: !!guest, name: name, status: status,
         email: String(d.email || ''), meal: status === 'attending' ? (d.meal || '') : '',
         afterparty: status === 'attending' ? (d.afterparty || '') : '',
         diet: dietInfo(d.dietary_restrictions), song: String(d.song_request || '').trim(),
-        weddingSong: status === 'attending' ? String(d.wedding_song || '').trim() : '',
+        weddingSong: String(d.wedding_song || '').trim(), note: String(d.note || '').trim(),
         received: reply ? reply.received : '', first: reply ? reply.first : '', updates: reply ? reply.updates : 0,
         party: [], people: []
       };
       inv.people.push({ inv: inv, name: name, role: 'Guest', status: status, meal: inv.meal, afterparty: inv.afterparty });
-      if (status === 'attending') {
+      // V2 guests reply independently, even if the primary guest declines.
+      if (status === 'attending' || d.reply_version === '2') {
         partyFrom(d).forEach(function (p) {
           var person = { inv: inv, name: p.name, role: 'Party', status: p.attending ? 'attending' : 'declined', meal: p.attending ? p.meal : '', afterparty: p.attending ? p.afterparty : '' };
           inv.party.push(person); inv.people.push(person);
@@ -470,6 +552,10 @@ eleventyExcludeFromCollections: true
         });
       }
       inv.headcount = inv.people.filter(function (p) { return p.status === 'attending'; }).length;
+      // The invitation reflects the whole party. The first person retains their own answer.
+      inv.mixed = inv.headcount > 0 && inv.headcount < inv.people.length;
+      if (inv.headcount) inv.status = 'attending';
+      else inv.weddingSong = '';
       return inv;
     }
 
@@ -482,7 +568,7 @@ eleventyExcludeFromCollections: true
       if (!opts.ignoreAp && state.ap && (p.status !== 'attending' || (p.afterparty || '__none') !== state.ap)) return false;
       if (state.q) {
         var inv = p.inv;
-        var hay = [inv.name, inv.email, inv.diet.text, inv.song, inv.weddingSong, mealLabel(p.meal)].concat(inv.people.map(function (x) { return x.name; })).join(' ');
+        var hay = [inv.name, inv.email, inv.note, inv.diet.text, inv.song, inv.weddingSong, mealLabel(p.meal)].concat(inv.people.map(function (x) { return x.name; })).join(' ');
         if (norm(hay).indexOf(state.q) < 0) return false;
       }
       return true;
@@ -504,14 +590,14 @@ eleventyExcludeFromCollections: true
       var onListAnswered = onListInvs.filter(function (i) { return i.status !== 'awaiting'; });
       var unlisted = s.invitations.filter(function (i) { return !i.onList; }).length;
 
-      $('s-attending').textContent = count(s.people, 'attending');
-      $('s-attending-sub').textContent = plural(s.invitations.filter(function (i) { return i.status === 'attending'; }).length, 'invitation', 'invitations') + ' accepted';
+      var attendingPeople = s.people.filter(function (p) { return p.status === 'attending'; });
+      $('s-attending').textContent = attendingPeople.length;
+      $('s-attending-sub').textContent = plural(new Set(attendingPeople.map(function (p) { return p.inv; })).size, 'invitation', 'invitations') + ' accepted';
       $('s-declined').textContent = count(s.people, 'declined');
       $('s-declined-sub').textContent = 'people not coming';
       $('s-awaiting').textContent = count(s.people, 'awaiting');
       $('s-awaiting-sub').textContent = plural(s.invitations.filter(function (i) { return i.status === 'awaiting'; }).length, 'invitation', 'invitations');
       var rate = pct(onListAnswered.length, onListInvs.length);
-      var attendingPeople = s.people.filter(function (p) { return p.status === 'attending'; });
       var apYes = attendingPeople.filter(function (p) { return p.afterparty === 'yes'; }).length;
       var apMaybe = attendingPeople.filter(function (p) { return p.afterparty === 'maybe'; }).length;
       $('s-ap').textContent = apYes;
@@ -543,7 +629,8 @@ eleventyExcludeFromCollections: true
 
       var subs = (payload.submissions || []).length;
       $('meta').textContent = plural(subs, 'submission', 'submissions') + ' · updated ' + fmtDate(payload.fetchedAt) +
-        (payload.guestsMissing ? ' · The guest list could not be loaded, so replies are not matched to invitations.' : '');
+        (payload.guestsMissing ? ' · The guest list could not be loaded, so replies are not matched to invitations.' : '') +
+        (payload.historyUnavailable ? ' · Older Netlify Forms replies are unavailable. Totals may be incomplete.' : '');
       $('xlsx').disabled = $('csv').disabled = !s.people.length;
     }
 
@@ -589,7 +676,7 @@ eleventyExcludeFromCollections: true
 
     function renderMeals() {
       var people = slice({ ignoreMeal: true }).people.filter(function (p) { return p.status === 'attending'; });
-      var counts = {};
+      var counts = Object.create(null);
       people.forEach(function (p) { var k = p.meal || '__none'; counts[k] = (counts[k] || 0) + 1; });
       var keys = MEALS.map(function (m) { return m.value; });
       Object.keys(counts).forEach(function (k) { if (k !== '__none' && keys.indexOf(k) < 0) keys.push(k); });
@@ -603,7 +690,7 @@ eleventyExcludeFromCollections: true
 
     function renderAfterParty() {
       var people = slice({ ignoreAp: true }).people.filter(function (p) { return p.status === 'attending'; });
-      var counts = {};
+      var counts = Object.create(null);
       people.forEach(function (p) { var k = p.afterparty || '__none'; counts[k] = (counts[k] || 0) + 1; });
       var keys = ['yes', 'maybe', 'no'];
       Object.keys(counts).forEach(function (k) { if (k !== '__none' && keys.indexOf(k) < 0) keys.push(k); });
@@ -629,11 +716,11 @@ eleventyExcludeFromCollections: true
     }
 
     function songGroups(invs) {
-      var groups = {};
+      var groups = Object.create(null);
       invs.forEach(function (i) {
         if (!i.song) return;
         var k = songKey(i.song);
-        if (!groups[k]) groups[k] = { key: k, names: [], spellings: {} };
+        if (!groups[k]) groups[k] = { key: k, names: [], spellings: Object.create(null) };
         groups[k].names.push(i.name);
         groups[k].spellings[i.song] = (groups[k].spellings[i.song] || 0) + 1;
       });
@@ -668,14 +755,17 @@ eleventyExcludeFromCollections: true
       if (list.length > 12) $('songs').appendChild(el('li', { className: 'small', style: 'padding:8px 4px 0', text: '+ ' + (list.length - 12) + ' more in the Excel download (Songs sheet)' }));
     }
 
+    function attendingNames(i) {
+      return i.people.filter(function (p) { return p.status === 'attending'; }).map(function (p) { return p.name; }).join(' & ');
+    }
+
     function renderWeddingSongs(invs) {
       var list = invs.filter(function (i) { return i.weddingSong; });
       var box = $('wsongs'); box.textContent = '';
       $('wsongs-count').textContent = list.length ? plural(list.length, 'song', 'songs') : '';
       if (!list.length) { box.appendChild(el('li', { className: 'empty', text: 'No wedding songs in these replies yet.' })); return; }
       list.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (i) {
-        var coming = i.party.filter(function (p) { return p.status === 'attending'; }).map(function (p) { return p.name; });
-        box.appendChild(el('li', {}, [el('span', { className: 'name', text: i.weddingSong }), el('div', { className: 'small', text: [i.name].concat(coming).join(' & ') })]));
+        box.appendChild(el('li', {}, [el('span', { className: 'name', text: i.weddingSong }), el('div', { className: 'small', text: attendingNames(i) })]));
       });
     }
 
@@ -686,7 +776,7 @@ eleventyExcludeFromCollections: true
       $('waiting-count').textContent = waiting.length ? plural(waiting.length, 'invitation', 'invitations') + ' · ' + plural(people, 'person', 'people') : '';
       if (!waiting.length) {
         var anyWaiting = model.invitations.some(function (i) { return i.status === 'awaiting'; });
-        w.appendChild(el('li', { className: 'empty', text: anyWaiting ? 'No one matching these filters is waiting.' : 'Everyone on the guest list has replied. 🎉' }));
+        w.appendChild(el('li', { className: 'empty', text: !GUESTS.length ? 'Add invitations above to track outstanding replies.' : anyWaiting ? 'No one matching these filters is waiting.' : 'Everyone on the guest list has replied. 🎉' }));
       }
       waiting.forEach(function (i) {
         w.appendChild(el('li', {}, [el('span', { className: 'name', text: i.name }), i.party.length ? el('div', { className: 'small', text: '+ ' + i.party.map(function (p) { return p.name; }).join(', ') }) : null]));
@@ -710,24 +800,26 @@ eleventyExcludeFromCollections: true
       rows.forEach(function (i) {
         var st = STATUS[i.status];
         var notes = [];
+        if (i.note) notes.push(el('div', {}, [el('span', { className: 'label', text: 'Note ' }), i.note]));
         if (i.diet.text) notes.push(el('div', {}, [el('span', { className: 'label', text: 'Diet ' }), i.diet.text, i.diet.allergy ? el('span', { className: 'flag', text: 'allergy' }) : null]));
         if (i.song) notes.push(el('div', {}, [el('span', { className: 'label', text: 'Song ' }), i.song]));
         if (i.weddingSong) notes.push(el('div', {}, [el('span', { className: 'label', text: 'Wedding song ' }), i.weddingSong]));
         body.appendChild(el('tr', {}, [
           el('td', {}, [
             el('div', { className: 'name', text: i.name }),
-            i.email ? el('div', { className: 'small' }, [el('a', { href: 'mailto:' + i.email, text: i.email })]) : null,
+            i.email ? el('div', { className: 'small' }, [el('a', { href: 'mailto:' + encodeURIComponent(i.email).replace('%40', '@'), text: i.email })]) : null,
             !i.onList ? el('div', {}, [el('span', { className: 'pill pill--warn', text: 'Not on guest list' })]) : null,
             i.updates ? el('div', { className: 'small', text: 'Updated ' + plural(i.updates, 'time', 'times') }) : null
           ]),
-          el('td', {}, [el('span', { className: 'pill' }, [el('span', { className: 'key', style: 'background:' + st.color }), st.label]),
-            el('div', { className: 'small', text: i.status === 'attending' ? plural(i.headcount, 'person', 'people') : plural(i.people.length, 'person', 'people') }),
-            i.status === 'attending' ? el('div', { className: 'small', text: 'After party: ' + apLabel(i.afterparty) }) : null]),
+          el('td', {}, [el('span', { className: 'pill' }, [el('span', { className: 'key', style: 'background:' + st.color }), i.mixed ? 'Split reply' : st.label]),
+            i.mixed ? el('div', { className: 'small', text: i.name + ' · ' + STATUS[i.people[0].status].label }) : null,
+            el('div', { className: 'small', text: i.status === 'attending' ? i.headcount + ' of ' + i.people.length + ' attending' : plural(i.people.length, 'person', 'people') }),
+            i.people[0].status === 'attending' ? el('div', { className: 'small', text: 'After party: ' + apLabel(i.afterparty) }) : null]),
           el('td', {}, [i.party.length ? el('ul', { className: 'party' }, i.party.map(function (p) {
             var cls = p.status === 'declined' ? 'no' : (p.status === 'awaiting' ? 'wait' : '');
             return el('li', { className: cls, text: p.name + (p.status === 'attending' && p.meal ? ' — ' + mealLabel(p.meal) : '') + (p.status === 'attending' ? ' · After party: ' + apLabel(p.afterparty) : '') + (p.status === 'declined' && i.status === 'attending' ? ' (not coming)' : '') });
           })) : el('span', { className: 'small', text: '—' })]),
-          el('td', { text: i.status === 'attending' ? (mealLabel(i.meal) || 'Not chosen') : '—' }),
+          el('td', { text: i.people[0].status === 'attending' ? (mealLabel(i.meal) || 'Not chosen') : '—' }),
           el('td', {}, notes.length ? notes : [el('span', { className: 'small', text: '—' })]),
           el('td', { className: 'small tabular', text: i.received ? fmtDate(i.received) : '—' })
         ]));
@@ -877,28 +969,32 @@ eleventyExcludeFromCollections: true
       return parts.length ? parts.join('; ') : '';
     }
     function peopleRows(people) {
+      var seen = new Set();
       return people.map(function (p) {
         var i = p.inv;
+        var first = !seen.has(i);
+        seen.add(i);
         return {
           'Invitation': i.name, 'Person': p.name, 'Role': p.role === 'Guest' ? 'Invited guest' : 'Party member',
           'Status': STATUS[p.status].label, 'Meal': p.status === 'attending' ? (mealLabel(p.meal) || 'Not chosen') : '',
           'After party': p.status === 'attending' ? apLabel(p.afterparty) : '',
           'Dietary needs (whole invitation)': i.diet.text, 'Allergy mentioned': i.diet.allergy ? 'Yes' : '',
-          'Email': i.email, 'Song request': p.role === 'Guest' ? i.song : '', 'Wedding song': p.role === 'Guest' ? i.weddingSong : '', 'Replied': i.received ? new Date(i.received) : '',
-          'On guest list': i.onList ? 'Yes' : 'No'
+          'Email': i.email, 'Song request': first ? i.song : '', 'Wedding song': first ? i.weddingSong : '', 'Replied': i.received ? new Date(i.received) : '',
+          'On guest list': i.onList ? 'Yes' : 'No', 'Note (whole invitation)': first ? i.note : ''
         };
       });
     }
     function invitationRows(invs) {
       return invs.map(function (i) {
         return {
-          'Invitation': i.name, 'Status': STATUS[i.status].label, 'People on invitation': i.people.length, 'Attending': i.headcount,
+          'Invitation': i.name, 'Status': i.mixed ? 'Split reply' : STATUS[i.status].label, 'People on invitation': i.people.length, 'Attending': i.headcount,
           'Party': i.party.map(function (p) { return p.name + (p.status === 'attending' ? (p.meal ? ' (' + mealLabel(p.meal) + ')' : '') : (p.status === 'declined' && i.status === 'attending' ? ' (not coming)' : '')); }).join('; '),
-          'Meal': i.status === 'attending' ? (mealLabel(i.meal) || 'Not chosen') : '',
+          'Meal': i.people[0].status === 'attending' ? (mealLabel(i.meal) || 'Not chosen') : '',
           'After party (joining)': i.people.filter(function (p) { return p.status === 'attending' && p.afterparty === 'yes'; }).length,
           'Email': i.email, 'Dietary needs': i.diet.text,
           'Dietary groups': i.diet.text ? i.diet.groups.map(dietLabel).join(', ') : '', 'Allergy mentioned': i.diet.allergy ? 'Yes' : '',
-          'Song request': i.song, 'Wedding song': i.weddingSong, 'Replied': i.received ? new Date(i.received) : '', 'Times updated': i.updates || '', 'On guest list': i.onList ? 'Yes' : 'No'
+          'Song request': i.song, 'Wedding song': i.weddingSong, 'Replied': i.received ? new Date(i.received) : '', 'Times updated': i.updates || '', 'On guest list': i.onList ? 'Yes' : 'No',
+          'Invited guest reply': STATUS[i.people[0].status].label, 'Note': i.note
         };
       });
     }
@@ -910,12 +1006,12 @@ eleventyExcludeFromCollections: true
         ['Awaiting reply', count(s.people, 'awaiting')], ['Everyone in this view', s.people.length], [],
         ['Meals (people attending)', 'People']
       ];
-      var mealCounts = {};
+      var mealCounts = Object.create(null);
       s.people.forEach(function (p) { if (p.status === 'attending') { var k = mealLabel(p.meal) || 'Not chosen yet'; mealCounts[k] = (mealCounts[k] || 0) + 1; } });
       MEALS.forEach(function (m) { aoa.push([m.label, mealCounts[m.label] || 0]); delete mealCounts[m.label]; });
       Object.keys(mealCounts).forEach(function (k) { aoa.push([k, mealCounts[k]]); });
       aoa.push([], ['After party (people attending)', 'People']);
-      var apCounts = {};
+      var apCounts = Object.create(null);
       s.people.forEach(function (p) { if (p.status === 'attending') { var k = p.afterparty || '__none'; apCounts[k] = (apCounts[k] || 0) + 1; } });
       ['yes', 'maybe', 'no', '__none'].forEach(function (k) { aoa.push([apLabel(k), apCounts[k] || 0]); delete apCounts[k]; });
       Object.keys(apCounts).forEach(function (k) { aoa.push([apLabel(k), apCounts[k]]); });
@@ -960,8 +1056,8 @@ eleventyExcludeFromCollections: true
       sum['!cols'] = [{ wch: 38 }, { wch: 22 }];
       if (sum.B2) sum.B2.z = 'mmm d, yyyy h:mm AM/PM';
       XLSX.utils.book_append_sheet(wb, sum, 'Summary');
-      XLSX.utils.book_append_sheet(wb, sheetFrom(XLSX, peopleRows(s.people), [24, 24, 14, 12, 18, 14, 36, 10, 28, 28, 28, 20, 12], ['Person']), 'People');
-      XLSX.utils.book_append_sheet(wb, sheetFrom(XLSX, invitationRows(s.invitations), [24, 12, 10, 10, 44, 18, 12, 28, 36, 24, 10, 28, 28, 20, 8, 12], ['Invitation']), 'Invitations');
+      XLSX.utils.book_append_sheet(wb, sheetFrom(XLSX, peopleRows(s.people), [24, 24, 14, 12, 18, 14, 36, 10, 28, 28, 28, 20, 12, 40], ['Person']), 'People');
+      XLSX.utils.book_append_sheet(wb, sheetFrom(XLSX, invitationRows(s.invitations), [24, 12, 10, 10, 44, 18, 12, 28, 36, 24, 10, 28, 28, 20, 8, 12, 22, 40], ['Invitation']), 'Invitations');
       var waiting = s.invitations.filter(function (i) { return i.status === 'awaiting'; }).map(function (i) { return { 'Invitation': i.name, 'People': i.people.map(function (p) { return p.name; }).join(', '), 'Count': i.people.length }; });
       XLSX.utils.book_append_sheet(wb, sheetFrom(XLSX, waiting, [26, 60, 8], ['Invitation', 'People', 'Count']), 'Not replied');
       var diet = s.invitations.filter(function (i) { return i.diet.text; }).map(function (i) { return { 'Invitation': i.name, 'Dietary needs': i.diet.text, 'Groups': i.diet.groups.map(dietLabel).join(', '), 'Allergy mentioned': i.diet.allergy ? 'Yes' : '', 'Attending': i.headcount }; });
@@ -969,7 +1065,7 @@ eleventyExcludeFromCollections: true
       var songs = songGroups(s.invitations).map(function (g) { return { 'Song': g.label, 'Requests': g.names.length, 'Requested by': g.names.join(', ') }; });
       XLSX.utils.book_append_sheet(wb, sheetFrom(XLSX, songs, [40, 10, 60], ['Song', 'Requests', 'Requested by']), 'Songs');
       var wsongs = s.invitations.filter(function (i) { return i.weddingSong; }).map(function (i) {
-        return { 'Wedding song': i.weddingSong, 'Couple': [i.name].concat(i.party.filter(function (p) { return p.status === 'attending'; }).map(function (p) { return p.name; })).join(' & ') };
+        return { 'Wedding song': i.weddingSong, 'Couple': attendingNames(i) };
       });
       XLSX.utils.book_append_sheet(wb, sheetFrom(XLSX, wsongs, [44, 44], ['Wedding song', 'Couple']), 'Wedding songs');
       return wb;
@@ -981,7 +1077,7 @@ eleventyExcludeFromCollections: true
         XLSX.writeFile(buildWorkbook(XLSX), fileStem() + '.xlsx', { compression: true });
       }).catch(function () {
         alert('Couldn’t load the Excel tool. Check your connection, or use the CSV download instead.');
-      }).then(function () { btn.disabled = false; btn.textContent = label; });
+      }).then(function () { btn.disabled = !view || !view.people.length; btn.textContent = label; });
     }
     function downloadCsv() {
       var rows = peopleRows(view.people);
@@ -990,12 +1086,13 @@ eleventyExcludeFromCollections: true
         .map(function (line) {
           return line.map(function (v) {
             v = String(v == null ? '' : v);
-            if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; // keep spreadsheets from running text as a formula
+            if (/^(?:[\t\r\n]|[\s\x00-\x1f]*[=+\-@])/.test(v)) v = "'" + v; // keep spreadsheets from running text as a formula
             return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
           }).join(',');
         }).join('\r\n');
       var a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' })), download: fileStem() + '.csv' });
       document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     }
 
     var resizeTimer, lastWidth = window.innerWidth;

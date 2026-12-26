@@ -5,17 +5,17 @@
     "social_description": "Your presence is the greatest gift."
   },
   "hero": {
-    "label": "Gifts & Wishes",
+    "label": "With Love",
     "title": "Registry",
-    "subtitle": "Your presence at our wedding is the greatest gift of all."
+    "subtitle": ""
   },
   "photo": "/images/119812256_unknown.webp",
   "photo_alt": "Jeff and Paige smiling together on an evening walk on vacation",
   "focus": "center",
   "intro": {
-    "label": "A Note from Us",
-    "title": "A Little from the Heart",
-    "text": "Please don't feel you need to bring anything. If you'd like to give a gift anyway, we've kept it simple with a single registry."
+    "label": "For Our Guests",
+    "title": "A Note from Us",
+    "text": "Getting to celebrate with you is the best gift."
   },
   "coming_soon": {
     "enabled": false,
@@ -27,7 +27,7 @@
     "url": "https://www.amazon.com/wedding/guest-view/3HOA5U1OFEBJD",
     "title": "Amazon Wedding Registry",
     "text": "It includes gifts from other stores too, and Amazon shows what's already been bought so nothing doubles up.",
-    "button_text": "View Our Registry"
+    "button_text": "View Amazon Registry"
   },
   "cash_fund": {
     "enabled": false,
@@ -39,6 +39,6 @@
   },
   "shipping_note": {
     "enabled": true,
-    "text": "Please ship gifts rather than bringing them to the venue. Anything from our registry goes straight to us."
+    "text": "If you’d like to send something, please have it shipped directly to us."
   }
 }
