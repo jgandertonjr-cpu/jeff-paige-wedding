@@ -22,30 +22,32 @@
     "title": "Counting Down"
   },
   "welcome": {
-    "label": "Welcome",
-    "title": "You're a Big Part of This",
-    "text": "It started with a tap on the shoulder at a bar. Now we get to bring our favorite people together in New Hope for dinner, dancing, and a wedding we can’t imagine without you."
+    "label": "A Note from Us",
+    "title": "Back to New Hope",
+    "text": "When we got engaged by the river, it was just the two of us. Now we get to come back to New Hope with all our favorite people. We’re so glad you’re one of them.",
+    "illustration": "/images/new-hope-bridge.webp",
+    "illustration_alt": "An ink drawing of the New Hope–Lambertville Bridge over the Delaware River."
   },
   "photos": {
     "label": "The Two of Us",
-    "title": "A Few of Our Favorite Moments",
+    "title": "In Every Light",
     "items": [
       {
         "image": "/images/gallery7.jpg",
         "alt": "Jeff and Paige at a concert",
-        "caption": "the adventures",
+        "caption": "stadium lights",
         "focus": "center"
       },
       {
-        "image": "/images/img_5076.webp",
-        "alt": "Jeff and Paige smiling together on an evening out",
-        "caption": "the everyday",
-        "focus": "left"
+        "image": "/images/gallery14.jpg",
+        "alt": "Jeff and Paige on the beach at dusk",
+        "caption": "twilight",
+        "focus": "low"
       },
       {
         "image": "/images/img_0440.webp",
         "alt": "Jeff and Paige dressed up at a candlelit reception",
-        "caption": "the forever",
+        "caption": "candlelight",
         "focus": "center"
       }
     ]
@@ -53,7 +55,7 @@
   "quick_links": {
     "label": "Explore",
     "title": "Everything You Need to Know",
-    "our_story": "How Jeff and Paige found each other and fell in love.",
+    "our_story": "The night Paige’s sister tapped Jeff on the shoulder.",
     "details": "Directions, parking, attire, and the celebration.",
     "rsvp": "RSVPs open with formal invitations.",
     "wedding_party": "Meet the bridesmaids and groomsmen standing by our side.",
@@ -65,7 +67,7 @@
   },
   "labels": {
     "plan_your_trip": "Plan Your Trip",
-    "our_story": "Our Story",
+    "our_story": "Read Our Story",
     "days": "Days",
     "view_the_gallery": "View the Gallery",
     "card_our_story": "Our Story",

@@ -533,6 +533,18 @@ export default {
               "label": "Welcome message",
               "type": "text",
               "required": true
+            },
+            {
+              "name": "illustration",
+              "label": "Welcome illustration",
+              "type": "image",
+              "required": false
+            },
+            {
+              "name": "illustration_alt",
+              "label": "Illustration description",
+              "type": "string",
+              "required": false
             }
           ]
         },
@@ -588,6 +600,7 @@ export default {
                   "options": [
                     "center",
                     "high",
+                    "low",
                     "left"
                   ],
                   "default": "center"
@@ -802,6 +815,13 @@ export default {
               "required": true
             },
             {
+              "name": "proposal",
+              "label": "Link from the river walk on Travel",
+              "type": "boolean",
+              "required": false,
+              "default": false
+            },
+            {
               "name": "date_value",
               "label": "Date (for search engines)",
               "type": "string",
@@ -841,6 +861,7 @@ export default {
               "options": [
                 "center",
                 "high",
+                "low",
                 "left"
               ],
               "default": "center"
@@ -1702,6 +1723,7 @@ export default {
           "options": [
             "center",
             "high",
+            "low",
             "left"
           ],
           "default": "center"
@@ -1965,6 +1987,24 @@ export default {
               "label": "Description",
               "type": "text",
               "required": true
+            },
+            {
+              "name": "landmark",
+              "label": "Landmark for the map",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "map_label",
+              "label": "Map link text",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "story_label",
+              "label": "Proposal link text",
+              "type": "string",
+              "required": false
             }
           ]
         },
@@ -2760,26 +2800,6 @@ export default {
               "label": "Text under the title",
               "type": "text",
               "required": false
-            }
-          ]
-        },
-        {
-          "name": "header",
-          "label": "Heading above the photos",
-          "type": "object",
-          "required": true,
-          "fields": [
-            {
-              "name": "label",
-              "label": "Small text",
-              "type": "string",
-              "required": true
-            },
-            {
-              "name": "title",
-              "label": "Heading",
-              "type": "string",
-              "required": true
             }
           ]
         },

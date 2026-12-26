@@ -118,6 +118,16 @@ headerDark: true
       <div class="container container--narrow">
         <h2 id="walk-heading" class="section-title">{{ travel.walk.title }}</h2>
         <p>{{ travel.walk.text }}</p>
+        <div class="walk-links">
+          {%- if travel.walk.landmark and travel.walk.map_label %}
+          <a href="{{ travel.walk.landmark | mapsSearchUrl }}" target="_blank" rel="noopener noreferrer">{{ travel.walk.map_label }}<span class="sr-only"> {{ site.labels.opens_in_new_tab }}</span></a>
+          {%- endif %}
+          {%- for event in story.events %}
+          {%- if event.proposal and travel.walk.story_label %}
+          <a href="our-story.html#moment-{{ loop.index }}">{{ travel.walk.story_label }}</a>
+          {%- endif %}
+          {%- endfor %}
+        </div>
       </div>
     </section>
     {%- endif %}

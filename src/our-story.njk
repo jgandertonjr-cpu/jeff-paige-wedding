@@ -35,7 +35,7 @@ headerDark: true
             </figure>
           {%- endset %}
 
-          <article class="timeline__item timeline__item--{{ 'left' if loop.index0 % 2 == 0 else 'right' }} reveal">
+          <article id="moment-{{ loop.index }}" class="timeline__item timeline__item--{{ 'left' if loop.index0 % 2 == 0 else 'right' }} reveal">
           {%- if loop.index0 % 2 == 0 %}
             {{- content | safe }}
             <div class="timeline__dot" aria-hidden="true"></div>

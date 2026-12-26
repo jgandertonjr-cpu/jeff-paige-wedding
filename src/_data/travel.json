@@ -77,6 +77,9 @@
   },
   "walk": {
     "title": "A Walk We Love",
-    "text": "The river path behind Stella is where Jeff proposed. If you have a little time before the wedding, take a walk along the water and look for the bridge."
+    "text": "Take a walk along the river behind Stella. When the path opens up and you can see the bridge, you’re right where Jeff asked Paige to marry him.",
+    "landmark": "Stella of New Hope, 50 S Main St, New Hope, PA 18938",
+    "map_label": "Find Stella on the map",
+    "story_label": "Read the proposal story"
   }
 }

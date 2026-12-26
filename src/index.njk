@@ -58,13 +58,18 @@ canonical: ""
 {%- macro welcome(alt) %}
     <!-- ── WELCOME ── -->
     <section class="section{% if alt %} section--alt{% endif %}" aria-labelledby="welcome-heading">
-      <div class="container container--narrow text-center">
-        <span class="section-label reveal">{{ home.welcome.label }}</span>
-        <h2 id="welcome-heading" class="section-title reveal">{{ home.welcome.title }}</h2>
-        <p class="section-subtitle drop-cap text-left mt-6 mb-8 reveal">
-          {{ home.welcome.text }}
-        </p>
-        <a href="our-story.html" class="btn btn--ghost reveal">{{ home.labels.our_story }}</a>
+      <div class="container welcome-note text-center">
+        {%- if home.welcome.illustration %}
+        {%- set art = home.welcome.illustration %}
+        {%- set size = art | imgSize %}
+        <img class="welcome-note__art reveal" src="{{ art | relUrl }}" srcset="{{ art | srcset }}" sizes="(min-width: 720px) 620px, 90vw" width="{{ size.width }}" height="{{ size.height }}" alt="{{ home.welcome.illustration_alt }}" loading="lazy" decoding="async">
+        {%- endif %}
+        <div class="reveal">
+          <span class="section-label">{{ home.welcome.label }}</span>
+          <h2 id="welcome-heading" class="section-title">{{ home.welcome.title }}</h2>
+          <p class="section-subtitle">{{ home.welcome.text }}</p>
+          <a href="our-story.html" class="btn btn--ghost">{{ home.labels.our_story }}</a>
+        </div>
       </div>
     </section>
 {%- endmacro %}

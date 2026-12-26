@@ -7,21 +7,17 @@ headerDark: true
 {%- extends "layouts/base.njk" -%}
 {%- block main %}
     <!-- ── PAGE HERO ── -->
-    <section class="page-hero" aria-label="Page header">
+    <section class="page-hero page-hero--short" aria-label="Page header">
       <span class="section-label">{{ gallery.hero.label }}</span>
-      <h1 class="page-hero__title">{{ gallery.hero.title }}</h1>
+      <h1 id="gallery-heading" class="page-hero__title">{{ gallery.hero.title }}</h1>
+      {%- if gallery.hero.subtitle %}
       <p class="page-hero__subtitle">{{ gallery.hero.subtitle }}</p>
+      {%- endif %}
     </section>
 
     <!-- ── GALLERY ── -->
-    <section class="section" aria-labelledby="gallery-heading">
+    <section class="section album" aria-labelledby="gallery-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label reveal">{{ gallery.header.label }}</span>
-          <h2 id="gallery-heading" class="section-title reveal reveal--delay-1">{{ gallery.header.title }}</h2>
-          <div class="section-ornament" aria-hidden="true"><span class="section-ornament__diamond"></span></div>
-        </div>
-
         <div class="gallery-grid" role="group" aria-label="Photo gallery">
           {%- for photo in gallery.photos %}
           {%- set size = photo.image | imgSize %}
