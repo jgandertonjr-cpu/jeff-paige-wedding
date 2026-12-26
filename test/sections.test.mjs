@@ -95,3 +95,35 @@ test("the schedule displays just events with confirmed times", () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("pending ceremony times appear once beside the date in the paired layout", () => {
+  const { result, out, tmp } = buildVariant("details.json", (d) => {
+    d.section_order = ["ceremony", "reception", "schedule", "cta"];
+    d.schedule.events.forEach(event => { event.time = ""; });
+    d.schedule.subtitle = "Timing note for guests";
+  });
+  try {
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const page = fs.readFileSync(path.join(out, "details.html"), "utf8");
+    assert.equal(page.split("Timing note for guests").length, 2);
+    assert.ok(page.indexOf("Timing note for guests") < page.indexOf('id="ceremony-heading"'));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("the walk links to the selected proposal chapter after the timeline is reordered", () => {
+  const { result, out, tmp } = buildVariant("story.json", (d) => {
+    d.events.forEach((event, index) => { event.proposal = index === 1; });
+    d.events.unshift(d.events.pop());
+  });
+  try {
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const travel = fs.readFileSync(path.join(out, "travel.html"), "utf8");
+    const story = fs.readFileSync(path.join(out, "our-story.html"), "utf8");
+    assert.match(travel, /href="our-story.html#moment-3"/);
+    assert.match(story, /<article id="moment-3"/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

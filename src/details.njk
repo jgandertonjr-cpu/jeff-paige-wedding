@@ -84,19 +84,22 @@ headerDark: true
     </section>
 {%- endmacro %}
 {%- block main %}
+    {%- set sections = details.section_order | sectionOrder(["ceremony", "reception", "schedule", "cta"], "details") %}
+    {%- set paired = sections[0].name == "ceremony" and sections[1].name == "reception" and sections[2].name == "schedule" %}
     <section class="page-hero page-hero--compact" aria-label="Page header">
       <span class="section-label">{{ site.wedding_date | dateFormat('weekdayLong') }}</span>
       <h1 class="page-hero__title">{{ details.hero.title }}</h1>
+      {%- if paired and not timedEvents.length and details.schedule.subtitle %}
+      <p class="day-timing">{{ details.schedule.subtitle }}</p>
+      {%- endif %}
     </section>
-    {%- set sections = details.section_order | sectionOrder(["ceremony", "reception", "schedule", "cta"], "details") %}
-    {%- set paired = sections[0].name == "ceremony" and sections[1].name == "reception" and sections[2].name == "schedule" %}
-    <div class="day-layout{% if paired %} day-layout--paired{% endif %}{% if not timedEvents.length %} day-layout--pending{% endif %}">
+    <div class="day-layout{% if paired %} day-layout--paired{% endif %}">
     {%- for s in sections %}
     {%- if s.name == "ceremony" %}
     {{ ceremony(s.alt) }}
     {%- elif s.name == "reception" %}
     {{ reception(s.alt) }}
-    {%- elif s.name == "schedule" %}
+    {%- elif s.name == "schedule" and (timedEvents.length or not paired) %}
     {{ schedule(s.alt) }}
     {%- elif s.name == "cta" %}
     {{ cta(s.alt) }}

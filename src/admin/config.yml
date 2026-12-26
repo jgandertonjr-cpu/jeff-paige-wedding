@@ -213,6 +213,8 @@ collections:
               - { name: label, label: Small text, widget: string }
               - { name: title, label: Heading, widget: string }
               - { name: text, label: Welcome message, widget: text }
+              - { name: illustration, label: Welcome illustration, widget: image, required: false }
+              - { name: illustration_alt, label: Illustration description, widget: string, required: false }
           - name: photos
             label: Three photos
             widget: object
@@ -236,10 +238,11 @@ collections:
                     label: Photo crop
                     widget: select
                     default: center
-                    hint: "If a face gets cut off, try showing more of the top or left."
+                    hint: "Choose which part of the photo to keep in the frame."
                     options:
                       - { label: Center (default), value: center }
                       - { label: Show more of the top, value: high }
+                      - { label: Show more of the bottom, value: low }
                       - { label: Show more of the left side, value: left }
           - name: quick_links
             label: '"Everything You Need to Know" cards'
@@ -301,6 +304,7 @@ collections:
             hint: Moments alternate left and right automatically. Drag to reorder.
             fields:
               - { name: date_label, label: Date (as shown), widget: string, hint: "Written however you like, e.g. \"November 2022\" or \"2023 – 2026\"." }
+              - { name: proposal, label: Link from the river walk on Travel, widget: boolean, required: false, default: false, hint: "Turn on for the proposal chapter only." }
               - name: date_value
                 label: Date (for search engines)
                 widget: string
@@ -617,6 +621,9 @@ collections:
             fields:
               - { name: title, label: Heading, widget: string }
               - { name: text, label: Description, widget: text }
+              - { name: landmark, label: Landmark for the map, widget: string, required: false }
+              - { name: map_label, label: Map link text, widget: string, required: false }
+              - { name: story_label, label: Proposal link text, widget: string, required: false }
           - name: section_order
             label: Order of sections
             widget: select
@@ -852,13 +859,6 @@ collections:
         fields:
           - *seo
           - *hero
-          - name: header
-            label: Heading above the photos
-            widget: object
-            collapsed: true
-            fields:
-              - { name: label, label: Small text, widget: string }
-              - { name: title, label: Heading, widget: string }
           - name: photos
             label: Photos
             label_singular: Photo
