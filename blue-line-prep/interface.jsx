@@ -13,9 +13,7 @@ const IcoToday=()=>(
 const IcoPlan=()=>(
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
 );
-const IcoFuel=()=>(
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-);
+const IcoFuel=()=><Ink name="food" size={22}/>;
 const IcoRec=()=>(
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v17l-6-3-6 3V4a2 2 0 0 1 2-2z"/></svg>
 );
@@ -40,45 +38,80 @@ const kindWord=id=>WORD_FOR[id]||KIND_WORD[kindOf(id)]||"Prep";
 
 const doseParts=sr=>{const p=String(sr||"").split(" · ");return{main:p[0],big:p[0].length<=30,rest:p.slice(1).join(" · ")};};
 
-function TrackBar({label,done,total}){
-  const pct=total?Math.round(done/total*100):0;
-  const empty=total===0;
-  return(
-    <div className="track">
-      <div className="track-top">
-        <span className="track-l">{label}</span>
-        <span className="track-v">{empty?"—":`${done}/${total}`}</span>
-      </div>
-      <div className="track-rail">
-        {!empty&&<div className="track-fill" style={{width:`${pct}%`}}/>}
-      </div>
-    </div>
-  );
+function Mark(){
+ return <span className="blp"><svg aria-hidden="true" width="28" height="32" viewBox="0 0 32 36" fill="none">
+   <path d="M16 2 29 7v10c0 8-6 13-13 17C9 30 3 25 3 17V7Z" stroke="#89d9ff" strokeWidth="2.1" strokeLinejoin="round"/>
+   <path d="m8 14 8-4 8 4v4l-8-4-8 4Z" fill="white"/><path d="m8 21 8-4 8 4-2.4 3-5.6-3-5.6 3Z" fill="#57baff"/>
+ </svg><span>BLUE <b>LINE</b> PREP</span></span>
+}
+function Lanes(){
+ return <svg className="lanes" aria-hidden="true" viewBox="0 0 360 240" fill="none" preserveAspectRatio="xMaxYMid slice">
+   <g transform="rotate(-25 255 140)">
+    {Array.from({length:10},(_,i)=>{const r=45+i*14;
+     return <path key={i} d={`M${260-r} 355 V155 A${r} ${r} 0 0 1 260 ${155-r} H520`}
+       stroke={i===4?"#3393ff":"#8bd2ff"} strokeWidth={i===4?10:1.2} opacity={i===4?.82:.18+i*.023}/>
+    })}
+    <path d="M83 212H216M83 217H216M96 242h18m10 0h16m15 0h14m16 0h14M309 0v116m5-80v78" stroke="#bcddff" opacity=".55" strokeWidth="1.5"/>
+   </g>
+ </svg>
+}
+const glyphs={
+ sun:"M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+ moon:"M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z",
+ auto:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0v18M15 5v14M18 7v10",
+ time:"M21 13a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 8v5l3 2M10 1h4",
+ pain:"M2 12h5l3-8 4 16 3-8h5",
+ short:"m3 7 5 5-5 5M21 7l-5 5 5 5M12 4v16",
+ lock:"M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3",
+ back:"m14.5 5-7 7 7 7",forth:"m9.5 5 7 7-7 7",
+ log:"M13 5H5v15h15v-8m-11 0 9-9 3 3-9 9-4 1Z",
+ test:"M5 22V3m0 1c6-5 9 4 16 0v10c-7 4-10-5-16 0",
+ food:"M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-4 1-5 6-5 11h5",
+};
+const Ink=({name,size=19})=><svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round"><path d={glyphs[name]}/></svg>;
+function Appearance(){
+ const key="blp-appearance";
+ const [mode,setMode]=useState(()=>{try{return ["light","dark"].includes(localStorage.getItem(key))?localStorage.getItem(key):"auto"}catch{return"auto"}});
+ useEffect(()=>{document.documentElement.dataset.theme=mode},[mode]);
+ const next=mode==="auto"?"dark":mode==="dark"?"light":"auto";
+ return <button className="appearance" aria-label={`Appearance: ${mode}. Switch to ${next}`} onClick={()=>{
+   setMode(next);try{localStorage.setItem(key,next)}catch{}
+ }}><Ink name={mode==="dark"?"moon":mode==="light"?"sun":"auto"} size={16}/>{mode[0].toUpperCase()+mode.slice(1)}</button>
+}
+function ProgressDial({count,total}){
+ if(!total)return null;
+ return <div className="dial" role="progressbar" aria-label="Required exercises done" aria-valuenow={count} aria-valuemax={total} aria-valuemin="0">
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+   <circle cx="32" cy="32" r="27" fill="none" stroke="var(--bar)" strokeWidth="5"/>
+   <circle cx="32" cy="32" r="27" fill="none" stroke="var(--accent)" strokeWidth="5" pathLength="100" strokeDasharray={100*count/total+" 100"} strokeLinecap={count?"round":"butt"} transform="rotate(-90 32 32)"/>
+  </svg>
+  <span><b>{count}</b>/{total}</span>
+ </div>
 }
 
-function CheckBox({checked,onToggle,name}){
+function CheckBox({checked,onToggle,name,disabled}){
   return(
-    <button className="cbx" onClick={onToggle} aria-pressed={checked} aria-label={name?"Done · "+name:"Done"}>
+    <button className="cbx" disabled={disabled} onClick={onToggle} aria-pressed={checked} aria-label={name?"Done · "+name:"Done"}>
       <div className={"cbx-b"+(checked?" on":"")}><Check/></div>
     </button>
   );
 }
 
-function ExItem({item,checked,onToggle,isOpen,onOpen,isNext}){
+function ExItem({item,checked,onToggle,isOpen,onOpen,isNext,readOnly}){
   const ex=strengthHow10(item);
   if(!ex)return null;
   const d=doseParts(item.sr||ex.sr);
   return(
     <div className={"ex"+(isOpen?" open":"")+(checked?" done":"")+(isNext?" is-next":"")}>
       <div className="ex-row">
-        <CheckBox checked={checked} onToggle={onToggle} name={ex.n}/>
+        <CheckBox disabled={readOnly||item.id==="assessmentHold"} checked={checked} onToggle={onToggle} name={ex.n}/>
         <button className="ex-main" onClick={onOpen} aria-expanded={isOpen}>
-          <span className={"kind k-"+(kindOf(item.id)||"none")}>{kindWord(item.id)}</span>
+          <span className={"kind k-"+(kindOf(item.id)||"none")}>{kindWord(item.id)}{item.opt?" · Optional":isNext?" · Up next":""}</span>
           <span className="ex-n">{ex.n}</span>
           <span className={"ex-d"+(d.big?"":" long")}>{d.main}</span>
           {d.rest&&<span className={"ex-x"+(isOpen?"":" clamp")}>{d.rest}</span>}
+          <span className="chev" aria-hidden="true"><Chev/></span>
         </button>
-        <button className="chev" onClick={onOpen} aria-label="details"><Chev/></button>
       </div>
       {isOpen&&<div className="ex-c">{ex.c}</div>}
     </div>
@@ -150,10 +183,6 @@ function PhCard({phase,weeksArr,current,tip}){
   );
 }
 
-function Pill({label,color}){
-  return <span className="pill" style={color?{"--c":color}:null}>{label}</span>;
-}
-
 const OWN_PRE=ownTotalsPre(null);
 
 function Spark({pts}){
@@ -194,7 +223,7 @@ function SchedulePanel({flush,entry=false}){
    }catch(e){setMsg("Select the matching Blue Line Prep schedule JSON. Your workout records were left alone.");}
  };
  return <section className="privacyBox" aria-label="Private program setup">
-   <div className="privacyTag">BLUE LINE PREP · LOCAL DATA</div>
+   <div className="privacyTag"><Ink name="lock" size={15}/> Private setup</div>
    <div className="privacyTitle">{entry?"Load your private schedule":"Add the academy schedule"}</div>
    <p>{entry?"Open this page on the device you train with. ":"Your workouts and checks stay on this device. "}Choose Blue-Line-Prep-Schedule.json once to unlock the academy weeks. This adds your program settings without replacing progress.</p>
    <input hidden ref={picker} type="file" accept=".json,application/json" onChange={e=>{handle(e.target.files[0]);e.target.value=""}}/>
@@ -205,7 +234,9 @@ function SchedulePanel({flush,entry=false}){
 function Welcome(){
  const problem=boot.failure;
  return <main className="app setup">
-   <h1>Blue Line Prep</h1>
+   <header className="hero"><Lanes/><div className="brand"><Mark/><Appearance/></div>
+     <div className="hero-main"><div className="date-line">Academy training</div>
+     <h1>Blue Line Prep</h1></div></header>
    {problem?<section className="privacyBox"><h2>Progress protected</h2><p>The saved copy could not be read or backed up safely. Writes are paused. Keep your browser data and check available storage before reopening.</p><button className="btn wide" onClick={()=>{
       try{const raw=localStorage.getItem(STORE);if(!raw)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([raw],{type:"application/json"}));a.download="blue-line-prep-recovery.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch{}
    }}>Save original copy</button></section>:<SchedulePanel entry/>}
@@ -231,6 +262,7 @@ function App(){
   const[efforts,setEfforts]=useState([]);
   const[runLog,setRunLog]=useState({...SEED_RUNLOG});
   const[logRM,setLogRM]=useState("");
+  const[logWeek,setLogWeek]=useState(Math.min(TOTAL_WEEKS,Math.max(1,t0.week)));
 
   const[body,setBody]=useState({bw:"",bf:"",ex:"",neat:"light"});
 
@@ -272,11 +304,17 @@ function App(){
 
   const[folds,setFolds]=useState({});
   const[logQuick,setLogQuick]=useState(null);
+  const[quick,setQuick]=useState({wt:"",reps:"",left:""});
+  const[quickSaved,setQuickSaved]=useState(null);
   const[undo10,setUndo10]=useState(null);
+  useEffect(()=>{if(logQuick)document.querySelector(".quick10")?.scrollIntoView({block:"nearest"})},[logQuick]);
+  useEffect(()=>{setLogQuick(null);setQuickSaved(null)},[week,dow,tab]);
   const F={s:folds,set:setFolds};
-  const toShins10=()=>{setShinOpen(true);requestAnimationFrame(()=>document.getElementById("report-shins")?.scrollIntoView({block:"start"}));};
+  const toShins10=()=>{setShinOpen(true);requestAnimationFrame(()=>{const el=document.getElementById("report-shins");el?.focus({preventScroll:true});el?.scrollIntoView({block:"start"});});};
 
-  useEffect(()=>{setShinOpen(false);setWarnOpen(false);setReadyOpen(false);},[week,dow]);
+  useEffect(()=>{setShinOpen(false);setWarnOpen(false);setReadyOpen(false);
+    setAcadForm({type:ACAD_TYPES[0],dur:"",run:"",rpe:"",dt:"",pu:"",jumps:"",shoes:"PT shoes"});
+  },[week,dow]);
   const[logPU,setLogPU]=useState("");
   const[logSU,setLogSU]=useState("");
   const[logRun,setLogRun]=useState("");
@@ -640,7 +678,7 @@ function App(){
     pm:{done:tracks.pm.filter(k=>done[k]).length,total:tracks.pm.length},
   }),[tracks,done]);
   const totalItems=tracks.all.length;
-  const pct=totalItems?Math.round(tracks.all.filter(k=>done[k]).length/totalItems*100):0;
+
 
   const streak=useMemo(()=>{
     let s=0,w=week,d=dow;
@@ -661,11 +699,11 @@ function App(){
     if(t.pre)return"pre";
     if(!t.all.length)return"rest";
     const ratio=t.all.filter(k=>done[k]).length/t.all.length;
-    return ratio>=0.8?"full":ratio>0?"part":"empty";
+    return ratio===1?"full":ratio>0?"part":"empty";
   }),[week,done,ctx,dtf,built,subs,pmPain,pmShape,amPain,flags,todayKey]);
 
   const toggle=k=>{
-    if(week>=V10_FROM&&dateOf(week,dow)>todayMid()){window.alert("Preview only. Log work on its date.");return;}
+    if(dateOf(week,dow)>todayMid()){window.alert("Preview only. Log work on its date.");return;}
     setDone(p=>({...p,[k]:!p[k]}));
   };
   const flip=k=>setOpenItems(p=>({...p,[k]:!p[k]}));
@@ -691,20 +729,25 @@ function App(){
     setBody(p=>({...p,bw:String(bw),bwAt:isoOf(todayMid())}));
     setLogBW("");
   };
-  const addLift=()=>{
-    const wtv=parseFloat(liftWt),r=parseInt(liftReps);
+  const addLift=(specific=null)=>{
+    const wtv=parseFloat(specific?quick.wt:liftWt),r=parseInt(specific?quick.reps:liftReps);
     if(!(wtv>0&&r>0&&r<=100)){window.alert("Enter the weight and the reps of your last set.");return;}
 
-    const left=parseFloat(liftRpe);
+    const left=parseFloat(specific?quick.left:liftRpe);
     if(!(left>=0&&left<=5)){window.alert("Add how many more reps you could have done on that set (0–5). Without it the app cannot tell a hard set from an easy one, and your loads would drift down.");return;}
     const rpe=10-left;
     if(r>10&&!window.confirm("e1RM estimates are unreliable past 10 reps. Log anyway?"))return;
     const reNow=reentryOf(missStreakBefore(status,todayMid()));
-    setLifts(p=>[...p,{...nowStamp(),k:liftK,wt:wtv,reps:r,rpe,...(reNow&&reNow.lift&&(reNow.lift.p||reNow.lift.t)?{re:true}:{})}]);
+    setLifts(p=>[...p,{...nowStamp(),k:specific||liftK,wt:wtv,reps:r,rpe,...(reNow&&reNow.lift&&(reNow.lift.p||reNow.lift.t)?{re:true}:{})}]);
+    if(specific){
+      setQuick({wt:"",reps:"",left:""});setQuickSaved(logQuick);
+      setTimeout(()=>setQuickSaved(null),2500);return;
+    }
     setLiftWt("");setLiftReps("");setLiftRpe("");
     setLiftSaved(Date.now());setTimeout(()=>setLiftSaved(0),3000);
   };
   const addAcad=()=>{
+    if(dateOf(week,dow)>todayMid())return;
     const f=acadForm;
     if(!f.dur&&!f.run)return;
     if([f.dur,f.run,f.rpe,f.dt,f.pu,f.jumps].some(x=>+x<0)||+f.rpe>10||(+f.dur>0&&+f.run>+f.dur)){window.alert("Check total and run minutes, and use 0–10 for effort.");return;}
@@ -803,106 +846,127 @@ function App(){
 
   const weekKinds=DAYS.map((_,d)=>{const p=planOf(week,d);if(p.pre)return[];const ks=[...p.am,...p.pm].map(x=>kindOf(x.id));return["test","run","bike","lift"].filter(k=>ks.includes(k));});
 
-  const nextUp=(()=>{const L=[...plan.am.map((item,i)=>({item,k:`${b}-am-${i}`})),...plan.pm.map((item,i)=>({item,k:`${b}-pm-${i}`}))].filter(x=>LIBS[x.item.id]);
-    const i=L.findIndex(x=>!done[x.k]&&!x.item.opt);return i<0?null:{...L[i],n:i+1,of:L.length};})();
-
+  const nextUp=(()=>{
+    const L=["am","pm"].flatMap(s=>plan[s].map((item,i)=>({item,k:b+"-"+s+"-"+i})))
+      .filter(x=>tracks.all.includes(x.k)&&LIBS[x.item.id]);
+    const i=L.findIndex(x=>!done[x.k]);
+    return i<0?null:{...L[i],n:i+1,of:L.length};
+  })();
+  const draftId=nextUp?nextUp.k+"-"+nextUp.item.id:null;
+  const isNow=isoOf(dayDate)===todayKey;
+  const dayClosed=["sick","skipped","done"].includes(status[b]);
+  const paused=!!(activeHold||blockedForImpact||acadDayBlocked||plan.impactHold||calisHit||screenWall||plan.am.concat(plan.pm).some(x=>x.id==="assessmentHold"));
+  const dateView=tab==="today"||tab==="plan";
+  const focusDate=dateView?dayDate:todayMid();
+  const jumpToday=()=>{const t=weekOfToday();setWeek(t.week);setDow(t.dow);window.scrollTo(0,0)};
+  const goTab=id=>{if(id==="today")jumpToday();setTab(id);window.scrollTo(0,0)};
+  const pick=(w,d)=>{setWeek(w);setDow(d);window.scrollTo(0,0)};
+  const headline=tab==="today"?(plan.rest?(plan.sun==="range"?"Range day":"Rest day"):plan.label||"Training"):tab==="plan"?"Training plan":tab==="fuel"?"Fuel & recovery":"Records";
+  const info=plan.taper===0?"Test day":plan.taper!=null?"Taper · "+plan.taper+" days out":plan.rest?"Recovery":acd&&plan.cls==="pt"?"Academy PT":acd&&plan.cls==="class"?"Class day":ph.name;
+  const preview=dayDate>todayMid();
+  const canLogSet=week>=V10_FROM&&isNow&&nextUp&&!plan.rest&&!paused&&!dayClosed&&["bench","ohp","squat","dl","calfSol"].includes(nextUp.item.id);
+  const tools=<>
+    <div className="tools10">
+      {canLogSet&&<button className="btn-ghost record-action" aria-expanded={logQuick===draftId} onClick={()=>{
+        if(logQuick!==draftId){setQuick({wt:"",reps:"",left:""});setQuickSaved(null)}
+        setLogQuick(logQuick===draftId?null:draftId);
+      }}><Ink name="log" size={17}/>Log last set</button>}
+      {week>=V10_FROM&&(isNow||preview)&&!dayClosed&&!paused&&((personal10(plan).length>0&&!plan.short10&&(plan.minutes10>15||plan.label.includes("instead of bike")))||shortDays[b])&&
+        <button className="btn-ghost" aria-pressed={!!shortDays[b]} onClick={()=>setShortDays(p=>({...p,[b]:!p[b]}))}><Ink name="short"/>{shortDays[b]?"Restore plan":"Short"}</button>}
+      {isPastOrToday&&<button className="btn-ghost alert10" onClick={toShins10}><Ink name="pain"/>Shin pain</button>}
+    </div>
+    {canLogSet&&logQuick===draftId&&<div className="quick10">
+      {[["wt","Weight (lb)","decimal"],["reps","Reps","numeric"],["left","Reps left","numeric"]].map(([field,label,mode])=><label key={field} className="lab">{label}
+        <input className="inp" inputMode={mode} type="number" placeholder={field==="left"?"0–5":"—"} value={quick[field]} onChange={e=>{const value=e.target.value;setQuick(p=>({...p,[field]:value}));setQuickSaved(null)}}/>
+      </label>)}
+      <button className="btn" onClick={()=>addLift(nextUp.item.id==="calfSol"?"sol":nextUp.item.id)}>{quickSaved===draftId?"Saved":"Save set"}</button>
+      <div className="hint10" style={{gridColumn:"1/-1"}}>Main lift only. Enter reps left from 0 to 5. Use Records to correct a log.</div>
+    </div>}
+    {undo10&&undo10.b===b&&done[undo10.k]&&plan[undo10.s]?.[undo10.i]?.id===undo10.id&&
+      <button className="btn-ghost undoUI" onClick={()=>{toggle(undo10.k);setUndo10(null);}}>Undo · {undo10.name}</button>}
+  </>;
   return(
-    <div className="app">
-      {!course&&<SchedulePanel flush={()=>{writeNow();return !dirtyRef.current}}/>}
-
-      <header className="hero">
-        <div className="brand"><span>Blue Line Prep · 10</span><span className="streak">{streak}-day streak</span></div>
-        <div className="hero-main">
-          <div style={{minWidth:0}}>
-            <div className="dayname">{DAYS_LONG[dow]}</div>
-            <div className="metaline">{fmtDate(dayDate)} · {plan.taper!=null?(plan.taper===0?"Test day":`T−${plan.taper}`):wkLabel(week)} · {plan.rest?(plan.sun==="range"?"Range day":plan.sun||"Rest"):acd&&plan.cls==="pt"?"PT day":acd&&plan.cls==="class"?"Class day":acd&&dow<5?"No class":ph.name}</div>
+    <div className={"app view-"+tab}>
+      <div className="mast">
+        <header className="hero">
+          <Lanes/>
+          <div className="brand"><Mark/><Appearance/></div>
+          <div className="hero-main">
+            <div className="date-line">{dateView&&!isNow?(preview?"Preview":"History"): "Today"}<i/>{focusDate.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</div>
+            <h1 className={headline.length>29?"long-title":""}>{headline}</h1>
+            {tab==="today"&&<div className="detail-line">
+              {!plan.rest&&plan.minutes10>0&&<span><Ink name="time" size={16}/>~{plan.minutes10} min</span>}
+              <span>{info}</span>
+              {plan.impact&&<span>Impact</span>}{plan.dl&&<span>Light week</span>}
+              {plan.retest&&<span>Retest</span>}{plan.mock&&<span>Mock test</span>}
+            </div>}
           </div>
-          {!plan.rest&&totalItems>0&&(
-            <div className="hero-n">{doneCount}<span style={{color:"var(--tx-3)"}}>/{totalItems}</span><small>{pct}% done</small></div>
-          )}
+        </header>
+        {dateView&&<div className="daybar">
+          <div className="weekline">
+            <button className="arr" onClick={()=>pick(week-1,dow)} disabled={week<=1} aria-label="previous week"><Ink name="back"/></button>
+            <span className="weekname">Week {week} <span>of {TOTAL_WEEKS}</span></span>
+            <button className="arr" onClick={()=>pick(week+1,dow)} disabled={week>=TOTAL_WEEKS} aria-label="next week"><Ink name="forth"/></button>
+            {isNow?<span className="phase">{tab==="today"&&info===ph.name?("Phase "+ph.id):ph.name}</span>:<button className="jump" onClick={jumpToday}>Back to today</button>}
+          </div>
+          <div className="days" role="group" aria-label="Selected week">
+            {DAYS.map((d,i)=>{const st=weekDots[i],date=dateOf(week,i),isCurrent=isoOf(date)===todayKey;return(
+              <button key={d} className={"day "+st+(i===dow?" on":"")+(isCurrent?" now":"")} disabled={st==="pre"}
+                onClick={()=>pick(week,i)} aria-current={isCurrent?"date":undefined} aria-pressed={i===dow}
+                aria-label={DAYS_LONG[i]+", "+fmtDate(date)+(st==="full"?", done":st==="part"?", partly done":st==="rest"?", rest":"")}>
+                <span className="day-t">{d}</span><b>{date.getDate()}</b>
+                {st==="full"?<span className="day-m"><CheckSm/></span>:st==="part"?<span className="day-m partial"/>:<span className="pips">{weekKinds[i].map(k=><i key={k} className={"k-"+k}/>)}</span>}
+              </button>);})}
+          </div>
+        </div>}
+        <div className={"save"+(saveState==="error"||loadErr?" bad":"")} role={saveState==="error"||loadErr?"alert":"status"}>
+          {loadErr?"Not saving. Keep the original copy on this device.":saveState==="error"?"NOT SAVED · Export a backup before closing the app":saveState==="saving"?"Saving…":saveState==="saved"?"Saved on this device":""}
         </div>
-
-        {!plan.rest&&isV9(week)&&!totalItems?(
-          <div className="hero-rest">Nothing to tick off today.</div>
-        ):!plan.rest?(
-          <div className="tracks">
-            {(!isV9(week)||tStat.am.total>0)&&<TrackBar label={isV9(week)?amName:isV7(week)?"FIRST":"AM"} done={tStat.am.done} total={tStat.am.total}/>}
-            {(!isV9(week)||tStat.pm.total>0)&&<TrackBar label={isV9(week)?pmName:isV7(week)?"THEN":"PM"} done={tStat.pm.done} total={tStat.pm.total}/>}
-          </div>
-        ):(
-          <div className="hero-rest">{isAcademy(week)?(plan.sun==="range"?"Range day. No training of your own.":plan.sun?plan.sun+" today. No training of your own.":"Full rest."):"Genuine full rest. One per week, every week — sameness is its own injury risk factor, and this is the day that breaks it up."}</div>
-        )}
-
-        <div className="hero-foot">
-          <div className="pills">
-            <Pill label={`PH ${ph.id} · ${ph.name}`}/>
-            {plan.taper!=null&&<Pill label={plan.taper===0?"TEST DAY":`TAPER · T−${plan.taper}`} color="var(--test)"/>}
-            {plan.mock&&<Pill label="MOCK PFT" color="var(--test)"/>}
-            {plan.retest&&<Pill label={isV7(week)?"60-SECOND MAX":"AMRAP RETEST"} color="var(--test)"/>}
-            {plan.dl&&<Pill label={isV7(week)?"Light run week":"Deload"} color="var(--run)"/>}
-            {plan.impact&&<Pill label="IMPACT DAY" color="var(--run)"/>}
-          </div>
-          <div className={"save"+(saveState==="error"||loadErr?" bad":"")} role="status">
-            {loadErr?"not saving":saveState==="saving"?"saving…":saveState==="saved"?"saved ✓":saveState==="error"?"NOT SAVED — export a backup":""}
-          </div>
-        </div>
-      </header>
-
-      <div className="daybar">
-        <button className="arr" onClick={()=>setWeek(Math.max(1,week-1))} disabled={week<=1} aria-label="previous week">‹</button>
-        <div className="days">
-          {DAYS.map((d,i)=>{const st=weekDots[i];return(
-            <button key={d} className={"day"+(st==="full"?" full":st==="part"?" part":"")+(i===dow?" on":"")} disabled={st==="pre"}
-                    style={st==="pre"?{opacity:.3,cursor:"default"}:null} onClick={()=>setDow(i)}
-                    aria-label={DAYS_LONG[i]+(st==="full"?", done":st==="part"?", partly done":"")} aria-current={i===dow?"true":undefined}>
-              <span className="day-t">{d}</span>
-              <span className="pips">{weekKinds[i].map(k=><i key={k} className={"k-"+k}/>)}</span>
-              {(st==="full"||st==="part")&&<span className="day-m">{st==="full"?"✓":""}</span>}
-            </button>);})}
-        </div>
-        <button className="arr" onClick={()=>setWeek(Math.min(TOTAL_WEEKS,week+1))} disabled={week>=TOTAL_WEEKS} aria-label="next week">›</button>
+      <nav className="tabbar" aria-label="Sections">
+        {[["today","Today"],["plan","Plan"],["fuel","Fuel"],["records","Records"]].map(([id,lbl])=>{
+          const Ico=TAB_ICONS[id];
+          return(
+            <button key={id} className={"tab"+(tab===id?" on":"")} onClick={()=>goTab(id)} aria-current={tab===id?"page":undefined}>
+              <Ico/>
+              <span className="tab-l">{lbl.toUpperCase()}</span>
+            </button>
+          );
+        })}
+      </nav>
+        {!course&&<SchedulePanel flush={()=>{writeNow();return !dirtyRef.current}}/>}
       </div>
 
-      { }
       {tab==="today"&&(
         <div className="pane" key="today">
-          {week>=V10_FROM&&<>
-            <div className="tools10">
-              <span className="mins10">{plan.minutes10>0?"~"+plan.minutes10+" min":plan.rest?"Rest":plan.taper===0?"Test day":"No extras"}</span>
-              {!isPastDay(week,dow)&&((personal10(plan).length>0&&!plan.short10&&(plan.minutes10>15||plan.label.includes("instead of bike")))||shortDays[b])&&
-                <button className="btn-ghost" aria-pressed={!!shortDays[b]} onClick={()=>setShortDays(p=>({...p,[b]:!p[b]}))}>{shortDays[b]?"Restore plan":"Short"}</button>}
-              {isPastOrToday&&<button className="btn-ghost alert10" onClick={toShins10}>Shin pain</button>}
-            </div>
-            {!!plan.why10?.length&&<div className="hint10"><strong>Why today changed · </strong>{plan.why10.join(" ")}</div>}
-            {undo10&&undo10.b===b&&done[undo10.k]&&plan[undo10.s]?.[undo10.i]?.id===undo10.id&&
-              <button className="btn-ghost" style={{minHeight:44}} onClick={()=>{toggle(undo10.k);setUndo10(null);}}>Undo · {undo10.name}</button>}
-          </>}
-
           {loadErr&&(
             <div>
               <Note color="var(--warn)"><strong className="k" style={{color:"var(--warn)"}}>Saved data could not be read.</strong> Nothing will be saved this session, so your stored data is not overwritten. Your data is still on this device.</Note>
             </div>
           )}
 
+          {activeHold&&(
+            <div role="alert">
+              <Note color="var(--warn)">
+                <strong className="k" style={{color:"var(--warn)"}}>Shin hold since {activeHold.at}.</strong>
+                {" "}No running, jumps, loaded leg work or impact warm-up. Tell staff before PT or an assessment.
+                {" "}{activeHold.clinical?"Seek prompt sports-medicine assessment. A clinician must clear your return.":"Wait for pain-free walking and first steps. Get checked for persistent or recurring symptoms."}
+                {" "}A scheduled test gives no clearance. Review Shins below.
+              </Note>
+            </div>
+          )}
+          {!activeHold&&screenWall&&(
+            <Gate info={{c:"var(--warn)",h:"NO BASELINE CHECK ON RECORD",m:"Report symptoms to staff. A screening exercise cannot rule out a bone stress injury."}}/>
+          )}
+          {!activeHold&&!screenWall&&(blockedForImpact||acadDayBlocked)&&(
+            <Note color="var(--warn)">Stop impact and report symptoms before continuing. Speak with academy staff before PT. A treadmill still counts as running.</Note>
+          )}
+
+          {!!calisHit&&<div role="alert" className="note warn"><strong>Stop push-ups and sit-ups.</strong> Review the warning signs before continuing. <button className="inline-link" onClick={()=>document.getElementById("calis-warnings")?.scrollIntoView()}>Show warning signs</button></div>}
+          {plan.impactHold&&!activeHold&&!blockedForImpact&&!acadDayBlocked&&<div role="alert" className="note warn"><strong>Impact on hold.</strong> Review the adjusted session below.</div>}
           {migNote&&(
             <div>
               <Note color="var(--ok)">
                 <strong className="k" style={{color:"var(--ok)"}}>Your {migNote} data was carried over.</strong> Pain history, flags, scores, bodyweights, the run log and the screen are all here, re-dated onto the new calendar. The old copy is kept untouched on this device.
-              </Note>
-            </div>
-          )}
-
-          {unresolved.length>0&&week<V10_FROM&&(
-            <div>
-              <Note color="var(--tx)">
-                <strong className="k" style={{color:"var(--tx)"}}>Did these happen?</strong> Unmarked days are unknown. Add a status only if you remember.
-                {unresolved.map(u=>(
-                  <div key={u.k} style={{display:"flex",alignItems:"center",gap:6,marginTop:8,flexWrap:"wrap"}}>
-                    <span style={{flex:"1 1 140px",fontSize:12.5}}><strong style={{color:"var(--tx)"}}>{DAYS[u.d]} {fmtDate(u.date)}</strong> · {u.label}</span>
-                    {[["done","Done"],["skipped","Skipped"],["sick","Sick"]].map(([v,n])=>(
-                      <button key={v} className="btn-ghost sm" onClick={()=>setStatus(p=>({...p,[u.k]:v}))}>{n}</button>))}
-                  </div>
-                ))}
               </Note>
             </div>
           )}
@@ -955,7 +1019,7 @@ function App(){
             </div>
           )}
 
-          {plan.mock&&[...plan.am,...plan.pm].some(x=>x.id==="t300")&&(
+          {!paused&&!dayClosed&&plan.mock&&[...plan.am,...plan.pm].some(x=>x.id==="t300")&&(
             <div>
               <Note color="var(--test)">
                 <strong className="k" style={{color:"var(--test)"}}>Mock PFT — full test order, full effort.</strong> Sit-ups → 300 m → push-ups → 1.5 mile, ≥5 min between, inside two hours. Log every number and the 15-second splits on the Records tab. It is the last full read before the final on {fmtDate(gradT)}, and every dose after it rescales from these numbers. If your shins have flagged anything in the last week, the two runs come out and the sit-ups and push-ups stay.
@@ -963,33 +1027,11 @@ function App(){
             </div>
           )}
 
-          {daysToTest!=null&&daysToTest>=(isV9(week)?8:0)&&daysToTest<=21&&plan.taper==null&&(
-            <div>
-              <Note>
-                <strong className="k" style={{color:"var(--test)"}}>{nextTest.label} in {daysToTest} days ({fmtDate(nextTest.d)}).</strong> {week>=30&&+nextTest.d===+gradT?<>The last month is written day by day, so follow each day. No max effort of any event inside 10 days.</>:<>The taper fires {nextTest.d>=dateOf(ACADEMY_WK,0)?`${ACAD_TAPER_WINDOW}`:`${TAPER_WINDOW}`} days out on its own. Until then, train as written — and no max effort of any event inside 10 days.</>}
-              </Note>
-            </div>
-          )}
-
-          {activeHold&&(
-            <div role="alert">
-              <Note color="var(--warn)">
-                <strong className="k" style={{color:"var(--warn)"}}>Shin hold since {activeHold.at}.</strong>
-                {" "}No running, jumps, loaded leg work or impact warm-up. Tell staff before PT or an assessment.
-                {" "}{activeHold.clinical?"Seek prompt sports-medicine assessment. A clinician must clear your return.":"Wait for pain-free walking and first steps. Get checked for persistent or recurring symptoms."}
-                {" "}A scheduled test gives no clearance. Review Shins below.
-              </Note>
-            </div>
-          )}
-          {!activeHold&&screenWall&&(
-            <Gate info={{c:"var(--warn)",h:"NO BASELINE CHECK ON RECORD",m:"Report symptoms to staff. A screening exercise cannot rule out a bone stress injury."}}/>
-          )}
-          {!activeHold&&!screenWall&&(blockedForImpact||acadDayBlocked)&&(
-            <Note color="var(--warn)">Stop impact and report symptoms before continuing. Speak with academy staff before PT. A treadmill still counts as running.</Note>
-          )}
-
+          {!!plan.why10?.length&&<div className="why"><strong>Why today changed</strong>{plan.why10.join(" ")}</div>}
+          {dayClosed&&<div className="status-day"><strong>Marked {status[b]}</strong>{week>=NEW_FROM&&!plan.rest&&<button className="inline-link" onClick={()=>document.getElementById("day-status")?.scrollIntoView()}>Review status</button>}</div>}
           {plan.rest?(
             <>
+              {tools}
               <div className="rest">
                 <div className="rest-h">{plan.sun==="range"?"RANGE DAY":plan.sun?plan.sun.toUpperCase():"REST DAY"}</div>
                 <div className="rest-b">
@@ -1000,7 +1042,7 @@ function App(){
               {plan.am.length>0&&(
                 <div>
                   <Block rows count={`${tStat.am.done}/${tStat.am.total}`} label={plan.taper!=null?"Last Touch Before The Test":isV7(week)?"Weekly Shin Check · One Minute":"Weekly Objective Screen"} color="var(--ok)" badge={plan.taper!=null?`T−${plan.taper}`:"SUNDAY"}>
-                    {plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&nextUp.k===k}/>;})}
+                    {plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})}
                   </Block>
                   <div style={{marginTop:10}}>
                     <Note color="var(--ok)">
@@ -1012,41 +1054,35 @@ function App(){
             </>
           ):(
             <>
-              {nextUp?(()=>{
+              {nextUp&&!dayClosed&&!paused?(()=>{
                 const ex=strengthHow10(nextUp.item),d=doseParts(nextUp.item.sr||ex.sr),kd=kindOf(nextUp.item.id),hk="how:"+nextUp.k,op=!!openItems[hk];
                 return(
-                  <div className="next">
-                    <div className="next-k"><span>Next · {nextUp.n} of {nextUp.of}</span><span className={"kind k-"+(kd||"none")}>{kindWord(nextUp.item.id)}</span></div>
-                    <div className="next-n">{ex.n}</div>
+                  <section className="next" aria-label={preview?"Session preview":isNow?"Next exercise":"Review exercise"}>
+                    <ProgressDial count={doneCount} total={totalItems}/>
+                    <div className="next-k"><span>{preview?"Preview":!isNow?"Unmarked":"Up next"}</span><i/><span className={"kind k-"+(kd||"none")}>{kindWord(nextUp.item.id)}</span></div>
+                    <h2 className="next-n" aria-live="polite">{ex.n}</h2>
                     <div className={"next-d"+(d.big?"":" long")}>{d.main}</div>
                     {d.rest&&<div className="next-x">{d.rest}</div>}
                     {op&&<div className="next-c">{ex.c}</div>}
-                    <div className="next-b">
-                      <button className="btn" onClick={()=>{const [,,s,i]=nextUp.k.split("-");setUndo10({k:nextUp.k,b,s,i,name:ex.n,id:nextUp.item.id});toggle(nextUp.k);setLogQuick(null);}}><Check/> DONE</button>
+                    <div className={"next-b"+(preview?" preview":"")}>
+                      {!preview&&<button className="btn" onClick={()=>{const [,,s,i]=nextUp.k.split("-");setUndo10({k:nextUp.k,b,s,i,name:ex.n,id:nextUp.item.id});toggle(nextUp.k);setLogQuick(null);}}><Check/> DONE</button>}
                       <button className="btn-ghost" onClick={()=>flip(hk)} aria-expanded={op}>{op?"Hide":"How to"}</button>
                     </div>
-                    {week>=V10_FROM&&+dayDate===+todayMid()&&["bench","ohp","squat","dl","calfSol"].includes(nextUp.item.id)&&<>
-                      <button className="btn-ghost wide" style={{marginTop:9,minHeight:44}} onClick={()=>{setLiftK(nextUp.item.id==="calfSol"?"sol":nextUp.item.id);setLogQuick(logQuick===nextUp.k?null:nextUp.k);}}>Log last set</button>
-                      {logQuick===nextUp.k&&<div className="quick10">
-                        <input aria-label="Weight in pounds" className="inp" inputMode="decimal" type="number" placeholder="lb" value={liftWt} onChange={e=>setLiftWt(e.target.value)}/>
-                        <input aria-label="Repetitions" className="inp" inputMode="numeric" type="number" placeholder="Reps" value={liftReps} onChange={e=>setLiftReps(e.target.value)}/>
-                        <input aria-label="Reps in reserve" className="inp" type="number" inputMode="numeric" placeholder="Left" value={liftRpe} onChange={e=>setLiftRpe(e.target.value)}/>
-                        <button className="btn" onClick={addLift}>{liftSaved?"Saved":"Save set"}</button>
-                        <div className="hint10" style={{gridColumn:"1/-1"}}>Main lift only. Enter reps left from 0 to 5. Use Records to correct a log.</div>
-                      </div>}
-                    </>}
-                  </div>);
-              })():totalItems>0&&(
+                  </section>);
+              })():totalItems>0&&doneCount===totalItems&&!paused&&!dayClosed&&(
                 <div className="alldone"><Check/><span><b>All {totalItems} done.</b> Untick anything below to change it.</span></div>
               )}
+
+              {tools}
+              {preview&&<div className="hint10">Preview · Short and swap choices save to this day. Log completed work on its date.</div>}
 
               {isV9(week)&&!plan.am.length&&!plan.pm.length&&(
                 <Block label={plan.label} color="var(--tx)"><div className="pad body">{plan.offMsg||"Nothing today. This is part of the plan."}</div></Block>
               )}
               {(!isV9(week)||plan.am.length>0)&&(
-              <Block rows count={tStat.am.total?`${tStat.am.done}/${tStat.am.total}`:null} label={isV9(week)?(amName==="ACADEMY PT"?amName:`${amName} · ${plan.label}`):`${isV7(week)?"FIRST":"AM"} · ${plan.label}`} badge={plan.dl?(isV7(week)?"LIGHT RUN WEEK":"DELOAD"):plan.strain==="high"?"HIGH STRAIN":null}>
+              <Block rows count={tStat.am.total?`${tStat.am.done}/${tStat.am.total}`:null} label={isV9(week)?(amName==="ACADEMY PT"?amName:plan.pm.length?"First block":"Full session"):`${isV7(week)?"FIRST":"AM"} · ${plan.label}`} badge={plan.dl?(isV7(week)?"LIGHT RUN WEEK":"DELOAD"):plan.strain==="high"?"HIGH STRAIN":null}>
                 {plan.am.length>0
-                  ?plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&nextUp.k===k}/>;})
+                  ?plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})
                   :<div className="pad body">Nothing in this block today.</div>}
               </Block>)}
 
@@ -1060,14 +1096,14 @@ function App(){
                     </div>
                   </Block>
                 ):(
-                  <Block rows count={tStat.pm.total?`${tStat.pm.done}/${tStat.pm.total}`:null} label={isV9(week)?(pmName==="THEN"?"THEN · Lifting + Core":`${pmName} · ${plan.label}`):isV7(week)?"THEN · Lifting":"PM · Second Session"} color="var(--tx)" badge={isV9(week)?(anyTime?"NO CLASS · ANY TIME":pmName==="THEN"?"SAME SESSION, OR 6+ H LATER":null):isV7(week)?"SAME SESSION, OR 6+ H LATER":"≥4–5 H AFTER AM"}>
-                    {plan.pm.map((item,i)=>{const k=`${b}-pm-${i}`;return<ExItem key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&nextUp.k===k}/>;})}
+                  <Block rows count={tStat.pm.total?`${tStat.pm.done}/${tStat.pm.total}`:null} label={isV9(week)?(pmName==="THEN"?"Then · Lifting + core":pmName==="EVENING"?"Evening session":pmName==="BEFORE NOON"?"Before noon":"Full session"):isV7(week)?"THEN · Lifting":"PM · Second Session"} color="var(--tx)" badge={isV9(week)?(anyTime?"NO CLASS · ANY TIME":pmName==="THEN"?"SAME SESSION, OR 6+ H LATER":null):isV7(week)?"SAME SESSION, OR 6+ H LATER":"≥4–5 H AFTER AM"}>
+                    {plan.pm.map((item,i)=>{const k=`${b}-pm-${i}`;return<ExItem readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})}
                   </Block>
                 )}
               </div>
 
               {(()=>{
-                if(activeHold)return null;
+                if(activeHold||dayClosed||(!isNow&&!preview))return null;
                 const rd=buildDay(week,dow,dtf(week,dow),{...ctx,sub:null,trend:trendFor(H,week,dow,tdy)});
                 const isRunDay=[...rd.am,...rd.pm].some(x=>RUNIDS.includes(x.id));
                 const cur=subs[b]||null;
@@ -1080,7 +1116,7 @@ function App(){
                           {[{k:null,n:"Run"},...SUB_OPTS.filter(o=>o.k!=="walk"||!(blockedForImpact||trend>0||holds>0||(mGate.k!=="go"&&mGate.k!=="unrated")))].map(o=>{
                             const on=cur===o.k;
                             return <button key={String(o.k)} onClick={()=>{
-                              if(week>=V10_FROM&&cur!==o.k&&["am","pm"].some(s=>plan[s].some((x,i)=>done[b+"-"+s+"-"+i]&&(RUNIDS.includes(x.id)||RIDEIDS.includes(x.id)||x.id==="primer")))){
+                              if(cur!==o.k&&["am","pm"].some(s=>plan[s].some((x,i)=>done[b+"-"+s+"-"+i]&&(RUNIDS.includes(x.id)||RIDEIDS.includes(x.id)||x.id==="primer")))){
                                 window.alert("A related item is already checked. Correct that check first if it was a mistake. Do not replace work you completed.");return;
                               }
                               setSubs(x=>({...x,[b]:o.k}));
@@ -1097,7 +1133,7 @@ function App(){
                 );
               })()}
 
-              {isAcademy(week)&&(plan.cls!=="off"||(acad[b]||[]).length>0)&&(
+              {isPastOrToday&&isAcademy(week)&&(plan.cls!=="off"||(acad[b]||[]).length>0)&&(
                 <div>
                   <Block label="Academy PT · Quick Log" color="var(--tx-2)" badge={(acad[b]||[]).length?`${(acad[b]||[]).length} LOGGED`:null}>
                     <div className="pad">
@@ -1107,18 +1143,18 @@ function App(){
                             className={"opt"+(on?" on":"")}>{t}</button>);})}
                       </div>
                       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
-                        <div><label className="lab">DT / mat min</label><input className="inp" type="number" inputMode="numeric" value={acadForm.dt} onChange={e=>setAcadForm(x=>({...x,dt:e.target.value}))} placeholder="0"/></div>
-                        <div><label className="lab">Push-ups</label><input className="inp" type="number" inputMode="numeric" value={acadForm.pu} onChange={e=>setAcadForm(x=>({...x,pu:e.target.value}))} placeholder="est."/></div>
-                        <div><label className="lab">Jumps</label><input className="inp" type="number" inputMode="numeric" value={acadForm.jumps} onChange={e=>setAcadForm(x=>({...x,jumps:e.target.value}))} placeholder="jacks, burpees"/></div>
+                        <div><label className="lab" htmlFor="blp-field-1">DT / mat min</label><input id="blp-field-1" className="inp" type="number" inputMode="numeric" value={acadForm.dt} onChange={e=>setAcadForm(x=>({...x,dt:e.target.value}))} placeholder="0"/></div>
+                        <div><label className="lab" htmlFor="blp-field-2">Push-ups</label><input id="blp-field-2" className="inp" type="number" inputMode="numeric" value={acadForm.pu} onChange={e=>setAcadForm(x=>({...x,pu:e.target.value}))} placeholder="est."/></div>
+                        <div><label className="lab" htmlFor="blp-field-3">Jumps</label><input id="blp-field-3" className="inp" type="number" inputMode="numeric" value={acadForm.jumps} onChange={e=>setAcadForm(x=>({...x,jumps:e.target.value}))} placeholder="jacks, burpees"/></div>
                       </div>
                       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6,margin:"8px 0"}}>
                         {["PT shoes","Boots","Other"].map(t=>{const on=acadForm.shoes===t;return(
                           <button key={t} onClick={()=>setAcadForm(x=>({...x,shoes:t}))} className={"opt"+(on?" on":"")}>{t}</button>);})}
                       </div>
                       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
-                        <div><label className="lab">Session min</label><input className="inp" type="number" inputMode="numeric" value={acadForm.dur} onChange={e=>setAcadForm(x=>({...x,dur:e.target.value}))} placeholder="min"/></div>
-                        <div><label className="lab">Running min</label><input className="inp" type="number" inputMode="numeric" value={acadForm.run} onChange={e=>setAcadForm(x=>({...x,run:e.target.value}))} placeholder="est."/></div>
-                        <div><label className="lab">How hard 1–10</label><input className="inp" type="number" inputMode="numeric" value={acadForm.rpe} onChange={e=>setAcadForm(x=>({...x,rpe:e.target.value}))} placeholder="—"/></div>
+                        <div><label className="lab" htmlFor="blp-field-4">Session min</label><input id="blp-field-4" className="inp" type="number" inputMode="numeric" value={acadForm.dur} onChange={e=>setAcadForm(x=>({...x,dur:e.target.value}))} placeholder="min"/></div>
+                        <div><label className="lab" htmlFor="blp-field-5">Running min</label><input id="blp-field-5" className="inp" type="number" inputMode="numeric" value={acadForm.run} onChange={e=>setAcadForm(x=>({...x,run:e.target.value}))} placeholder="est."/></div>
+                        <div><label className="lab" htmlFor="blp-field-6">How hard 1–10</label><input id="blp-field-6" className="inp" type="number" inputMode="numeric" value={acadForm.rpe} onChange={e=>setAcadForm(x=>({...x,rpe:e.target.value}))} placeholder="—"/></div>
                       </div>
                       <button className="btn wide" style={{marginTop:10}} onClick={addAcad}>LOG SESSION</button>
                       {(acad[b]||[]).length>0&&(
@@ -1152,7 +1188,7 @@ function App(){
               )}
 
               {isPastOrToday&&week>=NEW_FROM&&(
-                <div>
+                <div id="day-status">
                   <Block label="How Did This Day Go?" color="var(--tx-3)" badge={status[b]?status[b].toUpperCase():null}>
                     <div className="pad">
                       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6}}>
@@ -1181,7 +1217,29 @@ function App(){
             </>
           )}
 
-          { }
+          {unresolved.length>0&&week<V10_FROM&&(
+            <div>
+              <Note color="var(--tx)">
+                <strong className="k" style={{color:"var(--tx)"}}>Did these happen?</strong> Unmarked days are unknown. Add a status only if you remember.
+                {unresolved.map(u=>(
+                  <div key={u.k} style={{display:"flex",alignItems:"center",gap:6,marginTop:8,flexWrap:"wrap"}}>
+                    <span style={{flex:"1 1 140px",fontSize:12.5}}><strong style={{color:"var(--tx)"}}>{DAYS[u.d]} {fmtDate(u.date)}</strong> · {u.label}</span>
+                    {[["done","Done"],["skipped","Skipped"],["sick","Sick"]].map(([v,n])=>(
+                      <button key={v} className="btn-ghost sm" onClick={()=>setStatus(p=>({...p,[u.k]:v}))}>{n}</button>))}
+                  </div>
+                ))}
+              </Note>
+            </div>
+          )}
+
+          {daysToTest!=null&&daysToTest>=(isV9(week)?8:0)&&daysToTest<=21&&plan.taper==null&&(
+            <div>
+              <Note>
+                <strong className="k" style={{color:"var(--test)"}}>{nextTest.label} in {daysToTest} days ({fmtDate(nextTest.d)}).</strong> {week>=30&&+nextTest.d===+gradT?<>The last month is written day by day, so follow each day. No max effort of any event inside 10 days.</>:<>The taper fires {nextTest.d>=dateOf(ACADEMY_WK,0)?`${ACAD_TAPER_WINDOW}`:`${TAPER_WINDOW}`} days out on its own. Until then, train as written — and no max effort of any event inside 10 days.</>}
+              </Note>
+            </div>
+          )}
+
           {(()=>{
             if(!isPastOrToday)return null;
             const correction=()=>window.confirm("Correct a mistaken report? Keep true symptoms on record and use the recovery control after symptoms settle.");
@@ -1210,7 +1268,7 @@ function App(){
             };
             return(
               <div>
-                <div id="report-shins" style={{scrollMarginTop:72}}/>
+                <div id="report-shins" tabIndex={-1}/>
                 <Block label="Shins" color={activeHold||sBad?"var(--warn)":null} badge={activeHold?(activeHold.clinical?"STOP":"HOLD"):sVerdict&&sVerdict.k!=="ask"?(sVerdict.k==="carry"?"OK":sVerdict.k==="backoff"?"BACK OFF":"STOP"):rtr?`RETURN · STAGE ${rtr}/8`:null}>
                   <div className="pad">
                     {!open?(
@@ -1275,7 +1333,8 @@ function App(){
             );
           })()}
 
-          <div>
+          {isPastOrToday&&<>
+          <div id="calis-warnings">
             <Block label="Other Warning Signs · Push-Ups &amp; Sit-Ups" color={calisHit?"var(--warn)":null} badge={calisHit?`${calisHit} HIT`:null}>
               <div className="pad">
                 {!(warnOpen||calisHit>0)?(
@@ -1286,7 +1345,7 @@ function App(){
                     {CALIS_FLAGS.map((f,i)=>{
                       const k=`${b}-c${i}`,on=!!flags[k];
                       return(
-                        <button key={i} className="flag" onClick={()=>setFlags(p=>({...p,[k]:!p[k]}))}>
+                        <button key={i} className="flag" aria-pressed={!!on} onClick={()=>setFlags(p=>({...p,[k]:!p[k]}))}>
                           <span className={"flag-b"+(on?" on":"")}>{on&&<CheckSm/>}</span>
                           <span className={"flag-t"+(on?" on":"")}>{f}</span>
                         </button>
@@ -1309,9 +1368,9 @@ function App(){
                 ):(
                   <>
                     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
-                      <div><label className="lab">Sleep (h)</label><input className="inp" type="number" inputMode="decimal" value={(ready[b]||{}).sleep||""} onChange={e=>setReady(p=>({...p,[b]:{...(p[b]||{}),sleep:e.target.value,base:rhrBase}}))} placeholder="h"/></div>
-                      <div><label className="lab">Resting HR</label><input className="inp" type="number" inputMode="numeric" value={(ready[b]||{}).rhr||""} onChange={e=>setReady(p=>({...p,[b]:{...(p[b]||{}),rhr:e.target.value,base:rhrBase}}))} placeholder="bpm"/></div>
-                      <div><label className="lab">Soreness 0–10</label><input className="inp" type="number" inputMode="numeric" value={(ready[b]||{}).sore??""} onChange={e=>setReady(p=>({...p,[b]:{...(p[b]||{}),sore:e.target.value,base:rhrBase}}))} placeholder="—"/></div>
+                      <div><label className="lab" htmlFor="blp-field-7">Sleep (h)</label><input id="blp-field-7" className="inp" type="number" inputMode="decimal" value={(ready[b]||{}).sleep||""} onChange={e=>setReady(p=>({...p,[b]:{...(p[b]||{}),sleep:e.target.value,base:rhrBase}}))} placeholder="h"/></div>
+                      <div><label className="lab" htmlFor="blp-field-8">Resting HR</label><input id="blp-field-8" className="inp" type="number" inputMode="numeric" value={(ready[b]||{}).rhr||""} onChange={e=>setReady(p=>({...p,[b]:{...(p[b]||{}),rhr:e.target.value,base:rhrBase}}))} placeholder="bpm"/></div>
+                      <div><label className="lab" htmlFor="blp-field-9">Soreness 0–10</label><input id="blp-field-9" className="inp" type="number" inputMode="numeric" value={(ready[b]||{}).sore??""} onChange={e=>setReady(p=>({...p,[b]:{...(p[b]||{}),sore:e.target.value,base:rhrBase}}))} placeholder="—"/></div>
                     </div>
                     {rdy.k!=="unrated"&&<div style={{marginTop:12}}><Gate info={rdy}/></div>}
                     <div className="fine" style={{marginTop:12}}>Not required. If you log it: sleep 7.5 h+, resting heart rate within 3 beats of your average ({rhrBase}) and soreness 3 or less is green. {isV9(week)?"Three nights under 6.5 hours is a bad week: the order to cut in is on the Plan tab.":"The rule that matters: two hard sessions in a row that feel worse at the same power, or three nights under 6.5 hours, and the threshold ride becomes an easy ride that week."} Protect sleep and fuel class work.</div>
@@ -1320,13 +1379,21 @@ function App(){
               </div>
             </Block>
           </div>
+          </>}
+          {streak>0&&isNow&&<div className="week-summary">{streak}-day streak · {ph.name}</div>}
         </div>
       )}
 
       { }
       {tab==="plan"&&(
         <div className="pane" key="plan">
-          {nextTest&&<div className="assessment10"><strong>{nextTest.label} · {fmtDate(nextTest.d)}</strong>Male 18–29 minimums in order · 35 sit-ups / 62.1 s / 26 push-ups / 13:16. Confirm age band on test day. A date never clears symptoms.</div>}
+          {nextTest&&<section className="assessment10">
+            <div className="eyebrow"><Ink name="test" size={16}/>Next assessment<span>{daysToTest===0?"Today":daysToTest===1?"Tomorrow":daysToTest+" days"}</span></div>
+            <h2>{nextTest.label} · {fmtDate(nextTest.d)}</h2>
+            <div className="events">{["Sit-ups","300 m","Push-ups","1.5 mile"].map((label,i)=><div key={label}><small>{label}</small><b>{["35","62.1 s","26","13:16"][i]}</b></div>)}</div>
+            <p className="fine">Male 18–29 minimums in test order. Confirm your age band on test day. A date never clears symptoms.</p>
+            {activeHold&&<p className="note warn" role="alert">Shin hold active. Tell staff before participating.</p>}
+          </section>}
           <Fold id="progress10" f={F} title="HOW TO PROGRESS" sum="Full, short or skip · simple weekly check">
             <div className="body">{PROGRESS10}<br/><br/>{SKILL10}<br/><br/>Use Short when work would cost study or sleep. Skip when sick, in pain, exhausted, or after 8/10 PT. Never stack missed days. Log PT after dismissal, including zero run minutes for circuits. Blank means unknown.<br/><br/>Every three logged weeks compare your actual running, hardest day, clean practice reps and next-morning symptoms. Restore routine work first. Add only one training variable after two comfortable repeat sessions. Ask staff about a gap in running practice before adding anything.</div>
           </Fold>
@@ -1382,8 +1449,8 @@ function App(){
               </div>
             )}
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-              <div><label className="lab">Date</label><input className="inp" type="date" value={newTest} onChange={e=>setNewTest(e.target.value)}/></div>
-              <div><label className="lab">Label</label><input className="inp text" type="text" value={newTestLbl} onChange={e=>setNewTestLbl(e.target.value)} placeholder="e.g. Week 6 PT test"/></div>
+              <div><label className="lab" htmlFor="blp-field-10">Date</label><input id="blp-field-10" className="inp" type="date" aria-label="Assessment date" value={newTest} onChange={e=>setNewTest(e.target.value)}/></div>
+              <div><label className="lab" htmlFor="blp-field-11">Label</label><input id="blp-field-11" className="inp text" type="text" aria-label="Assessment name" value={newTestLbl} onChange={e=>setNewTestLbl(e.target.value)} placeholder="e.g. Week 6 PT test"/></div>
             </div>
             <button className="btn wide" style={{marginTop:10}} onClick={addTest}>ADD TEST DATE</button>
           </Fold>
@@ -1529,24 +1596,24 @@ function App(){
       { }
       {tab==="fuel"&&(
         <div className="pane" key="fuel">
-          <div className="hint10"><strong>{!fuelReady10||!gateOK||!nutri?"Fuel for maintenance.":"Check recovery before changing intake."}</strong> Eat regular meals. Bring a chicken and rice bowl, fruit and Greek yogurt for permitted breaks. Add an easy carb snack on PT or mat days. Keep portions steady through the first assessment and three fully logged PT weeks. A calculator requires recent weight, sleep, training estimates and all four scores. No wearable needed.</div>
+          <div className="fuel-focus"><div className="eyebrow"><Ink name="food"/>Today’s priority</div><strong>{!fuelReady10||!gateOK||!nutri?"Fuel for maintenance.":"Check recovery before changing intake."}</strong> Eat regular meals. Bring a chicken and rice bowl, fruit and Greek yogurt for permitted breaks. Add an easy carb snack on PT or mat days. Keep portions steady through the first assessment and three fully logged PT weeks. A calculator requires recent weight, sleep, training estimates and all four scores. No wearable needed.</div>
           <Fold id="f14" f={F} def={!nutri||exStale} sum={[body.bw&&`${body.bw} lb`,body.bf&&`${body.bf}%`,body.ex&&`${body.ex} kcal/day`].filter(Boolean).join(" · ")} title={<>BODY STATS</>}>
             <div className="fine" style={{marginBottom:12}}>Numbers are estimates. A weigh-in updates bodyweight only. Recheck body fat every 4–5 weeks if you use the calculator.</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
-              <div><label className="lab">Bodyweight</label><input className="inp" value={body.bw} onChange={e=>setBody(p=>({...p,bw:e.target.value,bwAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="lbs"/></div>
-              <div><label className="lab">Body fat</label><input className="inp" value={body.bf} onChange={e=>setBody(p=>({...p,bf:e.target.value,bfAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="%"/></div>
+              <div><label className="lab" htmlFor="blp-field-12">Bodyweight</label><input id="blp-field-12" className="inp" value={body.bw} onChange={e=>setBody(p=>({...p,bw:e.target.value,bwAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="lbs"/></div>
+              <div><label className="lab" htmlFor="blp-field-13">Body fat</label><input id="blp-field-13" className="inp" value={body.bf} onChange={e=>setBody(p=>({...p,bf:e.target.value,bfAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="%"/></div>
             </div>
             <div style={{marginTop:10}}>
-              <label className="lab">Training burn — kcal/day averaged over the week</label>
+              <label className="lab" htmlFor="blp-field-14">Training burn — kcal/day averaged over the week</label>
               <div style={{display:"flex",gap:8}}>
-                <input className="inp" style={{flex:1}} value={body.ex} onChange={e=>setBody(p=>({...p,ex:e.target.value,exAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="kcal"/>
+                <input id="blp-field-14" className="inp" style={{flex:1}} value={body.ex} onChange={e=>setBody(p=>({...p,ex:e.target.value,exAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="kcal"/>
                 <button className="btn-ghost" style={{flexShrink:0}} onClick={()=>setBody(p=>({...p,exAt:isoOf(todayMid())}))}>Still right</button>
               </div>
               <div className="fine" style={{marginTop:8}}>Use a recent weekly estimate only if available. Training burn is uncertain. Leave it blank and use your food and weight trend if you have no estimate. {exStale?"No current estimate confirmed.":""}</div>
             </div>
             <div style={{marginTop:10}}>
-              <label className="lab">Sleep — average hours a night, last 7 days</label>
-              <input className="inp" value={body.sleep||""} onChange={e=>setBody(p=>({...p,sleep:e.target.value,sleepAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="h"/>
+              <label className="lab" htmlFor="blp-field-15">Sleep — average hours a night, last 7 days</label>
+              <input id="blp-field-15" className="inp" value={body.sleep||""} onChange={e=>setBody(p=>({...p,sleep:e.target.value,sleepAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="h"/>
               <div className="fine" style={{marginTop:8}}>Under 7 hours, stay at maintenance. Aim for 7–9 hours. Recheck every couple of weeks{body.sleep&&!sleepFresh?<strong style={{color:"var(--caution)"}}> — your entry is over 14 days old and is being ignored until you update it</strong>:""}.</div>
             </div>
             <div style={{marginTop:12}}>
@@ -1662,8 +1729,16 @@ function App(){
       { }
       {tab==="records"&&(
         <div className="pane" key="records">
-          <div className="hint10"><strong>Last recorded</strong> · {["situps","t300","pushups","run15"].map((key,i)=>{const x=[...scores].reverse().find(z=>z[key]!=null);return <div key={key}>{["Sit-ups","300 m","Push-ups","1.5 mile"][i]} · {x?x[key]+" · "+x.iso+(daysBetween(parseISO(x.iso),todayMid())>56?" · historical":""):"No result"}</div>;})}</div>
-          <h2 className="grp">Log</h2>
+          <section className="records-lead">
+            <div className="eyebrow">Last recorded<button className="inline-link" onClick={()=>{setFolds(p=>({...p,f30:true}));requestAnimationFrame(()=>document.getElementById("data-heading")?.scrollIntoView())}}>Backup</button></div>
+            <div className="scores">{["situps","t300","pushups","run15"].map((key,i)=>{
+              const x=[...scores].reverse().find(z=>z[key]!=null&&z[key]!=="");
+              const dated=x?.iso&&validIso(x.iso), t=dated?parseISO(x.iso):null;
+              return <div key={key}><span>{["Sit-ups","300 m","Push-ups","1.5 mile"][i]}</span><b>{x?x[key]+(i===1?" s":""):"—"}</b>
+                <small>{!x?"No result":dated?fmtDate(t)+(daysBetween(t,todayMid())>56?" · Historical":""):"Undated"}</small></div>;
+            })}</div>
+          </section>
+          <h2 className="grp">Log · {fmtDate(todayMid())}</h2>
           <Fold id="f22" f={F} def sum={lifts.length?(x=>`${(LIFTS.find(L=>L.k===x.k)||{n:x.k}).n.split(" (")[0]} ${x.wt} lb × ${x.reps}`)(lifts[lifts.length-1]):"Nothing logged"} title={<>LIFT LOG · e1RM</>}>
             <div className="fine" style={{marginBottom:12}}>Log the last main set and how many good reps remained. Estimates are references only. Increase the smallest step after two full sessions at the top of the range. Keep alternative lifts separate.</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6,marginBottom:10}}>
@@ -1671,10 +1746,10 @@ function App(){
                 <button key={L.k} onClick={()=>setLiftK(L.k)} className={"opt"+(on?" on":"")}>{L.n}</button>);})}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
-              <input className="inp" style={{flex:1}} value={liftWt} onChange={e=>setLiftWt(e.target.value)} type="number" inputMode="decimal" placeholder="lb"/>
-              <input className="inp" style={{flex:1}} value={liftReps} onChange={e=>setLiftReps(e.target.value)} type="number" inputMode="numeric" placeholder="reps"/>
-              <input className="inp" style={{flex:1}} value={liftRpe} onChange={e=>setLiftRpe(e.target.value)} type="number" inputMode="decimal" placeholder="reps left"/>
-              <button className="btn" style={{gridColumn:"1 / -1"}} onClick={addLift}>LOG</button>
+              <input className="inp" style={{flex:1}} aria-label="Weight in pounds" value={liftWt} onChange={e=>setLiftWt(e.target.value)} type="number" inputMode="decimal" placeholder="lb"/>
+              <input className="inp" style={{flex:1}} aria-label="Repetitions" value={liftReps} onChange={e=>setLiftReps(e.target.value)} type="number" inputMode="numeric" placeholder="reps"/>
+              <input className="inp" style={{flex:1}} aria-label="Reps left" value={liftRpe} onChange={e=>setLiftRpe(e.target.value)} type="number" inputMode="decimal" placeholder="reps left"/>
+              <button className="btn" style={{gridColumn:"1 / -1"}} onClick={()=>addLift()}>LOG</button>
             </div>
             <div style={{marginTop:14,display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
               {LIFTS.map(L=>{
@@ -1702,19 +1777,19 @@ function App(){
               </div>
             )}
           </Fold>
-          <Fold id="f21" f={F} sum={`Push-ups ${puMax} · sit-ups ${suMax}${latest("run15")?` · 1.5 mile ${latest("run15")}`:""}`} title={<>LOG A TEST</>}>
+          <Fold id="f21" f={F} sum={`Push-ups ${latest("pushups")??"—"} · sit-ups ${latest("situps")??"—"}${latest("run15")?` · 1.5 mile ${latest("run15")}`:""}`} title={<>LOG A TEST</>}>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
               {[[logPU,setLogPU,"Push-ups (1-min)","reps","number"],[logSU,setLogSU,"Sit-ups (1-min)","reps","number"]].map(([val,setter,label,ph2,type])=>(
                 <div key={label}>
-                  <label className="lab">{label}</label>
-                  <input className="inp" value={val} onChange={e=>setter(e.target.value)} type={type} inputMode="numeric" placeholder={ph2}/>
+                  <span className="lab">{label}</span>
+                  <input aria-label={label} className="inp" value={val} onChange={e=>setter(e.target.value)} type={type} inputMode="numeric" placeholder={ph2}/>
                 </div>
               ))}
               {[[logPUsp,setLogPUsp,"Push-up splits","15/30/45/60"],[logSUsp,setLogSUsp,"Sit-up splits","15/30/45/60"],
                 [logRun,setLogRun,"1.5-Mile Run","MM:SS"],[log300,setLog300,"300m Run","SS.s"]].map(([val,setter,label,ph2])=>(
                 <div key={label}>
-                  <label className="lab">{label}</label>
-                  <input className="inp" value={val} onChange={e=>setter(e.target.value)} type="text" placeholder={ph2}/>
+                  <span className="lab">{label}</span>
+                  <input aria-label={label} className="inp" value={val} onChange={e=>setter(e.target.value)} type="text" placeholder={ph2}/>
                 </div>
               ))}
             </div>
@@ -1724,7 +1799,7 @@ function App(){
           <Fold id="f26" f={F} sum={weights.length?`${weights[weights.length-1].bw} lb`:"Nothing logged"} title={<>LOG BODYWEIGHT</>}>
             <div className="fine" style={{marginBottom:12}}>Weigh 2–4× a week, same time of day. The Fuel tab turns these into a trend — the daily number is noise around it.</div>
             <div style={{display:"flex",gap:10}}>
-              <input className="inp" style={{flex:1}} value={logBW} onChange={e=>setLogBW(e.target.value)} type="number" inputMode="decimal" placeholder="lbs"/>
+              <input className="inp" style={{flex:1}} aria-label="Bodyweight" value={logBW} onChange={e=>setLogBW(e.target.value)} type="number" inputMode="decimal" placeholder="lbs"/>
               <button className="btn" style={{padding:"0 26px",flexShrink:0}} onClick={addWeight}>LOG</button>
             </div>
             {wt&&wt.pts.length>=2&&(()=>{const diff=wt.trend-wt.first.tr,down=diff<0;return(
@@ -1735,11 +1810,12 @@ function App(){
             );})()}
             {weights.length>0&&<div style={{marginTop:14,display:"flex",gap:7,flexWrap:"wrap"}}>{[...weights].slice(-8).reverse().map((w,i)=><div key={i} className="chipw"><span style={{fontWeight:800,color:"var(--tx)"}}>{w.bw}</span> · {w.iso?fmtDate(parseISO(w.iso)):`Wk ${w.week}`}</div>)}</div>}
           </Fold>
-          <Fold id="f24" f={F} sum={runLog[week]!=null?`${runLog[week]} min logged`:"Not logged"} title={<>LOG WEEK {week} RUNNING MINUTES</>}>
-            <div className="fine" style={{marginBottom:12}}>Actual minutes of {isAcademy(week)?"YOUR OWN running (academy PT is added from the quick log)":"running"} this week — what you did, not what was written. This drives the collapse detector. Prescribed: <strong style={{color:"var(--tx-2)"}}>{weekSummary(week,{...ctx,planOf}).own} min</strong>.</div>
+          <Fold id="f24" f={F} sum={runLog[logWeek]!=null?`${runLog[logWeek]} min logged`:"Not logged"} title={<>LOG WEEK {logWeek} RUNNING MINUTES</>}>
+            <div className="week-edit"><button aria-label="Previous running week" className="arr" disabled={logWeek<=1} onClick={()=>{setLogWeek(w=>w-1);setLogRM("")}}><Ink name="back"/></button>Week of {fmtDate(dateOf(logWeek,0))}<button aria-label="Next running week" className="arr" disabled={logWeek>=Math.min(TOTAL_WEEKS,realWk)} onClick={()=>{setLogWeek(w=>w+1);setLogRM("")}}><Ink name="forth"/></button></div>
+            <div className="fine" style={{marginBottom:12}}>Actual minutes of {isAcademy(logWeek)?"YOUR OWN running (academy PT is added from the quick log)":"running"} this week — what you did, not what was written. This drives the collapse detector. Prescribed: <strong style={{color:"var(--tx-2)"}}>{weekSummary(logWeek,{...ctx,planOf}).own} min</strong>.</div>
             <div style={{display:"flex",gap:10}}>
-              <input className="inp" style={{flex:1}} value={logRM} onChange={e=>setLogRM(e.target.value)} type="number" inputMode="decimal" placeholder={runLog[week]!=null?String(runLog[week]):"min"}/>
-              <button className="btn" style={{padding:"0 26px",flexShrink:0}} onClick={()=>{const v=parseFloat(logRM);if(isNaN(v))return;setRunLog(p=>({...p,[week]:v}));setLogRM("");}}>LOG</button>
+              <input className="inp" style={{flex:1}} aria-label="Actual weekly running minutes" value={logRM} onChange={e=>setLogRM(e.target.value)} type="number" inputMode="decimal" placeholder={runLog[logWeek]!=null?String(runLog[logWeek]):"min"}/>
+              <button className="btn" style={{padding:"0 26px",flexShrink:0}} onClick={()=>{const v=parseFloat(logRM);if(!Number.isFinite(v)||v<0||logWeek>realWk){window.alert("Enter minutes for a started week, including zero when appropriate.");return;}setRunLog(p=>({...p,[logWeek]:v}));setLogRM("");}}>LOG</button>
             </div>
             {Object.keys(runLog).length>0&&<div style={{marginTop:14,display:"flex",gap:7,flexWrap:"wrap"}}>{Object.entries(runLog).sort((a,b)=>b[0]-a[0]).slice(0,8).map(([w,v])=><div key={w} className="chipw">{runWkLabel(Number(w))} · <span style={{fontWeight:800,color:"var(--tx)"}}>{v}</span> min</div>)}</div>}
           </Fold>
@@ -1798,7 +1874,7 @@ function App(){
               ))}
             </Fold>
           )}
-          <Fold id="f23" f={F} sum={`${Math.max(0,MAX_300_EFFORTS-effortsUsed)} of ${MAX_300_EFFORTS} available`} title={<>300M EFFORT TOKENS · BEFORE JAN 4</>}>
+          <Fold id="f23" f={F} sum={`${Math.max(0,MAX_300_EFFORTS-effortsUsed)} of ${MAX_300_EFFORTS} available`} title={<>300 M EFFORTS · BEFORE THE ACADEMY</>}>
             <div style={{display:"flex",gap:8,marginBottom:10}}>
               {Array.from({length:MAX_300_EFFORTS},(_,i)=>(
                 <div key={i} className={"stat"+(i<effortsUsed?" warn":"")} style={{flex:1}}>
@@ -1821,8 +1897,8 @@ function App(){
                 ["hopL","10 hops L (0–10)"],["hopR","10 hops R (0–10)"],
                 ["raiseL","Heel raises L"],["raiseR","Heel raises R"]].map(([k,lbl])=>(
                 <div key={k}>
-                  <label className="lab">{lbl}</label>
-                  <input className="inp" value={scr[k]} onChange={e=>setScr(v=>({...v,[k]:e.target.value}))} type="number" inputMode="decimal" placeholder="—"/>
+                  <span className="lab">{lbl}</span>
+                  <input aria-label={lbl} className="inp" value={scr[k]} onChange={e=>setScr(v=>({...v,[k]:e.target.value}))} type="number" inputMode="decimal" placeholder="—"/>
                 </div>
               ))}
             </div>
@@ -1847,7 +1923,7 @@ function App(){
               </div>
             )}
           </Fold>
-          <h2 className="grp">Your data</h2>
+          <h2 id="data-heading" className="grp">Your data</h2>
           <Fold id="f30" f={F} title={<>BACK UP YOUR DATA</>}>
             <div className="fine" style={{marginBottom:12}}>Everything you have logged lives in this browser on this device and nowhere else. Clearing Safari's data, or a lost phone, takes it with it. Export a backup now and then — it is one file.</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
@@ -1856,29 +1932,19 @@ function App(){
             </div>
             {backupMsg&&<div className="fine" style={{marginTop:10,color:"var(--ok)"}}>{backupMsg}</div>}
             <div style={{marginTop:14}}>
-              <label className="lab">Restore from a backup file</label>
-              <input className="inp file" type="file" accept="application/json,.json" onChange={e=>{importData(e.target.files&&e.target.files[0]);e.target.value="";}}/>
+              <label className="lab" htmlFor="blp-field-19">Restore from a backup file</label>
+              <input id="blp-field-19" className="inp file" type="file" accept="application/json,.json" onChange={e=>{importData(e.target.files&&e.target.files[0]);e.target.value="";}}/>
               <div className="fine" style={{marginTop:8}}>Restoring replaces everything on this device with the file. It asks before it does.</div>
             </div>
           </Fold>
           <div style={{textAlign:"center",padding:"10px 0 4px"}}>
-            <button className="btn-ghost" onClick={resetAll}>Reset all progress</button>
+            <button className="btn-ghost" onClick={resetAll} style={{color:"var(--warn)"}}>Reset all progress</button>
             <p className="fine" style={{marginTop:12}}>Progress saves to this device automatically.</p>
           </div>
         </div>
       )}
 
-      <nav className="tabbar" aria-label="Sections">
-        {[["today","Today"],["plan","Plan"],["fuel","Fuel"],["records","Records"]].map(([id,lbl])=>{
-          const Ico=TAB_ICONS[id];
-          return(
-            <button key={id} className={"tab"+(tab===id?" on":"")} onClick={()=>{setTab(id);window.scrollTo(0,0);}} aria-current={tab===id?"page":undefined}>
-              <Ico/>
-              <span className="tab-l">{lbl.toUpperCase()}</span>
-            </button>
-          );
-        })}
-      </nav>
+
     </div>
   );
 }
