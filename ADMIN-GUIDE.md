@@ -1,52 +1,45 @@
 # Changing the wedding website
 
-Find the thing you want to change, change it, and look over your changes. Nothing on the site changes until you tap **Publish**.
+Your website edits stay in this tab until you publish. In **Invitations & RSVPs**, saving changes the private list immediately.
 
-## Signing in
+## Start here
 
-Open the wedding website and add **/admin** to the end of the address. Type the password Jeff gave you and tap **Sign in**. You stay signed in on that phone for 30 days. If you type the password wrong five times, wait 15 minutes and try again.
+Open **/admin/** on the wedding site. Enter your password and tap **Sign in**. Use **Show** to check what you typed. After five incorrect tries, wait 15 minutes. On your iPhone, use **Share** and **Add to Home Screen** to keep the editor handy.
 
-## Finding what to change
+Under **Quick edits**, tap the photo, hotel link or ceremony time. Or search for a few words, like **bridge**, **river walk**, **parking** or **hotel deadline**. Each result shows its page and current value. Tap it to make a change.
 
-Type a few words in the box under **What would you like to change?**, or tap a page under **Or pick a page**. Tap a match to open it. If nothing matches, try different words. These examples show where to look.
+## Three quick changes
 
-1. **hotel deadline** finds the room block booking deadline.
-2. **ceremony time** finds the ceremony time on the Details page.
-3. **parking** finds the parking details and the parking question in the FAQ.
-4. **dress code** finds the dress code for the ceremony and for the after party.
-5. **registry link** finds the registry link.
-6. **wedding date** finds the wedding date.
-7. **pink** finds the pink colours.
-8. **Invitations & RSVPs** opens the private dashboard. Add or find guests there. Each invitation gets one code. Saving an invitation takes effect immediately.
-9. **welcome** finds the welcome message on the home page.
-10. **footer** finds the footer text at the bottom of every page.
+- **Cover photo** opens your photos. Tap a picture to put it in the draft. On **Home**, check the cover description and crop too. Preview the result on a phone.
+- **Hotel booking link** needs the full address beginning with **https://**. Tap **Save draft**. Check the room block deadline and hotel answer in FAQ. Add other hotels under **Travel & Stay**. That list appears with the first hotel.
+- **Ceremony time** appears beside the venue. Leave the schedule box checked to change both times together. Tap **Save draft**. Check the arrival answer in FAQ. Calendar times are separate under **Names, date & venue**. Without a start time the calendar stays all day.
 
-## Changing it
+## Pages and shared details
 
-Each thing has the right control: a box for words, a date picker, a time box, an on/off switch, a colour picker, or a choice list. Make your change and tap **Save change**. It goes into your tray.
+Browse **Wedding pages** or look under **Across the site** for the date, names, venue, email, calendar, footer, sharing picture, menu and colors. Open **Buttons & sharing** on a page for small labels and sharing text. Check anything you typed separately, including photo descriptions, story dates and wording on a picture.
 
-Lists, such as the FAQ, schedule, hotels, wedding party and gallery, show each item with **Edit**, **Move up**, **Move down** and **Remove**, and **Add one** at the bottom. When you finish editing an item, tap **Save changes** (**Add it** for a new one).
+On **Home**, put Countdown immediately before Save the Date for a single band. Move them apart for two headings. Set the wedding day and follow-up messages in Countdown. A blank follow-up keeps the wedding day greeting. Search **bridge** and choose **No photo** to hide the drawing. On **Travel & Stay**, choose a chapter for the river walk and tap **Save chapter to draft**. The link follows that chapter if you move it.
 
-## Photos
+## Pictures and lists
 
-Pick a photo already on the site, or tap **Choose from my phone**. You can add three new photos at a time. Each one is made the right size for you.
+Tap **Choose from my phone** to use up to three new pictures in one draft. Keep this tab open. Reloading loses new uploads. If a photo fails, try a smaller JPEG or choose one already on the site.
 
-## Reviewing and publishing
+Tap **Edit** for an item or **Add one** for a new one. Choose the picture, check its description and crop, then tap **Save draft** or **Add to draft**. Use **Move up** and **Move down** to reorder items. The three Home photos and the Gallery are separate.
 
-The bar at the bottom shows how many changes are ready. Tap **Review** to see **Here's what will change**. Lines marked **Please check** are worth a second look. Then choose:
+## Preview and publish
 
-- **Publish** puts it on the website. When you see **It's live**, it's done.
-- **Cancel** leaves the website exactly as it is. Your changes stay in the tray.
-- **See it first** gets a private preview.
+Tap the change count to inspect your draft. Tap **Review** to compare **Before** and **Draft**. Use **Edit** or **Discard** beside a change. **Keep editing** returns to the draft. Check any other changes that depend on the one you discard.
 
-## Undoing a change
+Tap **Preview changes** and open the page link beside an edit. Check the whole section and try its links. Hidden sections only appear when turned on. Close the preview tab to return. Tap **Publish** and confirm when you are ready. Wait for the editor to confirm. **Publish locally** changes only a practice copy.
 
-Right after publishing, tap **Undo this**. For an older change, tap **Recent changes** at the top, then **Undo this** on the one you want and **Yes, undo**.
+## Fix a mistake
 
-## If something looks wrong
+After publishing, tap **Undo this** and confirm. For an older update, open **History**, choose **Undo this**, then **Yes, undo**. This reverses the changes published together. If someone has changed the same thing since, compare versions before deciding how to fix it.
 
-- Nothing changes unless you tap **Publish**.
-- Published something you don't like? Tap **Undo this**.
-- If a change doesn't work on the site, it is put back for you.
-- Things like button shapes or the layout of a page can't be changed here. Ask Jeff.
-- Still stuck? Tell Jeff.
+If you lose your connection, keep this tab open and try again. If a publish might have gone through, check **History** first. Saved text usually survives refreshing this tab. Unfinished typing, new uploads and changes in a closed tab may be lost. If the editor shows newer work, check each **Before** value before keeping your draft.
+
+## Invitations and replies
+
+**More** opens **Invitations & RSVPs**. Saving or removing an invitation takes effect immediately. Website Undo cannot reverse it. Keep each code private. Once a party replies, its invitation is locked.
+
+Use the **RSVP** page in the editor for website wording. Set up invitations, codes, meals and questions before opening replies. Keep meal codes unchanged while open. The deadline is a reminder. Close replies yourself when ready. Opening replies also changes the message on Home.

@@ -31,26 +31,26 @@ headerDark: true
         <div class="section-header section-header--tight">
           <span class="section-label">{{ rsvp.form_intro.label }}</span>
           <h2 id="rsvp-heading" class="section-title">{{ rsvp.form_intro.title }}</h2>
-          {% if rsvp.deadline %}<p class="section-subtitle">Kindly reply by {{ rsvp.deadline | dateFormat('weekdayLong') }}.</p>{% endif %}
+          {% if rsvp.deadline %}<p class="section-subtitle">{{ rsvp.labels.reply_by }} {{ rsvp.deadline | dateFormat('weekdayLong') }}.</p>{% endif %}
         </div>
         {% endif %}
         {# Keep a stable form signature for the build's protected-page check. #}
         <form class="form" id="invitation" method="post" hidden>
         {% if rsvp.rsvp_open %}
           <div class="form-group" id="invitation-start">
-            <label class="form-label" for="invitation-code">Invitation code</label>
+            <label class="form-label" for="invitation-code">{{ rsvp.labels.code }}</label>
             <input class="form-input" id="invitation-code" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="48" required>
-            <button type="submit" class="btn btn--primary">Find My Invitation</button>
+            <button type="submit" class="btn btn--primary">{{ rsvp.labels.find }}</button>
           </div>
           <div id="invitation-party" hidden>
-            <button type="button" class="btn btn--outline" id="invitation-reset">Use a Different Code</button>
+            <button type="button" class="btn btn--outline" id="invitation-reset">{{ rsvp.labels.reset }}</button>
             <p id="invitation-update" tabindex="-1" hidden>We already have a reply for this invitation. Sending a new reply will replace it for everyone listed.</p>
             <div id="invitees" tabindex="-1"></div>
-            <label class="form-group">Your email
+            <label class="form-group">{{ rsvp.labels.email }}
               <input type="email" name="email" autocomplete="email" class="form-input" maxlength="254" required>
             </label>
             <div id="attending-extras" hidden>
-              <label class="form-group">Food allergies or dietary restrictions, with each guest’s name (optional)
+              <label class="form-group">{{ rsvp.labels.dietary }} (optional)
                 <textarea name="dietary_restrictions" class="form-textarea" maxlength="800"></textarea>
               </label>
               {% set extra = rsvp.extra_questions %}
@@ -61,15 +61,15 @@ headerDark: true
                 <input name="wedding_song" class="form-input" maxlength="200" placeholder="{{ extra.wedding_song_placeholder }}">
               </label>
               {% endif %}
-              <label class="form-group">Dance floor request (optional)
+              <label class="form-group">{{ rsvp.labels.dance }} (optional)
                 <input name="song_request" class="form-input" maxlength="200">
               </label>
             </div>
-            <label class="form-group">A note for us (optional)
+            <label class="form-group">{{ rsvp.labels.note }} (optional)
               <textarea name="note" class="form-textarea" maxlength="800"></textarea>
             </label>
             <p class="reply-total text-center" role="status"></p>
-            <button type="submit" class="btn btn--rsvp">Send Reply</button>
+            <button type="submit" class="btn btn--rsvp">{{ rsvp.labels.send }}</button>
           </div>
           <p role="alert" id="invitation-error" tabindex="-1"></p>
         {% endif %}
@@ -84,9 +84,9 @@ headerDark: true
             </div>
             <fieldset class="invitee-options fieldset-reset" hidden disabled>
               <legend class="sr-only">Guest details</legend>
-              <label class="form-group" data-plus>Guest’s full name<input class="form-input" data-key="name" maxlength="120" required></label>
+              <label class="form-group" data-plus>{{ rsvp.labels.guest_name }}<input class="form-input" data-key="name" maxlength="120" required></label>
               {% if rsvp.meal_options.length %}
-              <label class="form-group">Meal choice
+              <label class="form-group">{{ rsvp.labels.meal }}
                 <select class="form-select" data-key="meal" required>
                   <option value="">Choose a meal</option>
                   {% for meal in rsvp.meal_options %}<option value="{{ meal.value }}">{{ meal.label }}</option>{% endfor %}
@@ -104,14 +104,14 @@ headerDark: true
             </fieldset>
           </fieldset>
         </template>
-        <p id="reply-fallback" class="text-center">Please email us if you can’t open your invitation here.</p>
+        <p id="reply-fallback" class="text-center">{{ rsvp.labels.fallback }}</p>
         <div class="form-success" id="rsvp-success" role="status" tabindex="-1">
           <h2 class="form-success__title">{{ rsvp.thank_you.title }}</h2>
           <p>{{ rsvp.thank_you.text }}</p>
           <p class="reply-total"></p>
         </div>
         {% endif %}
-        <p class="fine-print text-center mt-6">Questions? <a href="mailto:{{ site.email }}">Email us</a></p>
+        <p class="fine-print text-center mt-6">{{ rsvp.labels.help }} <a href="mailto:{{ site.email }}">{{ rsvp.labels.email_us }}</a></p>
       </div>
     </section>
 {% endblock %}

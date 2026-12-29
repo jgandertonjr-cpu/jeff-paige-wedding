@@ -80,11 +80,12 @@ accepted("a photo description that starts with a word and a colon", (c) => {
   for (const p of c.gallery.photos) p.alt = "Proposal: she said yes";
 });
 
-accepted("every yes/no setting flipped", (c) => {
+accepted("switches flipped with one proposal chapter", (c) => {
   let flipped = 0;
   eachField(c, (f, obj, k) => {
     if (f.type === "boolean") { obj[k] = !obj[k]; flipped++; }
   });
+  c.story.events.forEach((event, i) => { event.proposal = i === 0; });
   assert.ok(flipped >= 5);
 });
 

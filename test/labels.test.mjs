@@ -6,15 +6,41 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-// Public page templates. rsvp.njk is exempt: it is off limits to the editor.
+// Check every guest page and the shared shell, including the open reply form.
 const TEMPLATES = [
-  "src/index.njk", "src/our-story.njk", "src/details.njk", "src/wedding-party.njk",
-  "src/registry.njk", "src/travel.njk", "src/after-party.njk", "src/faq.njk",
-  "src/gallery.njk", "src/404.njk", "src/_includes/add-to-calendar.njk",
+  "src/rsvp.njk",
+  "src/_includes/layouts/base.njk",
+  "src/_includes/detail-item.njk",
+  "src/index.njk",
+  "src/our-story.njk",
+  "src/details.njk",
+  "src/wedding-party.njk",
+  "src/registry.njk",
+  "src/travel.njk",
+  "src/after-party.njk",
+  "src/faq.njk",
+  "src/gallery.njk",
+  "src/404.njk",
+  "src/_includes/add-to-calendar.njk",
 ];
 
-// Screen-reader-only text that stays in the templates.
-const ALLOWED = new Set(["and", "Our milestones"]);
+// Fixed accessibility text, status warnings and choices tied to saved answer codes.
+const ALLOWED = new Set([
+  "and",
+  "Our milestones",
+  "Skip to main content",
+  "— , home",
+  "Menu",
+  "We already have a reply for this invitation. Sending a new reply will replace it for everyone listed.",
+  "(optional)",
+  "Accepts",
+  "Declines",
+  "Guest details",
+  "Choose a meal",
+  "Choose an answer",
+  "Yes",
+  "Maybe",
+]);
 
 function visibleText(source) {
   return source
@@ -33,7 +59,7 @@ test("no hardcoded visible text in public templates", () => {
   for (const file of TEMPLATES) {
     const text = visibleText(fs.readFileSync(path.join(ROOT, file), "utf8"));
     for (const line of text.split("\n")) {
-      const s = line.trim();
+      const s = line.trim().replace(/\s+/g, " ");
       if (!/[A-Za-z]{3}/.test(s) || ALLOWED.has(s)) continue;
       found.push(`${file}: ${s}`);
     }

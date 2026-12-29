@@ -37,9 +37,10 @@ test("the repo's current content has no issues", () => {
 });
 
 test("an emptied required field is rejected", () => {
-  const i = only(check("travel", (t) => { t.room_block.hotel_name = ""; }), "Travel & Hotels → Room block → Hotel name");
+  const i = only(check("travel", (t) => { t.room_block.title = ""; }), "Travel & Hotels → Room block → Heading");
   assert.equal(i.file, "travel");
-  assert.equal(i.path, "/room_block/hotel_name");
+  assert.equal(i.path, "/room_block/title");
+  assert.deepEqual(check("travel", t => { t.room_block.hotel_name = ""; }), []);
 });
 
 test("a missing required field is rejected", () => {
@@ -88,7 +89,7 @@ test("time must look like a time", () => {
 });
 
 test("image must exist", () => {
-  only(check("home", (h) => { h.hero.photo = "/images/nope.jpg"; }), "Home → Top of page → Main photo");
+  only(check("home", (h) => { h.hero.photo = "/images/nope.jpg"; }), "Home → Top of page → Cover photo");
   const ok = [...images][0];
   assert.deepEqual(check("home", (h) => { h.hero.photo = ok; }), []);
   assert.deepEqual(check("registry", (r) => { r.photo = ""; }), []);

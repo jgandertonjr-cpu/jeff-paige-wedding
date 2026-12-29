@@ -57,9 +57,11 @@ export async function undoEdit(deps, sha) {
     const base = await loadBase(deps);
     const { ops, skipped } = invertChanges(changes, base.content);
     const next = applyOps(base.content, ops);
-    if (ops.length && validateContent(next, { schema, images: base.images, previous: base.content }).length) {
-      return { problem: TEXT.undoUnsafe };
+    const issues = ops.length ? validateContent(next, { schema, images: base.images, previous: base.content }) : [];
+    if (issues.some(i => i.file === "rsvp" && i.path.startsWith("/meal_options") && base.content.rsvp.rsvp_open)) {
+      return { problem: "Nothing changed. Undo would remove a meal code while replies are open. Keep codes used in replies. You can edit the meal name or undo other fields by hand." };
     }
+    if (issues.length) return { problem: TEXT.undoUnsafe };
     const restored = summarize(reverse(changes.filter((c) => !skipped.includes(c))), schema);
     const left = summarize(reverse(skipped), schema);
     const files = contentFiles(schema, base.content, next);

@@ -21,7 +21,7 @@ headerDark: true
         <div class="gallery-grid" role="group" aria-label="Photo gallery">
           {%- for photo in gallery.photos %}
           {%- set size = photo.image | imgSize %}
-          <a class="gallery-item reveal" href="{{ photo.image | relUrl }}"
+          <a id="photo-{{ loop.index }}" class="gallery-item reveal" href="{{ photo.image | relUrl }}"
              aria-label="View larger: {{ photo.alt }}">
             {#- Sizes follow the mosaic (every 5th tile is full width on phones, every 6th is double width on
                 desktop). Square tiles ask for a little more than their width because they crop wide photos to fill. #}

@@ -396,7 +396,7 @@ test("@photo:n becomes the new photo's address; the photo is named, kept, and ch
     assert.match(stored.photos[0].name, /^photo-20261112-[0-9a-f]{6}\.png$/);
     assert.equal(stored.photos[0].value, `/images/${stored.photos[0].name}`);
     assert.deepEqual(stored.contentOps, [set("home", "/hero/photo", stored.photos[0].value)]);
-    assert.deepEqual(r.summary, ["Home → Top of page → Main photo: current photo → new photo"]);
+    assert.deepEqual(r.summary, ["Home → Top of page → Cover photo: current photo → new photo"]);
   } finally {
     await t.cleanup();
   }
@@ -1662,4 +1662,23 @@ test("a preview copy never settles or puts back a live change", async () => {
   };
   assert.deepEqual(await settleUnconfirmed(deps), { putBack: false });
   assert.equal(asked, 0);
+});
+
+test("undo protects meal codes and explains the conflict after opening replies", async () => {
+  const t = await setup();
+  try {
+    const sha = await publishOps(t, [
+      {op:"insert",file:"rsvp",path:"/meal_options",index:-1,value:{label:"Test meal",value:"pasta"}},
+      set("rsvp","/rsvp_open",true),
+    ]);
+    const result = seen(await undo(t.deps,sha));
+    assert.equal(result.ok,false);
+    assert.match(result.text,/meal code while replies are open/);
+    assert.equal((await t.readData("src/_data/rsvp.json")).meal_options.at(-1).value,"pasta");
+    await publishOps(t,[set("rsvp","/rsvp_open",false)]);
+    assert.equal((await undo(t.deps,sha)).ok,true);
+    assert.ok(!(await t.readData("src/_data/rsvp.json")).meal_options.some(m=>m.value==="pasta"));
+  } finally {
+    await t.cleanup();
+  }
 });

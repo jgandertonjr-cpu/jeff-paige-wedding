@@ -19,7 +19,7 @@ headerDark: true
         <h2 class="sr-only" id="faq-heading">{{ faq.list_header.title }}</h2>
         <div class="accordion reveal reveal--delay-3">
           {%- for item in faq.questions %}
-          <details class="accordion__item" name="faq">
+          <details id="question-{{ loop.index }}" class="accordion__item" name="faq">
             <summary class="accordion__trigger">
               {{ item.question }}
               <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -40,7 +40,7 @@ headerDark: true
     <!-- ── CTA ── -->
     <section class="section section--alt text-center" aria-label="Still have questions">
       <div class="container container--narrow">
-        <h2 class="section-title reveal">{{ faq.cta.title }}</h2>
+        <h2 id="faq-next" class="section-title reveal">{{ faq.cta.title }}</h2>
         <p class="section-subtitle mb-8 reveal reveal--delay-1">{{ faq.cta.text }}</p>
         <div class="flex flex--center reveal reveal--delay-2">
           <a href="mailto:{{ site.email }}" class="btn btn--primary">{{ faq.labels.email_us }}</a>

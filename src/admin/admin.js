@@ -4,8 +4,11 @@
 // answers with the summary card she publishes from. Nothing is sent before Review.
 // Everything shown on screen is set with textContent, never as HTML.
 import "./deadline.js";
+import { names, pages, pageOrder, pageNotes, titleFor, ceremony, guidance, previewTarget } from "./context.js";
+
+const localCopy = location.hostname === "localhost" || location.hostname === "127.0.0.1";
 import {
-  fileOrder, buildIndex, search, locate, controlFor, describe, isShown, canAdd, itemName, isPhonePhoto, optionLabels,
+  buildIndex, search, locate, controlFor, describe, isShown, canAdd, itemName, isPhonePhoto, optionLabels,
   opFor, applyLocal, checkLocal, emptyItem, addChange, dropChange, pruneTray, numberPhotos, photoRefs, checkLabel,
   remark, removeEntries, toStorage, fromStorage, currentSpots, marksOf, relocate, trayLocked,
   MAX_REQUEST_CHARS, photoRoom, pollStep, discardAfterUndo,
@@ -29,9 +32,9 @@ const SAY = {
   publishFailed: "Something went wrong with that change. Please check the site.",
   loading: "Loading the site…",
   previewing: "Getting a preview ready. This takes about a minute.",
-  publishing: "Publishing. Live in about a minute.",
-  live: "It's live.",
-  cancelled: "Nothing was changed. Your changes are still in the tray.",
+  publishing: localCopy ? "Updating this computer only…" : "Publishing. Live in about a minute.",
+  live: localCopy ? "Local copy updated." : "It's live.",
+  cancelled: "Nothing published. You can keep editing your draft.",
   slow: "This is taking longer than usual. Check back in a few minutes.",
   restored: "Done. I put back:",
   skipped: "These had been changed again since, so I left them:",
@@ -47,10 +50,10 @@ const SAY = {
   same: "That's the same as before, so nothing was added.",
   tooMany: "That's a lot of changes at once. Review and publish these first.",
   photoLimit: "You can add three new photos at a time. Publish these first.",
-  locked: "Finish or cancel the review first.",
+  locked: "Tap Review and choose Keep editing to change your draft.",
   siteMovedScreen: "The site changed, so what you had open isn't there any more.",
   photosTooBig: "Those photos are too big to send together. Remove one and try again.",
-  stillInTray: "Your changes are still in the tray.",
+  stillInTray: "Your draft is still here.",
   reviewAgain: "The site changed, so please review your changes again.",
   moreMatches: `Showing the first ${SHOW_MATCHES}. Add a word to narrow it down.`,
   gettingReady: "Getting your changes ready.",
@@ -61,7 +64,7 @@ const SAY = {
 };
 const siteChanged = (n) =>
   n === 1 ? "The site changed, so I removed one change that no longer fits." : `The site changed, so I removed ${n} changes that no longer fit.`;
-const changesReady = (n) => (n === 1 ? "1 change ready" : `${n} changes ready`);
+const changesReady = (n) => (n === 1 ? "1 draft change" : `${n} draft changes`);
 const photosLost = (n) =>
   `New photos aren't kept when the page reloads, so I removed ${n === 1 ? "one change" : `${n} changes`} that used them. Please add them again.`;
 
@@ -93,6 +96,17 @@ const ui = {
   app: $("app"),
 };
 
+const toolsMenu = $("tools");
+document.addEventListener("click", e => {
+  if (!toolsMenu.contains(e.target)) toolsMenu.open = false;
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && toolsMenu.open) {
+    toolsMenu.open = false;
+    toolsMenu.querySelector("summary").focus();
+  }
+});
+if (localCopy) document.querySelector(".subtitle").textContent = "Local editor";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const touchFirst = window.matchMedia("(pointer: coarse)");
 
@@ -230,28 +244,38 @@ function refreshView() {
 }
 const searchIndex = () => (index ||= buildIndex(site.schema, view));
 
+// Keep the original files for comparison across refreshes. New uploads stay
+// in memory, so an image never goes into the browser’s persistent storage.
+let previousFiles = {};
+let conflict = false;
+let recovery = [];
+let storageFailed = false;
 function saveTray() {
+  previousFiles = Object.fromEntries(tray.map(t => [t.op.file, site.content[t.op.file]]));
+  if (!tray.length) conflict = false;
   try {
-    if (tray.length) sessionStorage.setItem(TRAY_KEY, JSON.stringify(toStorage(tray)));
-    else sessionStorage.removeItem(TRAY_KEY);
+    if (tray.length || recovery.length) {
+      sessionStorage.setItem(TRAY_KEY, JSON.stringify({ changes:toStorage(tray), previousFiles, conflict, recovery }));
+    } else sessionStorage.removeItem(TRAY_KEY);
+    storageFailed = false;
   } catch {
-    /* private browsing: the tray just isn't kept across a reload */
+    storageFailed = true;
+    flashText = "This tab couldn’t keep a copy. Keep it open until you finish.";
   }
 }
 
-// After a reload: the changes from before, minus any that used a phone photo
-// (and the ones that relied on those). Says so once.
 function restoreTray() {
-  let saved = [];
   try {
-    sessionStorage.removeItem("editor-draft"); // left by the old page
-    saved = JSON.parse(sessionStorage.getItem(TRAY_KEY) || "[]");
+    const saved = JSON.parse(sessionStorage.getItem(TRAY_KEY) || "[]");
+    const restored = fromStorage(Array.isArray(saved) ? saved : saved.changes);
+    tray = restored.tray;
+    previousFiles = saved.previousFiles || {};
+    conflict = !!saved.conflict;
+    recovery = Array.isArray(saved.recovery) ? saved.recovery : [];
+    if (restored.lost) flashText = photosLost(restored.lost);
   } catch {
-    saved = [];
+    flashText = "The saved draft couldn’t be read on this device.";
   }
-  const restored = fromStorage(saved);
-  tray = restored.tray;
-  if (restored.lost) flashText = photosLost(restored.lost);
 }
 
 function setTray(next) {
@@ -316,6 +340,17 @@ function addToTray(op, extra) {
   return "added";
 }
 
+// Stage related fields together or leave the whole form intact.
+function addTogether(ops) {
+  if (locked()) return "locked";
+  let next = tray;
+  for (const op of ops) next = addChange(site.schema,site.content,next,op).tray;
+  if (next === tray) return "same";
+  if (next.length > MAX_CHANGES) return "full";
+  setTray(next);
+  return "added";
+}
+
 function photoRefsInUse() {
   const refs = new Set();
   for (const t of tray) for (const r of photoRefs(t.op.value)) refs.add(r);
@@ -334,7 +369,7 @@ function forgetUnusedPhotos() {
 const photoSrc = (value) => (isPhonePhoto(value) ? photos.get(value.slice("@photo:".length))?.thumbUrl || "" : String(value || ""));
 
 window.addEventListener("beforeunload", (e) => {
-  if (!tray.length || leaving) return;
+  if (leaving || (!tray.length && !liveDraft && !drafts.size)) return;
   e.preventDefault();
   e.returnValue = "";
 });
@@ -344,12 +379,17 @@ window.addEventListener("beforeunload", (e) => {
 function updateTrayBar() {
   const show = signedIn && !!site && tray.length > 0 && !["review", "tray"].includes(route.name);
   ui.trayBar.hidden = !show;
-  if (tray.length) ui.trayCount.textContent = changesReady(tray.length);
+  if (tray.length) {
+    ui.trayCount.textContent = changesReady(tray.length);
+    ui.trayOpen.querySelector(".tray-see").textContent = storageFailed ? "Keep this tab open" :
+      conflict ? "Check newer edits" : photoRefsInUse().size ? "Uploads need this tab" : "Edit or discard";
+  }
 }
 const goOnce = (name) => () => {
   if (hushed() || route.name === name) return;
   hush();
-  navigate({ name });
+  // Review and its draft list share one stop in browser history.
+  navigate({ name }, { replace: name === "review" && route.name === "tray" });
 };
 ui.trayOpen.addEventListener("click", goOnce("tray"));
 ui.trayReview.addEventListener("click", goOnce("review"));
@@ -373,7 +413,12 @@ function validRoute(r) {
   return r && typeof r === "object" && r.app === "editor" && typeof r.name === "string";
 }
 
+function canLeaveField() {
+  return !liveDraft || route.name !== "change" || window.confirm("Leave this field without saving your typing to the draft?");
+}
+
 function navigate(next, { replace = false } = {}) {
+  if (!canLeaveField()) return;
   flashText = "";
   liveDraft = null;
   if (next.name === "review") review.fresh = true;
@@ -388,6 +433,8 @@ function navigate(next, { replace = false } = {}) {
 // The screen's own back control: the previous screen, or the one above it when
 // this page was opened here directly.
 function back() {
+  if (!canLeaveField()) return;
+  liveDraft = null;
   if (route.depth > 0) history.back();
   else navigate(parentRoute(route), { replace: true });
 }
@@ -466,8 +513,16 @@ function followRoute() {
 function render({ scroll = 0, keepFocus = null } = {}) {
   if (!site) return;
   followRoute();
+  ui.app.dataset.screen = route.name;
+  if (route.name !== "find") {
+    ui.recent.hidden = true;
+    ui.recentToggle.setAttribute("aria-expanded","false");
+  }
   const draw = SCREENS[route.name] || findScreen;
   const parts = draw(route);
+  if (recovery.length) parts.unshift(el("aside",{className:"flash",role:"status"},
+    el("p",{text:"Another edit changed this list. Copy any wording you still need and add it back in the right place."}),
+    recovery.map(text=>el("p",{text})),button("Dismiss","text",()=>{ recovery=[];saveTray();render(); })));
   put(ui.screen, "replaceChildren", ...parts);
   ui.screen.hidden = false;
   // Remember what this screen shows, as of now, so it can be found again.
@@ -491,6 +546,13 @@ function head(title, { eyebrow = "", backLabel = "Back", noBack = false } = {}) 
   if (!noBack) {
     parts.push(el("button", { type: "button", className: "back", onClick: back }, chevronLeft(), el("span", { text: backLabel })));
   }
+  if (!noBack && route.depth > 1) {
+    parts.push(button("All pages", "text", () => {
+      if (!canLeaveField()) return;
+      liveDraft = null;
+      history.go(-route.depth);
+    }, { className: "btn-text all-pages" }));
+  }
   if (eyebrow) parts.push(el("p", { className: "label eyebrow", text: eyebrow }));
   parts.push(el("h2", { className: "screen-title", tabindex: "-1", text: title }));
   const out = [el("div", { className: "screen-head" }, parts)];
@@ -512,9 +574,9 @@ function flash(text) {
 const trailText = (trail) => trail.join(" › ");
 
 // A row that opens something: label, its current value, a chevron.
-function rowButton({ eyebrow, label, value, pending, onClick }) {
+function rowButton({ eyebrow, label, value, pending, onClick, leading, key }) {
   return el("li", {},
-    el("button", { type: "button", className: "row", onClick },
+    el("button", { type: "button", className: "row", onClick, "data-field": key }, leading,
       el("span", { className: "row-main" },
         eyebrow ? el("span", { className: "row-eyebrow", text: eyebrow }) : null,
         el("span", { className: "row-label", text: label }),
@@ -541,6 +603,10 @@ function valueView(entry) {
     swatch.style.backgroundColor = /^#[0-9A-Fa-f]{6}$/.test(entry.value || "") ? entry.value : "transparent";
     return el("span", { className: "row-value row-colour" }, swatch, el("span", { text: describe(entry) }));
   }
+  if (kind === "list" && entry.value?.length) {
+    const photos = entry.value.slice(0, 4).map(x => thumb(x.image || x.photo)).filter(Boolean);
+    if (photos.length) return el("span", {className:"row-photo"}, photos, el("span",{className:"hint",text:describe(entry)}));
+  }
   return el("span", { className: "row-value", text: describe(entry) });
 }
 
@@ -563,19 +629,47 @@ function goneScreen(title) {
 
 // ---- Find -------------------------------------------------------------------
 
+function fieldAt(file,path) {
+  return path ? locate(site.schema,view,file,path) : null;
+}
+
+function shortcut(file, path, label, empty, symbol) {
+  const e = fieldAt(file,path);
+  if (!e || !controlFor(e)) return null;
+  const leading = symbol ? el("span", {className:"quick-symbol"}, icon(symbol)) : thumb(e.value);
+  return rowButton({ key:file+path, label:label || titleFor(e,view), pending:pendingAt(file,path),
+    leading, onClick:() => openEntry(e),
+    value: el("span",{className:"row-value",text: controlFor(e) === "photo" ? "Home · Invitation" :
+      e.value ? describe(e) : empty || "Not set"}) });
+}
+
+function quickEdits() {
+  const time = ceremony(view);
+  return el("section", {className:"quick"},
+    el("h3",{className:"group-title", text:"Quick edits"}),
+    el("ul",{className:"rows"},
+      shortcut("home","/hero/photo"),
+      shortcut("travel","/room_block/booking_url",null,"Travel · No link yet",
+        "M4 21V4h12v17M4 10h12M8 7h1m3 0h1M8 14h1m3 0h1M9 21v-4h3v4M2 21h19M16 12h4v9"),
+      shortcut("details", time.row || time.event, null, "Details · Time pending",
+        "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2")));
+}
+
 function findScreen(r) {
   const titleId = newId("find-title");
   const status = el("p", { className: "vh", role: "status" });
   const input = el("input", {
     className: "input search", id: "find-input", type: "search", autocomplete: "off", autocapitalize: "off",
-    spellcheck: "false", enterkeyhint: "search", placeholder: "For example: hotel deadline", "aria-labelledby": titleId,
+    spellcheck: "false", enterkeyhint: "search", placeholder: "Search photos, parking, hotels…", "aria-labelledby": titleId,
   });
   input.value = r.q || "";
   const results = el("div", { className: "results" });
   let timer = 0;
 
+  const browse = el("div", {className:"browse"});
   const show = () => {
     const q = input.value.trim();
+    browse.hidden = !!q;
     remember({ q: input.value });
     if (!q) {
       results.replaceChildren();
@@ -585,12 +679,14 @@ function findScreen(r) {
     const all = search(searchIndex(), q, SHOW_MATCHES + 1);
     const found = all.slice(0, SHOW_MATCHES);
     if (!found.length) {
+      browse.hidden = false;
       put(results, "replaceChildren", el("p", { className: "lead no-match", text: SAY.noMatch }));
     } else {
       put(results, "replaceChildren", el("ol", { className: "rows", "aria-label": "Matches" },
         found.map((e) => rowButton({
-          eyebrow: e.trail[0],
-          label: trailText(e.trail.slice(1)),
+          eyebrow: trailText([names[e.file], ...e.trail.slice(1,-1)]),
+          key: e.file+e.path,
+          label: titleFor(e, view),
           value: valueView(e),
           pending: pendingAt(e.file, e.path),
           onClick: () => openEntry(e),
@@ -609,30 +705,124 @@ function findScreen(r) {
   });
   show();
 
-  const pages = el("ul", { className: "rows" },
-    fileOrder(site.schema).map((k) => rowButton({
-      label: site.schema.files[k].label,
-      pending: tray.some((t) => t.op.file === k),
-      onClick: () => navigate({ name: "page", file: k }),
-    })));
-
+  const notes = pageNotes(view);
+  const pageList = keys => el("ul", { className: "rows" }, keys.map(k => rowButton({
+    key:k, label:names[k] || site.schema.files[k].label,
+    value:el("span",{className:"row-value",text:notes[k]}),
+    pending: tray.some(t => t.op.file === k), onClick: () => navigate({ name:"page", file:k }),
+  })));
+  const guestKeys = pageOrder(view);
+  const shared = Object.keys(site.schema.files).filter(key => !guestKeys.includes(key));
+  put(browse,"append",el("div",{className:"quick-column"},quickEdits(),
+    el("section",{className:"shared"},el("h3",{className:"group-title",text:"Across the site"}),pageList(shared))),
+    el("section",{className:"guest-pages"},el("h3",{className:"group-title",text:"Wedding pages"}),pageList(guestKeys)));
   return [
     el("div", { className: "screen-head" },
-      el("h2", { className: "screen-title", id: titleId, tabindex: "-1", text: "What would you like to change?" })),
+      el("h2", { className: "screen-title", id: titleId, tabindex: "-1", text: "Edit your website" }),
+      el("p", {className:"intro",text: localCopy ? "Only this local copy can change." : "Changes stay private until you publish."})),
     flashText ? el("p", { className: "flash", role: "status", text: flashText }) : null,
-    el("div", { className: "search-box" }, input),
-    status,
-    results,
-    el("h3", { className: "group-title", text: "Or pick a page" }),
-    pages,
+    el("div", { className: "search-box" }, icon("M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"), input),
+    status, results, browse,
   ].filter(Boolean);
+}
+
+function related(file,path) {
+  const links = [];
+  const add = (f,p,label) => {
+    const e = fieldAt(f,p);
+    if (e && (f !== file || p !== path)) links.push(rowButton({key:f+p,label:label || titleFor(e,view),
+      value:valueView(e),pending:pendingAt(f,p),onClick:()=>openEntry(e)}));
+  };
+  const faq = pattern => {
+    const i = view.faq.questions.findIndex(q=>pattern.test(q.question));
+    if (i >= 0) add("faq","/questions/"+i+"/answer","FAQ · "+view.faq.questions[i].question);
+  };
+  if (file === "travel" && path.startsWith("/room_block/")) {
+    for (const key of ["hotel_name","booking_url","deadline","booking_note","hotel_details","intro"]) add(file,"/room_block/"+key);
+    faq(/hotel|room block/i);
+  } else if (file === "details" && (path === ceremony(view).row || path.startsWith("/schedule"))) {
+    add("details",ceremony(view).row);
+    add("details",ceremony(view).event);
+    add("site","/calendar/start_time","Calendar start · Eastern");
+    add("details","/schedule/events","All schedule times");
+    faq(/arriv/i);
+  } else if (file === "site" && path === "/email") {
+    view.faq.questions.forEach((q,i) => { if (q.answer.includes("mailto:")) add("faq","/questions/"+i+"/answer",q.question); });
+  } else if (file === "home" && path.startsWith("/hero/")) {
+    add("home","/hero/photo"); add("home","/hero/photo_alt"); add("home","/hero/focus");
+  } else if (file === "travel" && path.startsWith("/walk/")) {
+    add("story","/events","Choose the proposal chapter");
+  } else if (file === "rsvp" && path === "/rsvp_open") {
+    add("rsvp","/deadline"); add("rsvp","/form_intro/label"); add("home","/quick_links/rsvp"); add("rsvp","/meal_options");
+  } else if (file === "registry" && /^\/(amazon|coming_soon|cash_fund)/.test(path)) {
+    add(file,"/amazon/url"); add(file,"/coming_soon/enabled"); add(file,"/cash_fund/enabled");
+  } else if (file === "home" && /^\/(countdown|save_the_date)/.test(path)) {
+    add("site","/wedding_date"); add("home","/section_order");
+  }
+  return links.length ? el("section",{className:"related"},el("h3",{className:"group-title",text:"Related details"}),el("ul",{className:"rows"},links)) : null;
+}
+
+function scopeNote(file,path) {
+  const text = guidance(file,path,view);
+  return text ? el("p",{className:"scope",text}) : null;
+}
+
+// Reuse the same underlying settings wherever a shared fact is visible.
+function sharedRows(file) {
+  const links = {
+    home:[["site","/wedding_date"],["site","/venue/name"],["site","/calendar/start_time"],["party","/show_party"],["rsvp","/rsvp_open"]],
+    details:[["site","/venue/name"],["site","/venue/street"],["site","/calendar/start_time"]],
+    travel:[["site","/venue/name"],["site","/venue/street"],["story","/events","Proposal chapter"]],
+    faq:[["site","/email"]], rsvp:[["site","/email"],["site","/wedding_date"],["afterparty","/labels/wedding_details","Wedding details button"]],
+    nav:[["site","/labels/home_link"],["party","/show_party"]],
+  }[file];
+  if (!links) return null;
+  return el("section",{},el("h3",{className:"group-title",text:"Shared with other pages"}),
+    el("ul",{className:"rows"},links.map(([f,p,label])=> {
+      const e=fieldAt(f,p);
+      return rowButton({key:f+p,label:label || titleFor(e,view),value:valueView(e),onClick:()=>openEntry(e)});
+    })));
 }
 
 // ---- Page -------------------------------------------------------------------
 
+// Travel links to one chapter. Save the new choice and clear the previous
+// one together, using the same story fields as the chapter forms.
+function clearOtherChapters(at) {
+  return view.story.events.flatMap((chapter,i) => chapter.proposal && i !== at ?
+    [{op:"set",file:"story",path:"/events/"+i+"/proposal",value:false}] : []);
+}
+
+function chapterPicker() {
+  const id = newId("chapter");
+  const current = view.story.events.findIndex(ch => ch.proposal);
+  const select = el("select",{className:"input",id},
+    el("option",{value:"-1",text:"No story link"}),
+    view.story.events.map((ch,i) => el("option",{value:String(i),text:(i+1)+" · "+itemName(ch,i)})));
+  select.value = String(current);
+  const save = button("Save chapter to draft","line",()=>{
+    const at = Number(select.value);
+    const ops = clearOtherChapters(at);
+    if (at >= 0) ops.push({op:"set",file:"story",path:"/events/"+at+"/proposal",value:true});
+    const result = addTogether(ops);
+    if (result === "added") {
+      render({scroll:ui.scroller.scrollTop});
+      flash("Story link saved in your draft.");
+    } else flash(result === "full" ? SAY.tooMany : result === "locked" ? SAY.locked : SAY.same);
+  },{disabled:locked(),"data-lockable":true});
+  return el("div",{className:"chapter-picker"},el("label",{className:"field-label",for:id,text:"Link the river walk to"}),select,save);
+}
+
 function pageScreen(r) {
   const def = site.schema.files[r.file];
   if (!def) return goneScreen("Page");
+  const seenNotes = new Set();
+  const noteOnce = path => {
+    const note = scopeNote(r.file,path);
+    if (!note || seenNotes.has(note.textContent)) return null;
+    seenNotes.add(note.textContent);
+    return note;
+  };
   const more = [];
   const build = (fields, path, depth, inList) => {
     const out = [];
@@ -642,9 +832,10 @@ function pageScreen(r) {
       const p = `${path}/${f.name}`;
       if (f.type === "object") {
         rows = null;
+        const note = noteOnce(p);
         const group = el("section", { className: depth ? "group sub" : "group" },
-          el(depth ? "h4" : "h3", { className: depth ? "sub-title" : "group-title", text: f.label }),
-          build(f.fields, p, depth + 1, false));
+          el(depth ? "h4" : "h3", { className: depth ? "sub-title" : "group-title", text: f.name === "quick_links" ? "Explore links" : f.label }),
+          note, build(f.fields, p, depth + 1, false), r.file === "travel" && p === "/walk" ? chapterPicker() : null);
         if (depth === 0 && MORE_GROUPS.has(f.name)) more.push(group);
         else out.push(group);
         continue;
@@ -655,17 +846,30 @@ function pageScreen(r) {
         rows = el("ul", { className: "rows" });
         out.push(rows);
       }
-      put(rows, "append", rowButton({ label: f.label, value: valueView(entry), pending: pendingAt(r.file, p), onClick: () => openEntry(entry) }));
+      put(rows, "append", rowButton({ key: r.file+p, label: titleFor(entry,view), value: valueView(entry), pending: pendingAt(r.file, p), onClick: () => openEntry(entry) }));
     }
     return out;
   };
-  const parts = [...head(def.label), ...build(def.fields, "", 0, false)];
+  const order = view[r.file].section_order || [];
+  const rank = f => {
+    if (["show_party","rsvp_open","expanded"].includes(f.name)) return -3;
+    if (f.name === "hero") return -2;
+    if (order.includes(f.name)) return order.indexOf(f.name);
+    return f.name === "section_order" ? 100 : 50;
+  };
+  const fields = [...def.fields].sort((a,b)=>rank(a)-rank(b));
+  const parts = [...head(names[r.file] || def.label, {eyebrow:"Website editor"})];
+  if (["nav","theme","party","afterparty"].includes(r.file)) parts.push(noteOnce(""));
+  if (r.file === "rsvp") parts.push(el("p",{className:"scope"}, "Website wording is a draft. ",
+    el("a",{href:"/admin/rsvps/",text:"Private invitations"})," are saved immediately in the dashboard."));
+  if (r.file === "details") parts.push(el("ul",{className:"rows"},shortcut("details",ceremony(view).row || ceremony(view).event, null, "Time pending", "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2")));
+  parts.push(...build(fields, "", 0, false),sharedRows(r.file));
   if (more.length) {
     const boxId = newId("more");
     const box = el("div", { id: boxId, className: "more-box", hidden: !r.more }, more);
     const toggle = el("button", { type: "button", className: "more-toggle", "aria-expanded": String(!!r.more), "aria-controls": boxId },
       el("span", { className: "row-main" },
-        el("span", { className: "row-label", text: "More" }),
+        el("span", { className: "row-label", text: "Buttons & sharing" }),
         el("span", { className: "row-value", text: more.map((g) => g.firstChild.textContent).join(" · ") })),
       el("span", { className: "row-go" }, chevronDown()));
     toggle.addEventListener("click", () => {
@@ -751,7 +955,12 @@ function control({ entry, id, labelId, describedBy, onEdit = () => {}, onPhoto }
         const radio = el("input", { type: "radio", name: id, value: o });
         radio.checked = value === o;
         radio.addEventListener("change", () => onEdit(get()));
-        return el("label", { className: "choice" }, radio, el("span", { text: names[o] ?? o }));
+        const picture = f.name === "focus" ? thumb(entry.picture || (entry.file === "home" ? view.home.hero.photo : entry.file === "registry" ? view.registry.photo : "")) : null;
+        if (picture) {
+          picture.dataset.crop = o;
+          picture.dataset.context = entry.file === "home" && !entry.path ? "strip" : entry.file;
+        }
+        return el("label", { className: "choice" }, radio, picture, el("span", { text: names[o] ?? o }));
       });
       node = el("div", { className: "choices", role: "radiogroup", id, "aria-labelledby": labelId, "aria-describedby": describedBy || null }, radios);
       focusNode = { focus: () => (node.querySelector("input:checked") || node.querySelector("input"))?.focus() };
@@ -892,18 +1101,22 @@ function changeScreen(r) {
   // A redraw (fresh content, signing in again) keeps what she has typed.
   const key = changeKey(r);
   const entry = liveDraft && liveDraft.key === key ? { ...found, value: liveDraft.value } : found;
-  const title = entry.field.label;
+  const title = titleFor(entry,view);
   const id = newId("field");
   const titleId = newId("title");
   const errorId = `${id}-error`;
   const hints = hintsFor(entry, id);
+  const times = ceremony(view);
+  const companion = r.file === "details" && r.path === times.row && times.event ? fieldAt("details",times.event) : null;
+  const mirror = companion ? el("input",{type:"checkbox",id:"same-time"}) : null;
+  if (mirror) mirror.checked = (companion.value || "") === (found.value || "");
   const counter = counterFor(entry, id);
   const describedBy = [...hints.map((h) => h.id), counter && counter.node.id, errorId].filter(Boolean).join(" ");
   const error = el("p", { className: "field-error", id: errorId, role: "alert" });
   const ctl = control({
     entry, id, labelId: titleId, describedBy,
     onEdit: (v) => {
-      liveDraft = { key, value: v };
+      liveDraft = v === found.value ? null : { key, value: v };
       if (counter) counter.set(v);
       if (error.textContent) {
         error.textContent = "";
@@ -912,7 +1125,7 @@ function changeScreen(r) {
     },
   });
   let saving = false;
-  const save = button("Save change", "publish", () => {
+  const save = button("Save draft", "dark", () => {
     if (saving) return;
     const value = ctl.get();
     const problem = checkLocal(entry.field, value);
@@ -924,7 +1137,12 @@ function changeScreen(r) {
     }
     let outcome;
     try {
-      outcome = addToTray(opFor(entry, { type: "set", value }));
+      const ops = [opFor(entry, { type: "set", value })];
+      if (r.file === "story" && r.path.endsWith("/proposal") && value) {
+        ops.push(...clearOtherChapters(Number(r.path.split("/")[2])));
+      }
+      if (mirror?.checked) ops.push(opFor(companion,{type:"set",value}));
+      outcome = addTogether(ops);
     } catch {
       error.textContent = SAY.gone;
       return;
@@ -945,19 +1163,22 @@ function changeScreen(r) {
       save.click();
     }
   });
-  const headParts = head(title, { eyebrow: trailText(entry.trail.slice(0, -1)) });
+  const headParts = head(title, { eyebrow: mirror ? "Details · At the venue" : trailText([names[r.file], ...entry.trail.slice(1,-1)].filter(Boolean)) });
   headParts[0].querySelector(".screen-title").id = titleId;
-  if (entry.field.required === false && ["line", "text", "markdown"].includes(controlFor(entry))) {
+  if (!guidance(r.file,r.path,view) && entry.field.required === false && ["line", "text", "markdown"].includes(controlFor(entry))) {
     hints.push(el("p", { className: "hint", text: "You can leave this empty." }));
   }
   return [
     ...headParts,
     lockLine(),
     el("div", { className: "field" }, ctl.node, counter && counter.node, hints, error),
-    el("div", { className: "actions" }, save, button("Cancel", "line", () => {
+    mirror ? el("label",{className:"sync-time"},mirror,"Use this time in the schedule too") : null,
+    scopeNote(r.file,r.path),
+    el("div", { className: "actions save-actions" }, save, button("Cancel", "line", () => {
       liveDraft = null;
       back();
     })),
+    related(r.file,r.path),
   ].filter(Boolean);
 }
 
@@ -974,7 +1195,7 @@ function listScreen(r) {
   const photoField = (f.fields || []).find((x) => x.type === "image");
   const frozen = locked();
   const parts = head(f.label, { eyebrow: trailText(list.trail.slice(0, -1)) });
-  parts.push(lockLine());
+  parts.push(lockLine(),scopeNote(r.file,r.path));
 
   const say = el("p", { className: "flash", role: "status", hidden: true });
   const tell = (text) => {
@@ -996,7 +1217,7 @@ function listScreen(r) {
         button("Move up", "text", () => move(i, i - 1, "up"), { "aria-label": `Move ${name} up`, disabled: frozen || i === 0, "data-act": "up" }),
         button("Move down", "text", () => move(i, i + 1, "down"), { "aria-label": `Move ${name} down`, disabled: frozen || i === items.length - 1, "data-act": "down" }),
       ];
-      if (!atMin) btns.push(button("Remove", "text", () => !hushed() && confirmRemove(), { "aria-label": `Remove ${name}`, disabled: frozen }));
+      if (addable && !atMin) btns.push(button("Remove", "text", () => !hushed() && confirmRemove(), { "aria-label": `Remove ${name}`, disabled: frozen }));
       put(actions, "replaceChildren", ...btns);
     };
     const confirmRemove = () => {
@@ -1022,7 +1243,10 @@ function listScreen(r) {
     };
     showActions();
     const t = photoField ? thumb(item && item[photoField.name]) : null;
+    const detail = item.value || item.time || item.date_label || item.role || item.answer || item.text || item.address || item.note || item.url;
+    const details = [detail,item.proposal ? "Linked from Travel" : null].filter(Boolean).join(" · ");
     put(li, "append", el("div", { className: "item-line" }, t, el("p", { className: "item-name", text: name },
+      details ? el("span",{className:"row-value item-detail",text:details}) : null,
       pendingAt(r.file, `${r.path}/${i}`) ? el("span", { className: "pending", text: "Changed" }) : null)), actions);
     return li;
   });
@@ -1082,7 +1306,7 @@ function itemScreen(r) {
   const current = isNew ? null : items[r.at];
   const itemPath = isNew ? null : `${r.path}/${r.at}`;
 
-  const title = isNew ? "Add one" : itemName(current, r.at);
+  const title = isNew ? "Add to " + f.label : itemName(current, r.at);
   const fields = [];
   const controls = [];
   for (const sub of f.fields || []) {
@@ -1090,7 +1314,7 @@ function itemScreen(r) {
     const id = newId("field");
     const labelId = `${id}-label`;
     const errorId = `${id}-error`;
-    const entry = { file: r.file, field: sub, value: draft[sub.name], choices: sub.type === "select" ? optionLabels(sub, f.fields) : undefined };
+    const entry = { file: r.file, field: sub, picture: draft.image || draft.photo, value: draft[sub.name], choices: sub.type === "select" ? optionLabels(sub, f.fields) : undefined };
     if (sub.type === "list") {
       // A list inside an item has its own screen, once the item is on the list.
       fields.push(el("div", { className: "field" },
@@ -1129,7 +1353,7 @@ function itemScreen(r) {
   }
 
   let saving = false;
-  const save = button(isNew ? "Add it" : "Save changes", "publish", () => {
+  const save = button(isNew ? "Add to draft" : "Save draft", "dark", () => {
     if (saving) return;
     if (locked()) return flash(SAY.locked);
     let firstBad = null;
@@ -1143,9 +1367,15 @@ function itemScreen(r) {
       firstBad.ctl.focus();
       return;
     }
-    for (const c of controls) draft[c.sub.name] = c.ctl.get();
+    // Preserve absent optional keys and untouched text exactly as stored.
+    for (const c of controls) {
+      if (isNew || draft[c.sub.name] !== current[c.sub.name]) draft[c.sub.name] = c.ctl.get();
+    }
     let next = tray;
     try {
+      if (r.file === "story" && r.path === "/events" && draft.proposal) {
+        for (const op of clearOtherChapters(r.at)) next = addChange(site.schema,site.content,next,op).tray;
+      }
       if (isNew) {
         const op = opFor(list, { type: "insert", index: -1, value: draft });
         next = addChange(site.schema, site.content, next, op, photoRefs(draft).length ? { photoRef: photoRefs(draft)[0] } : {}).tray;
@@ -1182,8 +1412,8 @@ function itemScreen(r) {
   return [
     ...head(title, { eyebrow: trailText(list.trail) }),
     lockLine(),
-    ...fields,
-    el("div", { className: "actions" }, save, cancel),
+    scopeNote(r.file,r.path), ...fields,
+    el("div", { className: "actions save-actions" }, save, cancel),
   ].filter(Boolean);
 }
 
@@ -1205,10 +1435,10 @@ function photoScreen(r) {
   } else {
     const entry = locate(site.schema, view, r.file, r.path);
     if (!entry || controlFor(entry) !== "photo") return goneScreen("Photo");
-    label = entry.field.label;
+    label = titleFor(entry,view);
     required = entry.field.required;
     current = entry.value;
-    eyebrow = trailText(entry.trail.slice(0, -1));
+    eyebrow = trailText([names[r.file], ...entry.trail.slice(1,-1)]);
   }
   const status = el("p", { className: "flash", role: "status", hidden: true });
   const tell = (text) => {
@@ -1218,7 +1448,7 @@ function photoScreen(r) {
   let busy = false;
 
   const use = (value) => {
-    if (busy) return;
+    if (busy || !status.isConnected) return;
     if (locked() && !r.draft) return tell(SAY.locked);
     if (r.draft) {
       const d = drafts.get(r.draft);
@@ -1294,9 +1524,13 @@ function photoScreen(r) {
     ...head(label || "Photo", { eyebrow }),
     r.draft ? null : lockLine(),
     status,
+    current ? el("div",{className:"current-photo"},thumb(current,"Currently selected"),
+      el("div",{},el("p",{className:"label",text:"Selected"}),
+      el("p",{className:"hint",text:r.draft ? "Choose a picture, then save the item." : "Tap a photo to put it in your draft. Check its description before publishing."}))) : null,
     el("div", { className: "actions photo-actions" }, fromPhone,
       !required && current ? button("No photo", "line", () => use("")) : null),
     fileInput,
+    el("p",{className:"hint",text:"Keep this tab open. New uploads need to be chosen again after a refresh."}),
   ];
   const frozen = locked() && !r.draft;
   if (frozen) for (const b of [...mine, ...onSite].map((li) => li.firstChild)) b.disabled = true;
@@ -1370,6 +1604,50 @@ function toBase64(blob) {
 
 // ---- Tray (the list of changes) --------------------------------------------------
 
+function reviseAt(i) {
+  const {op} = tray[i];
+  const path = spots[i];
+  if (!path) return null;
+  const e = fieldAt(op.file,path);
+  if (!e || !controlFor(e)) return null;
+  if (e.item) return () => {
+    const listPath = path.slice(0,path.lastIndexOf("/"));
+    const at = Number(path.split("/").at(-1));
+    drafts.delete(itemKey(e.file,listPath,at));
+    navigate({name:"item",file:e.file,path:listPath,at});
+  };
+  return () => openEntry(e);
+}
+
+// Replay in order so the left-hand value still belongs to the correct item
+// after insertions, removals and moves. Show complete values, including images.
+function comparison(i) {
+  const {op,entryLabel} = tray[i];
+  const before = applyLocal(site.content,trayOps().slice(0,i));
+  const e = locate(site.schema,before,op.file,op.path);
+  if (!e) return el("p",{text:entryLabel});
+  const first = op.op === "insert" ? null : e.value;
+  const next = op.op === "move" ? e.value : op.op === "remove" ? null : op.value;
+  const value = (v,old) => {
+    if (op.op === "move") return el("div",{},thumb(v?.image || v?.photo),el("span",{text:"Position "+(old ? Number(op.path.split("/").at(-1))+1 : op.to+1)}));
+    if (v === null) return el("span",{text:old ? "New item" : "Removed"});
+    if (e.type === "list" && v && typeof v === "object") {
+      return el("div",{},(e.field.fields || []).filter(f=>isShown(f,true) && v[f.name] !== undefined && v[f.name] !== "").map(f=>
+        f.type === "image" ? thumb(v[f.name]) : el("p",{text:f.label+" · "+describe({field:f},v[f.name])})));
+    }
+    if (e.type === "image" && v) return thumb(v,old ? "Before" : "After");
+    if (e.type === "string" && op.file === "theme") return valueView({...e,value:v});
+    return el("span",{text:describe({...e,value:v})});
+  };
+  const label = op.file === "details" && op.path === ceremony(before).row ? "Details · Ceremony time" :
+    op.op === "set" ? trailText([names[e.file], ...e.trail.slice(1,-1),titleFor(e,before)]) : entryLabel;
+  return el("section",{className:"comparison"},
+    el("h4",{text:label}),
+    el("div",{className:"pair"},
+      el("div",{},el("span",{className:"label",text:"Before"}),value(first,true)),
+      el("div",{},el("span",{className:"label",text:"Draft"}),value(next,false))));
+}
+
 function trayScreen() {
   const parts = head("Your changes", { eyebrow: tray.length ? changesReady(tray.length) : "" });
   if (!tray.length) {
@@ -1377,12 +1655,12 @@ function trayScreen() {
     return parts;
   }
   const frozen = locked();
-  parts.push(lockLine());
+  parts.push(lockLine(),el("p",{className:"scope",text:"Only this tab holds your draft. Guests still see the published version."}));
   const rows = tray.map((t, i) => {
     const li = el("li", { className: "change" });
-    const words = el("p", { className: "change-words", text: t.entryLabel });
     const actions = el("div", { className: "item-actions" });
-    const offer = () => put(actions, "replaceChildren", button("Undo this one", "text", () => ask(), { "aria-label": `Undo this one: ${t.entryLabel}`, disabled: frozen }));
+    const edit = reviseAt(i);
+    const offer = () => put(actions, "replaceChildren", edit ? button("Edit","text",edit,{disabled:frozen}) : null, button("Discard", "text", () => ask(), { "aria-label": `Undo this one: ${t.entryLabel}`, disabled: frozen }));
     const ask = () => {
       if (hushed() || locked()) return;
       const plan = dropChange(tray, i);
@@ -1399,8 +1677,7 @@ function trayScreen() {
       yes.focus();
     };
     offer();
-    const photoValue = t.photoRef ? `@photo:${t.photoRef}` : null;
-    put(li, "append", el("div", { className: "item-line" }, photoValue ? thumb(photoValue) : null, words), actions);
+    put(li, "append", comparison(i), actions);
     return li;
   });
   const drop = (next) => {
@@ -1430,6 +1707,14 @@ function reviewScreen() {
   const fresh = review.fresh;
   review.fresh = false;
   let card = review.card;
+  if (conflict && tray.length && !locked()) {
+    put(body,"append",el("p",{className:"flash",role:"alert",text:"Someone changed this page. Before shows the latest version. Compare it with your draft before continuing."}),
+      tray.map((t,i)=>comparison(i)),
+      el("div",{className:"actions"},button("Keep my changes","dark",()=>{conflict=false; saveTray(); review.fresh=true; render();}),
+        button("Edit or discard","line",()=>navigate({name:"tray"}))));
+    return parts;
+  }
+  if (fresh && tray.length && card && !locked()) card = review.card = null;
   if (card && card.state === "cancelled" && (fresh || card.sig !== sig)) card = review.card = null;
   if (card && (card.sig === sig || card.published)) {
     if (review.notice) put(body, "append", el("p", { className: "notice", text: review.notice }));
@@ -1771,6 +2056,23 @@ class ProposalCard {
     this.render(true);
   }
 
+  async revise(i,discard = false) {
+    if (this.busy) return;
+    const edit = i === undefined ? null : reviseAt(i);
+    const plan = discard ? dropChange(tray,i) : null;
+    if (plan && plan.dropped.length > 1 && !window.confirm("Other draft edits depend on this change. Discard all "+plan.dropped.length+" together?")) return;
+    await this.cancel();
+    if (this.state !== "cancelled" || !signedIn || route.name !== "review") return;
+    review.card = null;
+    review.outcome = null;
+    if (plan) setTray(plan.tray);
+    if (edit && !discard) {
+      // Back from the edited field returns to the draft, never an obsolete review.
+      navigate({name:"tray"},{replace:true});
+      edit();
+    } else navigate({name:tray.length ? "tray" : "find"},{replace:true});
+  }
+
   async cancel() {
     const data = await this.call("cancel", { id: this.id });
     if (data && data.ok) {
@@ -1947,12 +2249,10 @@ class ProposalCard {
       for (const btn of list) if (btn.tagName === "BUTTON") btn.disabled = b;
       if (list.length) parts.push(el("div", { className: "actions" }, list));
     };
-    const publishBtn = () => button("Publish", "publish", () => this.publish());
-    const cancelBtn = () => button("Cancel", "line", () => this.cancel());
-    const previewLink = () =>
-      this.previewUrl
-        ? el("a", { className: "btn btn-line", href: this.previewUrl, target: "_blank", rel: "noopener", text: "Open the preview" })
-        : null;
+    const publishBtn = () => button(localCopy ? "Publish locally" : "Publish", "publish", () => {
+      if (window.confirm(localCopy ? "Update this local copy only?" : "Publish these changes for all guests?")) this.publish();
+    });
+    const cancelBtn = () => button("Keep editing", "line", () => this.revise());
     const title = (text) => parts.push(el("h3", { className: "card-title", text }));
     const body = () => {
       const list = this.summaryList();
@@ -1961,22 +2261,41 @@ class ProposalCard {
 
     switch (this.state) {
       case "review":
-        title("Here's what will change");
-        body();
-        actions(publishBtn(), cancelBtn(), button("See it first", "text", () => this.requestPreview()));
-        break;
       case "previewing":
-        title("Here's what will change");
-        body();
-        status(SAY.previewing, true);
-        actions(publishBtn(), cancelBtn());
+      case "previewReady": {
+        const ready = this.state === "previewReady" && this.previewUrl;
+        const working = this.state === "previewing";
+        parts.push(el("p",{className:"intro",text:localCopy ? "Local draft · Guests won’t see these changes." : "Draft only · Guests still see the published site."}));
+        if (working) status(SAY.previewing,true);
+        if (ready) status("Preview ready. Open each updated section below.");
+        if (!ready && !working) actions(button("Preview changes","dark",()=>this.requestPreview()));
+        const warnings = new Set();
+        for (const [i,t] of tray.entries()) {
+          const {file,path} = t.op;
+          const previewPath = spots[i] || (t.op.op === "remove" ? path.slice(0,path.lastIndexOf("/")) : path);
+          const target = previewTarget(file,previewPath,view);
+          const edit = reviseAt(i);
+          const hint = guidance(file,path,view);
+          const also = (file === "story" && path.endsWith("/proposal")) ? ["Travel & Stay","travel.html"+(view.travel.walk.text ? "#walk-heading":"")] :
+            (file === "rsvp" && ["/rsvp_open","/form_intro/label"].includes(path)) ? ["Home","index.html#quicklinks-heading"] :
+            file === "party" && path === "/show_party" ? ["Home","index.html#quicklinks-heading"] : null;
+          const previewLink = (label,to) => el("a",{className:"see-section",href:new URL(to,new URL(this.previewUrl.replace(/\/?$/, "/"),location.href)).href,
+              target:"_blank",rel:"noopener",text:"Preview " + label});
+          const controls = el("div",{className:"item-actions"},
+            edit ? button("Edit","text",()=>this.revise(i),{disabled:b || working}) : null,
+            button("Discard","text",()=>this.revise(i,true),{disabled:b || working}),
+            ready ? previewLink(pages[file] ? names[file] : "Home",target) : null,
+            ready && also ? previewLink(...also) : null);
+          parts.push(el("div",{className:"review-row"},comparison(i),controls,
+            hint && !warnings.has(hint) ? el("p",{className:"hint",text:hint}) : null));
+          if (hint) warnings.add(hint);
+        }
+        if (this.summary.length) parts.push(el("details",{className:"review-summary"},
+          el("summary",{text:"Full summary"}),this.summaryList()));
+        if (!working) actions(publishBtn(),cancelBtn());
+        else actions(cancelBtn());
         break;
-      case "previewReady":
-        title("Here's what will change");
-        body();
-        status("The preview is ready.");
-        actions(publishBtn(), previewLink(), cancelBtn());
-        break;
+      }
       case "publishing":
         title("Here's what will change");
         body();
@@ -1987,7 +2306,7 @@ class ProposalCard {
         body();
         const row = el("div", { className: "actions" },
           el("a", { className: "btn btn-line", href: "/", target: "_blank", rel: "noopener", text: "See the site" }),
-          button("Undo this", "text", () => this.undo()));
+          button("Undo this", "text", () => { if (window.confirm("Undo this publication? Later edits will stay in place.")) this.undo(); }));
         row.querySelector("button").disabled = b;
         parts.push(row);
         break;
@@ -2028,7 +2347,7 @@ class ProposalCard {
     const hadFocus = this.node.contains(document.activeElement);
     put(this.node, "replaceChildren", ...parts);
     if (hadFocus) this.node.focus({ preventScroll: true });
-    if (moved && this.node.isConnected) reveal(this.node);
+    if (moved && this.node.isConnected) this.node.scrollIntoView({block:"start"});
     if (moved) announce(this.node.querySelector(".card-status, .card-done, .card-said")?.textContent || "");
     if (this === review.card) {
       if (this.state === "live") onLive(this);
@@ -2080,6 +2399,14 @@ async function loadSite({ quiet = false } = {}) {
     // Every change is checked against the fresh content: followed to where its
     // item is now, or dropped when it no longer fits.
     const pruned = pruneTray(site.content, tray);
+    // Never silently adopt a newer file as the base for a pending overwrite.
+    if (pruned.tray.some(t=> JSON.stringify(previousFiles[t.op.file]) !== JSON.stringify(site.content[t.op.file]))) conflict = true;
+    if (pruned.dropped) {
+      for (const t of tray.filter(t=>!pruned.tray.some(k=>k.id === t.id))) {
+        const text = typeof t.op.value === "object" ? Object.values(t.op.value || {}).filter(x=>typeof x === "string").join(" · ") : t.op.value;
+        recovery.push(t.entryLabel + (text && !photoRefs(text).length ? " — "+text : ""));
+      }
+    }
     tray = remark(site.content, pruned.tray);
     saveTray();
     refreshView();
@@ -2114,7 +2441,7 @@ document.addEventListener("visibilitychange", () => {
   }
   resumeAllPolling();
   // Not while a review is under way: the tray it covers must stay as reviewed.
-  if (signedIn && site && hiddenAt && Date.now() - hiddenAt > STALE_MS && !locked()) loadSite({ quiet: true });
+  if (signedIn && site && hiddenAt && Date.now() - hiddenAt > STALE_MS && !locked() && !["item","photo","change"].includes(route.name)) loadSite({ quiet: true });
   hiddenAt = 0;
 });
 
@@ -2125,6 +2452,7 @@ function showSignIn(message) {
   stopAllPolling();
   ui.starting.hidden = true;
   ui.links.hidden = true;
+  toolsMenu.open = false;
   ui.recent.hidden = true;
   ui.loading.hidden = true;
   ui.screen.hidden = true; // keeps whatever is on it, and the tray

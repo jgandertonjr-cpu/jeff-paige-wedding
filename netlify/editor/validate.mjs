@@ -86,12 +86,16 @@ export function validateContent(content, ctx) {
     const here = (message, p = path, t = trail) => issues.push({ file, path: p, label: t.join(" → "), message });
     const name = trail[trail.length - 1];
     const wrong = (what) => here(`${name} must be ${what}.`);
+    if (f.preserved && previous?.[file] && !/\/\d+\//.test(path)) {
+      const stored = path.slice(1).split("/").reduce((obj,k)=>obj?.[k], previous[file]);
+      if (stored !== v) return here("This old setting no longer appears on the website. Keep the saved value.");
+    }
     if (f.type === "boolean" && v === "") return wrong("yes or no");
     if (isBlank(v)) {
       if (f.required) here(`${name} needs a value and cannot be left empty.`);
       return;
     }
-    switch (f.type) {
+    switch (f.preserved || f.type) {
       case "string": case "text": case "markdown": {
         if (typeof v !== "string") return wrong("text");
         if (f.required && v.trim() === "") return here(`${name} needs a value and cannot be left empty.`);
@@ -107,7 +111,7 @@ export function validateContent(content, ctx) {
           } else if (markdownTargets(v).some((target) => !linkOk(target))) {
             here(`${name} has a link that cannot be used, so links must start with https://, mailto: or tel:, or go to a page on this site.`);
           }
-        } else if (!inNav && isLinkField(f) && v !== "" && !linkOk(v)) {
+        } else if (!inNav && isLinkField(f) && v !== "" && (!linkOk(v) || (v.startsWith("https:") && !URL.canParse(v)))) {
           here(`${name} is not a link that can be used, so it must start with https://, mailto: or tel:, or be a page on this site.`);
         } else if (!isLinkField(f) && startsLikeAddress(v)) {
           here(`${name} cannot start with a web address, so please put some words first.`);
@@ -196,6 +200,18 @@ export function validateContent(content, ctx) {
     walk(key, schema.files[key].fields, data, "", [fileLabel(key)]);
   }
 
+  if (Array.isArray(content.story?.events) && content.story.events.filter(e => e?.proposal).length > 1) {
+    issues.push({ file: "story", path: "/events", label: fieldLabelTrail("story", ["events"]).join(" → "),
+      message: "Choose just one chapter for the river walk. Turn off the previous link first." });
+  }
+  if (content.site?.calendar?.end_time && !content.site.calendar.start_time) {
+    issues.push({ file: "site", path: "/calendar/end_time", label: fieldLabelTrail("site", ["calendar", "end_time"]).join(" → "),
+      message: "Add a calendar start time or clear the end time for an all-day event." });
+  }
+  if (content.registry?.cash_fund?.url && !content.registry.cash_fund.button_text?.trim?.()) {
+    issues.push({file:"registry", path:"/cash_fund/button_text", label:fieldLabelTrail("registry", ["cash_fund","button_text"]).join(" → "),
+      message:"Give the fund button a name or clear the link."});
+  }
   // Meal codes are saved with every reply, so they stay fixed while RSVPs are open.
   if (content.rsvp && isObj(content.rsvp)) {
     const rsvpOpen = !!(previous && previous.rsvp && previous.rsvp.rsvp_open === true);

@@ -10,7 +10,7 @@ headerDark: true
 {%- set block = travel.room_block %}
     <section class="detail-block reveal" aria-labelledby="hotel-block-heading">
       <h2 id="hotel-block-heading" class="detail-block__heading">{{ block.title }}</h2>
-      {%- set hasHotel = block.hotel_name != travel.labels.to_be_announced %}
+      {%- set hasHotel = block.hotel_name and block.hotel_name != travel.labels.to_be_announced %}
       {%- if hasHotel or block.booking_url or block.hotel_details or block.deadline or block.booking_note %}
       {%- if hasHotel %}<h3 class="hotel-card__name">{{ block.hotel_name }}</h3>{% endif %}
       {%- if block.hotel_details %}<p>{{ block.hotel_details }}</p>{% endif %}

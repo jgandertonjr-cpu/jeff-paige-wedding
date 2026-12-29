@@ -38,6 +38,12 @@ function convertField(raw, parent) {
     type,
     required: raw.required !== false,
   };
+  // The old values stay in their original files and keep their validation.
+  if (raw.preserved) {
+    out.preserved = raw.preserved;
+    if (raw.options) out.options = raw.options;
+    if (raw.default !== undefined) out.default = raw.default;
+  }
   if (raw.pattern) {
     out.pattern = raw.pattern[0];
     out.patternMessage = raw.pattern[1];
