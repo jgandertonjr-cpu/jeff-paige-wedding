@@ -26,7 +26,7 @@ vm.runInContext(eng.join("\n")+`
   const e1={},acadPT=b.acadPT||{};
   const T=(Array.isArray(b.tests)?b.tests:[...(b.tests||[]),...COURSE_TESTS.filter(x=>!(b.tests||[]).some(y=>y.date===x.date))]).filter(x=>x&&x.date).map(x=>({...x,d:parseISO(x.date)})).sort((x,y)=>x.d-y.d);
   const dtf=(w,d)=>{const day=dateOf(w,d),nx=T.find(x=>x.d>=day);if(!nx)return null;const n=daysBetween(day,nx.d);return n<=(nx.d>=dateOf(ACADEMY_WK,0)?ACAD_TAPER_WINDOW:TAPER_WINDOW)?n:null;};
-  LIFTS.forEach(L=>{const v=e1Track((b.lifts||[]).filter(x=>x.k===L.k));if(v)e1[L.k]=v;});
+  LIFTS.forEach(L=>{const v=e1Track(maxHistory12(b.lifts||[],L.k));if(v)e1[L.k]=v;});
   const raw=runAnchor9(b.scores,today),pu=last("pushups"),su=last("situps"),gradT=gradOf(T),testsD=T.map(x=>x.d);
   const totals=k=>Object.fromEntries(Array.from({length:35},(_,i)=>[i+1,DAYS.reduce((n,_,d)=>n+(H.acad[B(i+1,d)]||[]).reduce((a,x)=>a+(+x[k]||0),0),0)]));
   const hard=hardWeeksOf(H.acad),status=H.status;

@@ -431,6 +431,37 @@
     .pane{padding-top:12px;gap:11px}
     .days .day{min-height:54px}
   }
+  /* Work sets use the current theme, even inside the active exercise. */
+  .load12,.setbox12{margin-top:12px;white-space:normal;min-width:0;overflow-wrap:anywhere}
+  .load12{padding:13px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;background:var(--surface-hi);color:var(--tx)}
+  .ex.is-next .load12{background:var(--surface)}
+  .load-head12{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:12px;line-height:1.45;letter-spacing:.045em;font-weight:750;text-transform:uppercase;color:var(--accent)}
+  .load12 strong{display:block;font-size:22px;line-height:1.25;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
+  .target12{font-size:15px;line-height:1.4;font-weight:650}
+  .plates12,.prev12,.load12 .fine{margin-top:7px;color:var(--tx-2);font-size:13px;line-height:1.45}
+  .plates12{color:var(--tx);font-weight:570}
+  .prev12{padding-top:8px;border-top:1px solid var(--line)}
+  .ex-load12{display:block;font-size:14px;line-height:1.4;color:var(--accent);font-weight:680;margin-top:4px}
+  .load12+.record-action{margin-top:10px}
+  .load12:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .setbox12 .quick10{align-items:end;margin:8px 0}
+  .setbox12 .lab{margin:0;min-width:0;line-height:1.3}
+  .setbox12 .inp{display:block;width:100%;min-width:0;font-size:16px;min-height:44px}
+  .warn12{grid-column:1/-1;color:var(--warn);font-size:14px;line-height:1.45}
+  .weightday12+.weightday12{margin-top:12px}
+  .weightday12 .inline-link{font-size:16px;gap:6px}
+  .weightrow12{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;align-items:start;border-top:1px solid var(--line);padding:10px 0;font-size:15px;color:var(--tx);line-height:1.4;overflow-wrap:anywhere}
+  .weightrow12>div{font-weight:600}
+  .weightrow12 small{display:block;color:var(--tx-2);font-size:13px;font-weight:450;margin-top:2px}
+  .weightrow12 .plates12{grid-column:1/-1;margin-top:-3px;color:var(--tx-2);font-size:13px;font-weight:480}
+  .weightrow12 strong{text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}
+  .links12{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
+  .links12 a{color:var(--accent);font-size:14px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+  @media(max-width:374px){
+    .ex-c:has(.load12){padding-left:16px}
+    .weightrow12{font-size:14px}
+    .setbox12 .lab{font-size:12px;letter-spacing:0}
+  }
 </style>
 </head>
 <body>
@@ -473,7 +504,7 @@ function validSchedule(s){
  return Object.entries(s.slots).every(([k,x])=>/^\d+$/.test(k)&&Array.isArray(x)&&x.length===6&&x.every(v=>safeText(v)&&/^[a-zA-Z0-9 -]+$/.test(v)));
 }
 function validLog(d){
- if(!plain(d)||d.v!==6)return false;
+ if(!plain(d)||d.v!==6||d.gear12!=null&&!validRack12(d.gear12))return false;
  for(const k of ["done","pmPain","pmShape","amPain","flags","runLog","body","acad","ready","status","runAct","subs","built","acadPT","shortDays"])if(d[k]!=null&&!plain(d[k]))return false;
  for(const k of ["lifts","scores","efforts","weights","tests"])if(d[k]!=null&&(!Array.isArray(d[k])||!d[k].every(plain)))return false;
  if(d.ptDays&&!dayList(d.ptDays)||(d.tests||[]).some(x=>!validIso(x.date)))return false;
@@ -1484,7 +1515,7 @@ function load10(w,d,c){
 }
 // The bridge selects an existing variant. Never rewrite a started checklist.
 const coachDate11=(w,d)=>w>=V11_FROM||w===V11_FROM-1&&d>=1;
-const started11=(H,k)=>!!H.status?.[k]||runValue9(H.runAct?.[k])>0||Object.keys(H.done||{}).some(s=>s.startsWith(k+"-")&&H.done[s]);
+const started11=(H,k)=>!!H.lifts?.some(x=>locksLift12(x,k))||!!H.status?.[k]||runValue9(H.runAct?.[k])>0||Object.keys(H.done||{}).some(s=>s.startsWith(k+"-")&&H.done[s]);
 // Never remap a started list to a different session. A safety notice can
 // overlay the original saved snapshot without turning checks into new work.
 function locked11(H,k,f,p){
@@ -3268,7 +3299,7 @@ function hardWeeksOf(acad){
 const UPPER10=["bench","ohp","chin","csRow","bbRow","row","inclineDB","latRaise","rearDelt","curl","triExt","shrug","dbPress"];
 const LOWER10=["squat","dl","splitSq","slRDL","calfSol","calfStr","carry","suitcase"];
 const STRENGTH10=[...UPPER10,...LOWER10,...CORE_IDS,...NECK_IDS,...SU_IDS,...PU_IDS];
-const PROGRESS10="Start at the low end with the listed reps left. On a normal day add one clean rep to a set. At the top on every set twice, use the smallest weight increase and restart low. If a rep slows sharply or form goes, stop. After three similar sessions without progress, remove one set for a week and restart 5% lighter. Hold on light days. Log the last main set with its reps left. Keep alternative exercises separate. With pairs, do both movements once per round and check both boxes only after the last round.";
+const PROGRESS10="Start at the low end with the listed reps left. On a normal day add one clean rep to a set. At the top on every set twice, use the smallest weight increase and restart low. If a rep slows sharply or form goes, stop. After three similar sessions without progress, remove one set for a week and restart 5% lighter. Hold on light days. Log each work set and how many clean reps you had left. Keep alternative exercises separate. With pairs, do both movements once per round and check both boxes only after the last round.";
 const SIT10="Feet flat and held, knees near 90°, fingers interlocked behind the head. Touch elbows to knees, shoulder blades back to the mat, hips down. Rest sitting up only. No neck pull or bounce. Without a partner, practise unanchored and leave the score blank. Stop on pain.";
 const PUSH10="Start up, hands just wider than shoulders, fingers forward. Body straight, chest to the instructor’s fist or elbows to 90°. Return to full extension. Rest only at the top, hands and toes planted. Stop on pain or a missed standard.";
 const SKILL10="Use a phone timer. Count valid reps. Keep two in reserve during practice. If you fall off pace, stop and take two reps off each set next time. After two clean sessions add one back, up to today's target. Hard class work on this movement? Keep just one easy set or skip if sore.";
@@ -3556,6 +3587,219 @@ function strength10(p,w,d,ctx={}){
   return result;
 }
 
+// Load guidance is a view over the log. No change to ordered program items, ticks or snapshots.
+const DEFAULT_RACK12={bar:45,pairs:[45,45,35,25,15,10,5],fixed:[15,50],adjustable:[5,10,15,20,25,30,35,40,45,50,55,60,65,70]};
+function validRack12(x){
+  const weight=v=>Number.isFinite(v)&&v>0&&v<=150&&Number.isInteger(v*4);
+  return plain(x)&&weight(x.bar)&&["pairs","fixed","adjustable"].every(k=>Array.isArray(x[k])&&x[k].length<=(k==="pairs"?16:60)&&x[k].every(weight))&&
+    (x.fixed.length+x.adjustable.length>0);
+}
+function rack12(input){
+  const gear=validRack12(input)?input:DEFAULT_RACK12;
+  const plates=new Map([[gear.bar,[]]]);
+  for(const plate of [...gear.pairs].sort((a,b)=>b-a)){
+    // Snapshot the existing sums. Each physical pair can be used only once.
+    for(const [total,side] of [...plates]){
+      const next=total+plate*2;
+      if(!plates.has(next)||plates.get(next).length>side.length+1)plates.set(next,[...side,plate]);
+    }
+  }
+  const sort=a=>a.sort((x,y)=>x-y);
+  return {bar:sort([...plates.keys()]),plates,db:sort([...new Set([...gear.fixed,...gear.adjustable])]),gear};
+}
+// key, movement, unit, first check in pounds, usual low and high reps.
+// A starting check is deliberately light. Only the same variation can set a working load.
+const MOVES12=[
+  ["squat","Back squat","bar",45,4,6],["dl","Deadlift","bar",95,3,5],["bench","Bench press","bar",45,5,7],["ohp","Standing overhead press","bar",45,5,7],
+  ["floor12","DB floor press","each",20,6,10],["inclineDB","Low-incline DB press","each",15,6,10],
+  ["dbPress","Seated DB overhead press","each",10,6,10],["csRow","Supported DB row","each",20,6,10],
+  ["bbRow","Barbell row","bar",45,8,10],["row","One-arm DB row","one",15,8,10],
+  ["splitSq","Split squat","each",0,6,8],["slRDL","Single-leg DB Romanian deadlift","one",5,6,8],
+  ["goblet12","Goblet squat","one",20,6,8],["rdl12","DB Romanian deadlift","each",20,6,8],
+  ["latRaise","Lateral raise","each",5,10,15],["rearDelt","Rear-delt fly","each",5,10,15],
+  ["curl","DB curl","each",10,10,15],["triExt","DB triceps extension","each",5,10,15],
+  ["shrug","DB shrug","each",20,8,12],["suitcase","Suitcase carry","one",20,20,20],
+  ["calfStr","Straight-knee calf raise","one",0,8,12],["sol","Bent-knee calf raise","knee",0,8,12],
+  ["carry","Farmer carry","each",20,20,30],["holdSide12","Suitcase hold / walk","one",20,20,30]
+].map(([k,name,unit,first,lo,hi])=>({k,name,unit,first,lo,hi,timed:k==="carry"||k==="holdSide12",carry:["suitcase","carry","holdSide12"].includes(k),calf:k==="calfStr"||k==="sol",unloaded:k==="calfStr"||k==="sol"||k==="splitSq",side:["csRow","row","slRDL","splitSq","holdSide12","suitcase"].includes(k)}));
+const move12=k=>MOVES12.find(x=>x.k===k);
+const units12={bar:"lb total",each:"lb per hand",one:"lb · one DB",knee:"lb per knee"};
+const loadText12=(m,w)=>w===0?"Bodyweight · 0 lb added":w+" "+units12[m.unit];
+const plateText12=(r,wt)=>{
+  const side=r.plates.get(wt);
+  if(!side?.length)return "Empty "+r.gear.bar+" lb bar";
+  return r.gear.bar+" lb bar · each side "+[...new Set(side)].map(x=>{
+    const n=side.filter(y=>y===x).length;
+    return (n>1?n+" × ":"")+x;
+  }).join(" + ")+" lb";
+};
+function prescription12(item){
+  if(!item?.dose10)return null;
+  const id=item.id;
+  // Several original checklist ids are shared with different academy movements.
+  const k=id==="suitcase"&&!item.coachName?"holdSide12":id==="bench"&&item.coachName?"floor12":id==="calfSol"?"sol":
+    id==="slRDL"&&item.coachName?"rdl12":id==="splitSq"&&item.coachName?"goblet12":id;
+  const m=move12(k);
+  if(!m)return null;
+  const match=/×\s*(\d+)(?:[–-](\d+))?\s*(?:reps?\b|m\b|s\b|per side\b|·|$)/.exec(item.sr||"");
+  const lo=match?+match[1]:m.lo;
+  const high=match?+(match[2]||match[1]):m.hi;
+  const hi=m.calf&&item.coachName?12:high;
+  return {...m,lo,hi,paired:/30 s to |paired with /i.test(item.sr||""),n:item.dose10.n||1,rir:Math.max(2,item.dose10.rir||3),ramp:!!item.dose10.lead11};
+}
+const free12=id=>["neckHold","ptSim","chin","kneeRaise","sidePlank","deadbug","deadbug9",...PU_IDS,...SU_IDS].includes(id);
+const down12=(available,limit)=>available.filter(v=>v<=limit+1e-7).pop();
+const left12=row=>10-Number(row.rpe);
+const numeric12=x=>(typeof x==="number"&&Number.isFinite(x))||(typeof x==="string"&&/^[0-9]+(?:[.][0-9]+)?$/.test(x));
+const compatible12=(m,row)=>row?.k===m.k&&validIso(row.iso)&&[row.wt,row.reps,row.rpe].every(numeric12)&&
+  (row.unit12===m.unit||row.unit12==null&&m.unit==="bar")&&
+  Number.isFinite(+row.wt)&&+row.wt>=(m.unloaded?0:0.25)&&+row.wt<=(m.unit==="bar"?1200:200)&&
+  Number.isInteger(+row.reps)&&+row.reps>0&&+row.reps<=(m.carry?200:40)&&
+  row.rpe!=null&&row.rpe!==""&&left12(row)>=0&&left12(row)<=5;
+function locksLift12(x,key){
+  if(!x?.unit12||x.day12!==key)return false;
+  const m=move12(x.k);
+  if(!m||!compatible12(m,x))return false;
+  const t=dayOf(parseISO(x.iso));
+  return key===B(t.w,t.d);
+}
+// Preserve legacy max history. Multiple sets on one day are one observation,
+// and a per-knee dumbbell is not the previous unspecified soleus load.
+function maxHistory12(lifts,k){
+  const out=[],seen=new Map();
+  for(const x of lifts){
+    if(x.k!==k)continue;
+    if(!x.unit12){out.push(x);continue;}
+    if(k==="sol"||x.light12||!compatible12(move12(k),x))continue;
+    if(!seen.has(x.iso)){seen.set(x.iso,out.length);out.push(x);}
+    else if(e1Of(x)>e1Of(out[seen.get(x.iso)]))out[seen.get(x.iso)]=x;
+  }
+  return out;
+}
+function hardLeg12(m,lifts,day){
+  if(!m.calf&&!m.carry&&!["rdl12","goblet12","slRDL","splitSq"].includes(m.k))return false;
+  return lifts.some(x=>{
+    if(x.iso!==day||x.k===m.k||!["squat","dl","goblet12","rdl12","calfStr","sol","slRDL","splitSq"].includes(x.k))return false;
+    const prev=move12(x.k);
+    return compatible12(prev,x)&&(left12(x)<=1||+x.reps<prev.lo);
+  });
+}
+function weightAdvice12(m,{lifts=[],rack,day,today,status={},light=false,hold=false,checked=false}){
+  if(!m||!validIso(day)||!validIso(today)||day<today||hold)return null;
+  const available=m.unit==="bar"?rack.bar:m.unloaded?[0,...rack.db]:rack.db;
+  const groups=new Map();
+  for(const x of lifts){
+    if(!compatible12(m,x)||x.iso>today||x.iso>day)continue;
+    const t=dayOf(parseISO(x.iso)),s=status[B(t.w,t.d)];
+    // A standalone record may have been entered on a rest or skipped day.
+    // It can inform a starting load, never a completed training session.
+    if(isMiss(s)&&x.unit12&&!x.manual12)continue;
+    if(!groups.has(x.iso))groups.set(x.iso,[]);
+    groups.get(x.iso).push({...x,partial:s==="partial"||isMiss(s),wt:+x.wt,reps:+x.reps});
+  }
+  const days=[...groups.keys()].sort().reverse(),latest=days[0],same=latest===day;
+  const sets=groups.get(latest)||[],last=sets.at(-1),count=same?sets.length:0;
+  const age=latest?daysBetween(parseISO(latest),parseISO(day)):Infinity;
+  const reserve=Math.max(m.rir,light?3:0);
+  const unit=m.timed?"s":m.carry?"m":"reps";
+  const result=(wt,reps,reason,mode="work")=>{
+    const done=checked||count>=m.n;
+    const safe=wt!=null;
+    const label=checked?"Exercise done":done?"Sets logged":!safe?"Skip loaded work":mode==="start"?"First check":same?"Next set":mode==="return"?"Recheck":"Working weight";
+    let setup="";
+    if(safe){
+      setup=m.unit==="bar"?plateText12(rack,wt):wt===0?"No external load":(rack.gear.fixed.includes(wt)?"Fixed":"Adjustable")+
+        (m.unit==="one"?" dumbbell":" pair")+(m.unit==="knee"?" · one per thigh":"");
+      if(m.ramp&&wt>rack.gear.bar&&m.unit==="bar"&&!same){
+        const warm=f=>down12(available,wt*f)??rack.gear.bar;
+        if(warm(.6)<wt)setup+=". Ramp only if easy · 5 at "+warm(.45)+" lb, then 2 × 3 at "+warm(.6)+" lb.";
+      }
+    }
+    const lastText=last?fmtDate(parseISO(latest))+" · "+loadText12(m,last.wt)+" × "+last.reps+(m.carry?" "+unit:"")+" · "+left12(last)+(m.carry?" ease / 5":" left"):"";
+    const close=checked?"Record any missing work sets in Records.":mode==="stop"?reason:"No extra sets. Mark the exercise done when finished.";
+    return {m,wt:done?null:wt,mode,label,reps,reason:done?close:reason,
+      count,done,setup:done?"":setup,lastText,latest,reserve,unit,
+      text:checked&&!count?"Done":done?count+" of "+m.n+" logged":!safe?(mode==="stop"?"Stop here":"No suitable load"):loadText12(m,wt),
+      target:done||!safe?"":reps+(m.carry?" "+unit+(m.k==="carry"?"":" per side")+" · stay level":(m.side?" reps per side":" reps")+" · leave "+reserve+" clean reps")};
+  };
+  if(hardLeg12(m,lifts,day))return result(null,m.lo,m.k==="suitcase"?"Hard leg work logged. Skip the carry. Use the planned dead bug only if comfortable.":"Hard leg work logged. Skip further leg loading today.","stop");
+  const unavailable="No suitable weight for this target. Use an easier variation or skip.";
+  if(!last){
+    const wt=down12(available,m.first);
+    return result(wt,m.lo,wt==null?unavailable:"No matching record. Warm up here, then adjust to the listed effort. Log the actual work sets.","start");
+  }
+  const missed=x=>x.reps<m.lo||left12(x)<reserve;
+  const tooHard=sets.some(missed),worst=Math.min(...sets.map(left12));
+  const lowest=a=>Math.min(...a.map(x=>x.wt));
+  const base=lowest(sets);
+  const reduce=(limit,why,mode="work")=>{
+    const v=down12(available,limit);
+    return result(v,m.lo,v==null?unavailable:why,mode);
+  };
+  if(same){
+    // Never add weight mid-session. One hard set can lower the next.
+    if(worst===0||!base&&tooHard)return result(null,m.lo,"End this exercise. Do not repeat a limit set.","stop");
+    if(missed(last))return reduce(Math.min(base,last.wt*(left12(last)<=1 ? .90 : .95)),"Last set was too hard. Reduce now or finish early.");
+    const work=down12(available,base);
+    const repeat=light||tooHard?m.lo:Math.min(m.hi,...sets.map(x=>x.reps));
+    return result(work,repeat,work==null?unavailable:"Keep the load steady. Reduce if technique or reserve slips.");
+  }
+  // Use the weakest work set when a prior day contains more than one.
+  // Epley is restricted to low-rep barbell work and can only lower a load.
+  let limit=base;
+  if(m.unit==="bar"){
+    for(const x of sets){
+      const capacity=Math.min(x.reps+left12(x),12);
+      limit=Math.min(limit,x.wt*(30+capacity)/(30+m.lo+reserve));
+    }
+  }
+  // A lighter day never earns an increase. Bound a hard reduced set
+  // before applying any further discount, including when targets changed.
+  const easier=sets.some(x=>x.light12||x.re||x.partial);
+  const recent=easier&&days.slice(1).find(d=>daysBetween(parseISO(d),parseISO(day))<=28&&
+    groups.get(d).every(x=>!x.light12&&!x.partial&&!x.re));
+  const normal=recent&&groups.get(recent);
+  if(normal)limit=Math.min(limit,lowest(normal));
+  if(tooHard&&!base)return result(null,m.lo,"Bodyweight was too demanding. Use an easier supported version or stop.");
+  if(age>120)return reduce(Math.min(m.first,limit*.8),"Old record. Recheck from an easy warm-up before setting a work weight.","start");
+  if(age>28){
+    return reduce(limit*(age>84 ? .8 : .9),"Older than four weeks. Recheck this lighter load during the warm-up.","return");
+  }
+  if(tooHard){
+    return reduce(Math.min(limit,base*(worst<=1 ? .90 : .95)),"Recent work fell short on reps or reserve. Restart lighter.");
+  }
+  // A successful light session can return to the recent full baseline
+  // within the normal step limit. Never restore across a harder effort.
+  if(normal&&!light&&base*1.1>=lowest(normal)&&!normal.some(missed)&&
+      days.slice(1,days.indexOf(recent)).every(d=>!groups.get(d).some(missed)))
+    return reduce(lowest(normal),"Recent full-session load. Check in warm-up and start at the low end after easier work.");
+  if(light&&!easier){
+    const lower=down12(available,limit*.95);
+    if(lower!=null&&lower>=limit*.9)return reduce(lower,"Short or reduced-readiness day. Keep extra reserve.");
+    return reduce(limit,"Use the low end today. Reduce if you cannot keep extra reserve.");
+  }
+  const full=date=>{
+    const a=groups.get(date)||[];
+    return a.length===m.n&&a.every(x=>!x.partial&&!x.light12&&!x.re&&x.unit12===m.unit&&
+      x.n12===m.n&&x.top12===m.hi&&x.wt===base&&x.reps>=m.hi&&left12(x)>=reserve);
+  };
+  const first=full(latest);
+  const twice=first&&days[1]&&full(days[1])&&daysBetween(parseISO(days[1]),parseISO(day))<=42;
+  if(twice&&!light){
+    const higher=available.find(x=>x>base);
+    if(higher!=null&&(base>0?higher<=1.1*base+1e-7:m.unloaded&&higher<=5))
+      return result(higher,m.lo,"All work sets reached the top twice. Take one small step and reset the reps.");
+    const current=down12(available,base);
+    if(current==null)return result(null,m.lo,unavailable);
+    return result(current,m.hi,higher==null?"At the equipment limit. Maintain clean reps.":"Hold here. The next step exceeds 10%. Use a smaller setting if available or recheck during an easy warm-up.");
+  }
+  const prior=Math.min(...sets.map(x=>x.reps));
+  const target=light?m.lo:Math.max(m.lo,Math.min(m.hi,prior+(easier?0:1)));
+  const use=down12(available,limit);
+  return result(use,target,use==null?unavailable:light||easier?"Keep it easy. No increase from a reduced session.":first?
+    "One full day at the top. Repeat before increasing.":target>prior?"Add one clean rep if the reserve holds.":"Repeat until all sets reach the top twice.");
+}
+
 /* ── icons ─────────────────────────────────────────────────────────────── */
 const Check = () => /* @__PURE__ */ React.createElement("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("polyline", { points: "20 6 9 17 4 12" }));
 const CheckSm = () => /* @__PURE__ */ React.createElement("svg", { width: "13", height: "13", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "4", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("polyline", { points: "20 6 9 17 4 12" }));
@@ -3686,11 +3930,12 @@ function ProgressDial({ count, total }) {
 function CheckBox({ checked, onToggle, name, disabled }) {
   return /* @__PURE__ */ React.createElement("button", { className: "cbx", disabled, onClick: onToggle, "aria-pressed": checked, "aria-label": name ? "Done · " + name : "Done" }, /* @__PURE__ */ React.createElement("div", { className: "cbx-b" + (checked ? " on" : "") }, /* @__PURE__ */ React.createElement(Check, null)));
 }
-function ExItem({ item, checked, onToggle, isOpen, onOpen, isNext, readOnly }) {
+function ExItem({ item, checked, onToggle, isOpen, onOpen, isNext, readOnly, loadView }) {
   const ex = strengthHow10(item);
   if (!ex) return null;
   const d = doseParts(item.sr || ex.sr);
-  return /* @__PURE__ */ React.createElement("div", { className: "ex" + (isOpen ? " open" : "") + (checked ? " done" : "") + (isNext ? " is-next" : "") }, /* @__PURE__ */ React.createElement("div", { className: "ex-row" }, /* @__PURE__ */ React.createElement(CheckBox, { disabled: readOnly || item.id === "assessmentHold", checked, onToggle, name: ex.n }), /* @__PURE__ */ React.createElement("button", { className: "ex-main", onClick: onOpen, "aria-expanded": isOpen }, /* @__PURE__ */ React.createElement("span", { className: "kind k-" + (kindOf(item.id) || "none") }, kindWord(item.id), item.opt ? " · Optional" : isNext ? " · Up next" : ""), /* @__PURE__ */ React.createElement("span", { className: "ex-n" }, ex.n), /* @__PURE__ */ React.createElement("span", { className: "ex-d" + (d.big ? "" : " long") }, d.main), d.rest && /* @__PURE__ */ React.createElement("span", { className: "ex-x" + (isOpen ? "" : " clamp") }, d.rest), /* @__PURE__ */ React.createElement("span", { className: "chev", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Chev, null)))), isOpen && /* @__PURE__ */ React.createElement("div", { className: "ex-c" }, ex.c));
+  const stop = loadView?.a && !loadView.a.done && loadView.a.wt == null;
+  return /* @__PURE__ */ React.createElement("div", { className: "ex" + (isOpen ? " open" : "") + (checked ? " done" : "") + (isNext ? " is-next" : "") }, /* @__PURE__ */ React.createElement("div", { className: "ex-row" }, /* @__PURE__ */ React.createElement(CheckBox, { disabled: readOnly || item.id === "assessmentHold", checked, onToggle, name: ex.n }), /* @__PURE__ */ React.createElement("button", { className: "ex-main", onClick: onOpen, "aria-expanded": isOpen }, /* @__PURE__ */ React.createElement("span", { className: "kind k-" + (kindOf(item.id) || "none") }, kindWord(item.id), item.opt ? " · Optional" : isNext ? " · Up next" : ""), /* @__PURE__ */ React.createElement("span", { className: "ex-n" }, ex.n), loadView?.a && /* @__PURE__ */ React.createElement("span", { className: "ex-load12" }, loadView.a.text, !loadView.a.done && loadView.a.wt != null ? " · " + loadView.a.label : ""), loadView?.free && /* @__PURE__ */ React.createElement("span", { className: "ex-load12" }, "Bodyweight · no added weight"), stop ? /* @__PURE__ */ React.createElement("span", { className: "ex-x" }, loadView.a.reason) : /* @__PURE__ */ React.createElement("span", { className: "ex-d" + (d.big ? "" : " long") }, d.main), !stop && d.rest && /* @__PURE__ */ React.createElement("span", { className: "ex-x" + (isOpen ? "" : " clamp") }, d.rest), /* @__PURE__ */ React.createElement("span", { className: "chev", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Chev, null)))), isOpen && /* @__PURE__ */ React.createElement("div", { className: "ex-c" }, loadView?.a && !isNext && /* @__PURE__ */ React.createElement(LiftTool12, { ...loadView }), ex.c));
 }
 function Sec({ label, color, badge, count }) {
   return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "sec" }, /* @__PURE__ */ React.createElement("span", { className: "sec-t" }, label), count && /* @__PURE__ */ React.createElement("span", { className: "sec-c" }, count)), badge && /* @__PURE__ */ React.createElement("div", { className: "sec-b" }, /* @__PURE__ */ React.createElement("span", { className: "badge", style: isWarnC(color) ? { "--c": "var(--warn)" } : null }, badge)));
@@ -3903,6 +4148,63 @@ function CoachLog11({ m, update, valid, past, assessment }) {
     }
   )), /* @__PURE__ */ React.createElement("div", { className: "fine" }, "Optional and saved on this device. Use Shins for symptoms and Records for scores. Check your easy segment again tomorrow.")));
 }
+function LoadReadout12({ a, innerRef }) {
+  if (!a) return null;
+  return /* @__PURE__ */ React.createElement("div", { className: "load12", "aria-live": "polite", "aria-atomic": "true", ref: innerRef, tabIndex: -1 }, /* @__PURE__ */ React.createElement("div", { className: "load-head12" }, /* @__PURE__ */ React.createElement("span", null, a.label), a.count > 0 && a.wt != null && /* @__PURE__ */ React.createElement("span", null, "Set ", a.count + 1, " of ", a.m.n)), /* @__PURE__ */ React.createElement("strong", null, a.text), a.wt != null && /* @__PURE__ */ React.createElement("div", { className: "fine" }, a.m.name), a.target && /* @__PURE__ */ React.createElement("div", { className: "target12" }, a.target), a.setup && /* @__PURE__ */ React.createElement("div", { className: "plates12" }, a.setup), /* @__PURE__ */ React.createElement("div", { className: "fine" }, a.reason), a.wt != null && a.count > 0 && a.m.paired && /* @__PURE__ */ React.createElement("div", { className: "plates12" }, "Finish the paired round and rest before repeating."), a.lastText && /* @__PURE__ */ React.createElement("div", { className: "prev12" }, "Last · ", a.lastText));
+}
+function SetForm12({ m, a, save, feedback, manual = false }) {
+  const [wt, setWt] = useState(""), [reps, setReps] = useState(""), [left, setLeft] = useState(""), [error, setError] = useState("");
+  const weightInput = useRef(null);
+  const submit = () => {
+    const num = +wt, count = +reps, effort = +left;
+    if (wt.trim() === "" || num < (m.unloaded ? 0 : 0.25) || !Number.isFinite(num) || num > (m.unit === "bar" ? 1200 : 200) || !Number.isInteger(num * 4))
+      return setError("Check the actual weight in pounds. Use quarter-pound steps or larger.");
+    if (!Number.isInteger(count) || count < 1 || count > (m.carry ? 200 : 40)) return setError(m.timed ? "Enter seconds completed." : m.carry ? "Enter metres completed per side." : "Enter the clean reps in this set.");
+    if (left.trim() === "" || !Number.isInteger(effort * 2) || effort < 0 || effort > 5) return setError("Enter a number from 0 to 5. Half steps are OK.");
+    if (!save(m, num, count, effort)) return setError("The day changed. Reopen Today before logging.");
+    setWt("");
+    setReps("");
+    setLeft("");
+    setError("");
+    weightInput.current?.focus();
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "setbox12", role: "group", "aria-label": m.name + " work set" }, !manual && /* @__PURE__ */ React.createElement("div", { className: "fine" }, "Logging ", /* @__PURE__ */ React.createElement("b", null, m.name), ". For a substitute, select the matching exercise in Records."), !manual && a?.count > 0 && /* @__PURE__ */ React.createElement("div", { className: "fine" }, a.count, " of ", m.n, " work sets logged. Keep the planned rest."), /* @__PURE__ */ React.createElement("div", { className: "quick10" }, /* @__PURE__ */ React.createElement("label", { className: "lab" }, units12[m.unit], /* @__PURE__ */ React.createElement("input", { ref: weightInput, className: "inp", "aria-label": "Weight in pounds · " + units12[m.unit], inputMode: "decimal", type: "number", min: m.unloaded ? 0 : 0.25, step: ".25", value: wt, onChange: (e) => setWt(e.target.value), placeholder: a?.wt != null ? String(a.wt) : "lb" })), /* @__PURE__ */ React.createElement("label", { className: "lab" }, m.timed ? m.k === "carry" ? "Seconds" : "s per side" : m.carry ? "m per side" : m.side ? "Reps / side" : "Reps", /* @__PURE__ */ React.createElement("input", { className: "inp", "aria-label": m.timed ? m.k === "carry" ? "Seconds" : "Seconds per side" : m.carry ? "Metres per side" : m.side ? "Repetitions per side" : "Repetitions", inputMode: "numeric", type: "number", min: "1", step: "1", value: reps, onChange: (e) => setReps(e.target.value), placeholder: a?.wt != null ? String(a.reps) : "—" })), /* @__PURE__ */ React.createElement("label", { className: "lab" }, m.carry ? "Ease 0–5" : "Reps left", /* @__PURE__ */ React.createElement("input", { className: "inp", inputMode: "decimal", type: "number", min: "0", max: "5", step: ".5", value: left, onChange: (e) => setLeft(e.target.value), placeholder: "0–5" })), a?.wt != null && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost sm", onClick: () => setWt(String(a.wt)) }, "Use ", a.text), error && /* @__PURE__ */ React.createElement("div", { role: "alert", className: "warn12" }, error), /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: submit }, "Save set")), /* @__PURE__ */ React.createElement("div", { className: "fine" }, m.carry ? "Log one round at a time. Rate your grip and posture. 0 means failing, 3 means steady and 5 means very easy." : "Log work sets only. Enter clean reps left, up to 5. For two sides, log once using the weaker side."), feedback);
+}
+function LiftTool12({ a, live, save, feedback }) {
+  const [open, setOpen] = useState(false), readout = useRef(null), wasLogging = useRef(false);
+  useEffect(() => {
+    if (wasLogging.current && a?.wt == null) readout.current?.focus();
+    wasLogging.current = open && a?.wt != null;
+  }, [open, a?.wt]);
+  if (!a) return null;
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(LoadReadout12, { a, innerRef: readout }), live && !a.done && a.wt != null && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "btn-ghost wide record-action", "aria-expanded": open, onClick: () => setOpen(!open) }, /* @__PURE__ */ React.createElement(Ink, { name: "log", size: 16 }), open ? "Close set log" : "Log set " + (a.count + 1) + " of " + a.m.n), open && /* @__PURE__ */ React.createElement(SetForm12, { key: a.m.k, m: a.m, a, save, feedback })), a.wt == null && feedback);
+}
+function Equipment12({ rack, apply }) {
+  const draft = (x) => ({ bar: String(x.bar), pairs: x.pairs.join(", "), fixed: x.fixed.join(", "), adjustable: x.adjustable.join(", ") });
+  const [inputs, setInputs] = useState(() => draft(rack.gear)), [msg, setMsg] = useState("");
+  const commit = () => {
+    const list = (s) => s.trim() ? s.trim().split(/[,\s]+/).map(Number) : [];
+    const gear = { bar: Number(inputs.bar), pairs: list(inputs.pairs), fixed: list(inputs.fixed), adjustable: list(inputs.adjustable) };
+    if (!validRack12(gear)) return setMsg("Use positive pounds up to 150 in quarter-pound steps and include at least one dumbbell weight.");
+    apply(gear);
+    setMsg("Equipment applied. Check the save status before leaving.");
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "coach-fields" }, /* @__PURE__ */ React.createElement("div", { className: "fine" }, "All weights in pounds. List each plate on one side of the bar, including duplicates. List each available dumbbell weight once per type. The default assumes 5 lb adjustable steps. Edit the list to match the dial."), [["bar", "Empty bar"], ["pairs", "Plates on one side"], ["fixed", "Fixed dumbbells"], ["adjustable", "Adjustable dumbbells · available settings"]].map(([k, label]) => /* @__PURE__ */ React.createElement("label", { key: k }, label, /* @__PURE__ */ React.createElement("input", { className: "inp", value: inputs[k], onChange: (e) => {
+    const v = e.target.value;
+    setInputs((s) => ({ ...s, [k]: v }));
+    setMsg("");
+  } }))), /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: commit }, "Apply equipment"), msg && /* @__PURE__ */ React.createElement("div", { role: "status", className: "fine" }, msg));
+}
+function WeekLoads12({ week, today, planOf, guide, selectDay }) {
+  const groups = DAYS.map((day, d) => {
+    const p = planOf(week, d), date = dateOf(week, d);
+    if (date < today || p.rest || p.assessment) return null;
+    const list = [...p.am, ...p.pm].map((item) => guide(item, week, d, p)).filter(Boolean);
+    return list.length ? { day, d, date, list } : null;
+  }).filter(Boolean);
+  if (!groups.length) return /* @__PURE__ */ React.createElement("div", { className: "fine" }, "No remaining eligible lifting session this week. Recovery and class work take priority. Use the week arrows to preview later sessions.");
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, groups.map(({ day, d, date, list }) => /* @__PURE__ */ React.createElement("div", { className: "weightday12", key: d }, /* @__PURE__ */ React.createElement("button", { className: "inline-link", onClick: () => selectDay(d) }, day, " · ", fmtDate(date), " ", /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "→")), list.map((a) => /* @__PURE__ */ React.createElement("div", { className: "weightrow12", key: a.m.k }, /* @__PURE__ */ React.createElement("div", null, a.m.name, /* @__PURE__ */ React.createElement("small", null, a.label, a.wt != null && " · " + (a.count ? "Set " + (a.count + 1) + " of " + a.m.n + " · " : a.m.n + " × ") + a.reps + (a.m.carry ? " " + a.unit : "") + (a.m.side ? " per side" : ""))), /* @__PURE__ */ React.createElement("strong", null, a.text), a.m.unit === "bar" && a.setup && /* @__PURE__ */ React.createElement("div", { className: "plates12" }, a.setup))))), /* @__PURE__ */ React.createElement("div", { className: "fine" }, "Open a date for plate setup and the reason for each weight. Future loads update from your log. First checks are light starting points to verify during warm-up. Use bodyweight for test reps, pull-ups and unweighted core work."));
+}
 function App() {
   const t0 = weekOfToday();
   const [week, setWeek] = useState(t0.week);
@@ -3927,10 +4229,10 @@ function App() {
   const [newTestLbl, setNewTestLbl] = useState("");
   const [lifts, setLifts] = useState([]);
   const [liftK, setLiftK] = useState("squat");
-  const [liftWt, setLiftWt] = useState("");
-  const [liftReps, setLiftReps] = useState("");
-  const [liftRpe, setLiftRpe] = useState("");
-  const [liftSaved, setLiftSaved] = useState(0);
+  const [liftLimit, setLiftLimit] = useState(12);
+  const [gear12, setGear12] = useState(null);
+  const rack = useMemo(() => rack12(gear12), [gear12]);
+  const [liftSaved, setLiftSaved] = useState(null);
   const [acad, setAcad] = useState({});
   const [acadForm, setAcadForm] = useState({ type: ACAD_TYPES[0], dur: "", run: "", rpe: "", dt: "", pu: "", jumps: "", shoes: "PT shoes" });
   const [acadAssume, setAcadAssume] = useState(ACAD_ASSUME_DEFAULT);
@@ -3952,17 +4254,8 @@ function App() {
   const [readyOpen, setReadyOpen] = useState(false);
   const [backupMsg, setBackupMsg] = useState("");
   const [folds, setFolds] = useState({});
-  const [logQuick, setLogQuick] = useState(null);
-  const [quick, setQuick] = useState({ wt: "", reps: "", left: "" });
-  const [quickSaved, setQuickSaved] = useState(null);
   const [undo10, setUndo10] = useState(null);
-  useEffect(() => {
-    if (logQuick) document.querySelector(".quick10")?.scrollIntoView({ block: "nearest" });
-  }, [logQuick]);
-  useEffect(() => {
-    setLogQuick(null);
-    setQuickSaved(null);
-  }, [week, dow, tab]);
+  useEffect(() => setLiftSaved(null), [week, dow, tab, liftK]);
   const F = { s: folds, set: setFolds };
   const toShins10 = () => {
     setShinOpen(true);
@@ -4025,6 +4318,7 @@ function App() {
         if (d.body) setBody((b2) => ({ ...b2, ...d.body }));
         if (d.tests) setTests(d.tests);
         if (d.lifts) setLifts(d.lifts);
+        if (validRack12(d.gear12)) setGear12(d.gear12);
         if (d.acad) setAcad(d.acad);
         if (d.acadAssume != null) setAcadAssume(d.acadAssume);
         if (d.subs) setSubs(d.subs);
@@ -4047,7 +4341,7 @@ function App() {
     }
     setLoaded(true);
   }, []);
-  const snap = () => ({ ...boot.data, v: 6, programStart: localISO(START), ...course ? { privateSchedule: course } : {}, done, pmPain, pmShape, amPain, screen, subs, rtr, flags, shinRelease, scores, weights, efforts, runLog, body, tests, lifts, acad, acadAssume, ptDays, ptTemplate, acadPT, ready, shortDays: preferences, coach11, status, runAct, built });
+  const snap = () => ({ ...boot.data, v: 6, programStart: localISO(START), ...course ? { privateSchedule: course } : {}, done, pmPain, pmShape, amPain, screen, subs, rtr, flags, shinRelease, scores, weights, efforts, runLog, body, tests, lifts, gear12, acad, acadAssume, ptDays, ptTemplate, acadPT, ready, shortDays: preferences, coach11, status, runAct, built });
   const snapRef = useRef(null);
   snapRef.current = snap;
   const dirtyRef = useRef(false);
@@ -4080,7 +4374,7 @@ function App() {
     clearTimeout(saveRef.current);
     saveRef.current = setTimeout(() => writeNowRef.current(), 600);
     return () => clearTimeout(saveRef.current);
-  }, [done, pmPain, pmShape, amPain, screen, subs, rtr, flags, shinRelease, scores, weights, efforts, runLog, body, tests, lifts, acad, acadAssume, ptDays, ptTemplate, acadPT, ready, preferences, coach11, status, runAct, built, loaded, loadErr]);
+  }, [done, pmPain, pmShape, amPain, screen, subs, rtr, flags, shinRelease, scores, weights, efforts, runLog, body, tests, lifts, gear12, acad, acadAssume, ptDays, ptTemplate, acadPT, ready, preferences, coach11, status, runAct, built, loaded, loadErr]);
   useEffect(() => {
     const flush = () => {
       if (document.visibilityState === "hidden") writeNowRef.current();
@@ -4124,7 +4418,7 @@ function App() {
   const e1 = useMemo(() => {
     const o = {};
     LIFTS.forEach((L) => {
-      const v = e1Track(lifts.filter((x) => x.k === L.k));
+      const v = e1Track(maxHistory12(lifts, L.k));
       if (v) o[L.k] = v;
     });
     return o;
@@ -4155,8 +4449,8 @@ function App() {
   const todayKey = isoOf(todayMid());
   const nowW = weekOfDate(todayMid());
   const H = useMemo(
-    () => ({ built, done, status, subs, runAct, runLog, acad, coach11, pmPain, pmShape, amPain, flags, shinRelease, scores }),
-    [built, done, status, subs, runAct, runLog, acad, coach11, pmPain, pmShape, amPain, flags, shinRelease, scores]
+    () => ({ built, done, status, subs, runAct, runLog, acad, coach11, lifts, pmPain, pmShape, amPain, flags, shinRelease, scores }),
+    [built, done, status, subs, runAct, runLog, acad, coach11, lifts, pmPain, pmShape, amPain, flags, shinRelease, scores]
   );
   const histKey = JSON.stringify([ownDoneOf(H, nowW), runHistory9(H, todayMid())]);
   const [ownDone, runHist] = useMemo(() => JSON.parse(histKey), [histKey]);
@@ -4524,33 +4818,6 @@ function App() {
     setBody((p) => ({ ...p, bw: String(bw), bwAt: isoOf(todayMid()) }));
     setLogBW("");
   };
-  const addLift = (specific = null) => {
-    const wtv = parseFloat(specific ? quick.wt : liftWt), r = parseInt(specific ? quick.reps : liftReps);
-    if (!(wtv > 0 && r > 0 && r <= 100)) {
-      window.alert("Enter the weight and the reps of your last set.");
-      return;
-    }
-    const left = parseFloat(specific ? quick.left : liftRpe);
-    if (!(left >= 0 && left <= 5)) {
-      window.alert("Add how many more reps you could have done on that set (0–5). Without it the app cannot tell a hard set from an easy one, and your loads would drift down.");
-      return;
-    }
-    const rpe = 10 - left;
-    if (r > 10 && !window.confirm("e1RM estimates are unreliable past 10 reps. Log anyway?")) return;
-    const reNow = reentryOf(missStreakBefore(status, todayMid()));
-    setLifts((p) => [...p, { ...nowStamp(), k: specific || liftK, wt: wtv, reps: r, rpe, ...reNow && reNow.lift && (reNow.lift.p || reNow.lift.t) ? { re: true } : {} }]);
-    if (specific) {
-      setQuick({ wt: "", reps: "", left: "" });
-      setQuickSaved(logQuick);
-      setTimeout(() => setQuickSaved(null), 2500);
-      return;
-    }
-    setLiftWt("");
-    setLiftReps("");
-    setLiftRpe("");
-    setLiftSaved(Date.now());
-    setTimeout(() => setLiftSaved(0), 3e3);
-  };
   const addAcad = () => {
     if (dateOf(week, dow) > todayMid()) return;
     const f = acadForm;
@@ -4669,6 +4936,7 @@ function App() {
     setRtr(null);
     setEfforts([]);
     setLifts([]);
+    setGear12(null);
     setAcad({});
     setShortDays({});
     setTests([...COURSE_TESTS]);
@@ -4755,18 +5023,56 @@ function App() {
   const headline = tab === "today" ? plan.rest ? plan.sun === "range" ? "Range day" : "Rest day" : plan.label || "Training" : tab === "plan" ? "Training plan" : tab === "fuel" ? "Fuel & recovery" : "Records";
   const info = plan.taper === 0 ? "Test day" : plan.taper != null ? "Taper · " + plan.taper + " days out" : plan.rest ? "Recovery" : acd && plan.cls === "pt" ? "Academy PT" : acd && plan.cls === "class" ? "Class day" : ph.name;
   const preview = dayDate > todayMid();
-  const canLogSet = week >= V10_FROM && isNow && nextUp && !plan.rest && !paused && !dayClosed && !(nextUp.item.id === "bench" && nextUp.item.coachName) && ["bench", "ohp", "squat", "dl", "calfSol"].includes(nextUp.item.id);
-  const tools = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "tools10" }, canLogSet && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost record-action", "aria-expanded": logQuick === draftId, onClick: () => {
-    if (logQuick !== draftId) {
-      setQuick({ wt: "", reps: "", left: "" });
-      setQuickSaved(null);
+  const lightLift12 = (w, d, p) => {
+    const key = B(w, d), r = ready[key], last = dayOf(dateOf(w, d - 1)), before = B(last.w, last.d);
+    const hard = (acad[before] || []).some((x) => +x.rpe >= 8 || +x.jumps > 0 || x.type === "Sprints / shuttles");
+    const gap = testGap9(dateOf(w, d), ctx);
+    return !!(p.short10 || p.reentry || p.dl || p.taper != null || rtr || readinessOf(r, w).k === "amber" || +r?.sleep > 0 && +r.sleep < 7 || hard || coach11[before]?.hard || gap.until != null && gap.until <= 7 || gap.since != null && gap.since <= 3);
+  };
+  const guide12 = (item, w = week, d = dow, p = plan) => {
+    const key = B(w, d), day = isoOf(dateOf(w, d)), m = prescription12(item);
+    if (!m || w < V10_FROM || day < todayKey) return null;
+    const held = p.rest || p.stop11 || p.impactHold || p.assessment || activeHold || p.cls === "pt" || painOn(H, key) || status[key] === "done" || isMiss(status[key]) || readinessOf(ready[key], w).k === "red" || CALIS_FLAGS.some((_, i) => flags[key + "-c" + i]) || w === week && d === dow && paused;
+    const checked = ["am", "pm"].some((side) => p[side].some((x, i) => x === item && done[key + "-" + side + "-" + i]));
+    return weightAdvice12(m, { lifts, rack, day, today: todayKey, status, light: lightLift12(w, d, p), hold: held, checked });
+  };
+  const feedback12 = (k) => liftSaved === k ? /* @__PURE__ */ React.createElement("div", { role: "status", className: "hint10" }, saveState === "saved" ? "Set saved on this device." : saveState === "error" ? "Not saved. Export a backup before closing." : saveState === "saving" ? "Saving set…" : "") : null;
+  const addSet12 = (movement, wt2, reps, left) => {
+    if (isoOf(todayMid()) !== todayKey) return false;
+    const w = tdy.week, d = tdy.dow, key = B(w, d), p = planOf(w, d);
+    const item = [...p.am, ...p.pm].find((x) => prescription12(x)?.k === movement.k);
+    const m = prescription12(item), a = m && guide12(item, w, d, p);
+    const light = lightLift12(w, d, p) || !!m && !a || !!a && a.wt == null && !a.done;
+    const extra = m && a ? { day12: key, n12: m.n, top12: m.hi } : { manual12: true };
+    const record = { ...nowStamp(), k: movement.k, wt: wt2, reps, rpe: 10 - left, unit12: movement.unit, light12: light, ...extra };
+    setLifts((old) => [...old, record]);
+    setLiftSaved(movement.k);
+    return true;
+  };
+  const view12 = (item, key) => {
+    if (!coaching || !isNow && !preview || paused || dayClosed) return null;
+    const a = guide12(item);
+    return { a, free: free12(item.id), live: isNow && !done[key], save: addSet12, feedback: a && feedback12(a.m.k) };
+  };
+  const logMove = move12(liftK);
+  const todayPlan12 = tab === "records" ? planOf(tdy.week, tdy.dow) : null;
+  const logItem12 = todayPlan12 && [...todayPlan12.am, ...todayPlan12.pm].find((item) => prescription12(item)?.k === liftK);
+  const logAdvice12 = logItem12 && guide12(logItem12, tdy.week, tdy.dow, todayPlan12);
+  const upcoming12 = (() => {
+    if (!todayPlan12 || logAdvice12 || logItem12 || activeHold || todayPlan12.impactHold || todayPlan12.stop11 || painOn(H, B(tdy.week, tdy.dow)) || isMiss(status[B(tdy.week, tdy.dow)]) || todayPlan12.assessment) return null;
+    for (let i = 1; i <= 14; i++) {
+      const date = dateOf(tdy.week, tdy.dow + i), { w, d } = dayOf(date);
+      if (w > TOTAL_WEEKS || !course && w >= ACADEMY_WK) break;
+      const p = planOf(w, d);
+      if (p.rest || p.assessment) continue;
+      const item = [...p.am, ...p.pm].find((x) => prescription12(x)?.k === liftK);
+      if (!item) continue;
+      const a = guide12(item, w, d, p);
+      if (a && a.wt != null) return { date, a };
     }
-    setLogQuick(logQuick === draftId ? null : draftId);
-  } }, /* @__PURE__ */ React.createElement(Ink, { name: "log", size: 17 }), "Log last set"), week >= V10_FROM && !(coaching && started) && (isNow || preview) && !dayClosed && !paused && (personal10(plan).length > 0 && !plan.short10 && (plan.minutes10 > 15 || plan.label.includes("instead of bike")) || shortDays[b]) && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost", "aria-pressed": !!shortDays[b], onClick: () => setShortDays((p) => ({ ...p, [b]: !shortDays[b] })) }, /* @__PURE__ */ React.createElement(Ink, { name: "short" }), shortDays[b] ? week === 12 && dow === 1 ? "Show Full" : "Restore plan" : "Short"), isPastOrToday && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost alert10", onClick: toShins10 }, /* @__PURE__ */ React.createElement(Ink, { name: "pain" }), "Shin pain")), canLogSet && logQuick === draftId && /* @__PURE__ */ React.createElement("div", { className: "quick10" }, [["wt", "Weight (lb)", "decimal"], ["reps", "Reps", "numeric"], ["left", "Reps left", "numeric"]].map(([field, label, mode]) => /* @__PURE__ */ React.createElement("label", { key: field, className: "lab" }, label, /* @__PURE__ */ React.createElement("input", { className: "inp", inputMode: mode, type: "number", placeholder: field === "left" ? "0–5" : "—", value: quick[field], onChange: (e) => {
-    const value = e.target.value;
-    setQuick((p) => ({ ...p, [field]: value }));
-    setQuickSaved(null);
-  } }))), /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => addLift(nextUp.item.id === "calfSol" ? "sol" : nextUp.item.id) }, quickSaved === draftId && saveState === "saved" ? "Saved" : "Save set"), /* @__PURE__ */ React.createElement("div", { className: "hint10", style: { gridColumn: "1/-1" } }, "Main lift only. Enter reps left from 0 to 5. Use Records to correct a log.")), undo10 && undo10.b === b && done[undo10.k] && plan[undo10.s]?.[undo10.i]?.id === undo10.id && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost undoUI", onClick: () => {
+    return null;
+  })();
+  const tools = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "tools10" }, week >= V10_FROM && !(coaching && started) && (isNow || preview) && !dayClosed && !paused && (personal10(plan).length > 0 && !plan.short10 && (plan.minutes10 > 15 || plan.label.includes("instead of bike")) || shortDays[b]) && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost", "aria-pressed": !!shortDays[b], onClick: () => setShortDays((p) => ({ ...p, [b]: !shortDays[b] })) }, /* @__PURE__ */ React.createElement(Ink, { name: "short" }), shortDays[b] ? week === 12 && dow === 1 ? "Show Full" : "Restore plan" : "Short"), isPastOrToday && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost alert10", onClick: toShins10 }, /* @__PURE__ */ React.createElement(Ink, { name: "pain" }), "Shin pain")), undo10 && undo10.b === b && done[undo10.k] && plan[undo10.s]?.[undo10.i]?.id === undo10.id && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost undoUI", onClick: () => {
     toggle(undo10.k);
     setUndo10(null);
   } }, "Undo · ", undo10.name));
@@ -4795,21 +5101,21 @@ function App() {
     return !dirtyRef.current;
   } })), tab === "today" && /* @__PURE__ */ React.createElement("div", { className: "pane", key: "today" }, loadErr && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, { color: "var(--warn)" }, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--warn)" } }, "Saved data could not be read."), " Nothing will be saved this session, so your stored data is not overwritten. Your data is still on this device.")), activeHold && /* @__PURE__ */ React.createElement("div", { role: "alert" }, /* @__PURE__ */ React.createElement(Note, { color: "var(--warn)" }, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--warn)" } }, "Shin hold since ", activeHold.at, "."), " ", "No running, jumps, loaded leg work or impact warm-up. Tell staff before PT or an assessment.", " ", activeHold.clinical || coaching ? "Seek sports-medicine assessment. A clinician must clear your return." : "Wait for pain-free walking and first steps. Get checked for persistent or recurring symptoms.", " ", "A scheduled test gives no clearance. Review Shins below.")), !activeHold && screenWall && /* @__PURE__ */ React.createElement(Gate, { info: { c: "var(--warn)", h: "NO BASELINE CHECK ON RECORD", m: "Report symptoms to staff. A screening exercise cannot rule out a bone stress injury." } }), !activeHold && !screenWall && (blockedForImpact || acadDayBlocked) && /* @__PURE__ */ React.createElement(Note, { color: "var(--warn)" }, "Stop impact and report symptoms before continuing. Speak with academy staff before PT. A treadmill still counts as running."), !!calisHit && /* @__PURE__ */ React.createElement("div", { role: "alert", className: "note warn" }, /* @__PURE__ */ React.createElement("strong", null, "Stop push-ups and sit-ups."), " Review the warning signs before continuing. ", /* @__PURE__ */ React.createElement("button", { className: "inline-link", onClick: () => document.getElementById("calis-warnings")?.scrollIntoView() }, "Show warning signs")), plan.impactHold && !activeHold && !blockedForImpact && !acadDayBlocked && /* @__PURE__ */ React.createElement("div", { role: "alert", className: "note warn" }, /* @__PURE__ */ React.createElement("strong", null, "Impact on hold."), " Review the adjusted session below."), migNote && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, { color: "var(--ok)" }, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--ok)" } }, "Your ", migNote, " data was carried over."), " Pain history, flags, scores, bodyweights, the run log and the screen are all here, re-dated onto the new calendar. The old copy is kept untouched on this device.")), plan.adjust && plan.adjust.length > 0 && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, { color: "var(--tx)" }, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--tx)" } }, "Today is adjusted."), plan.adjust.map((a, i) => /* @__PURE__ */ React.createElement("span", { key: i, style: { display: "block", marginTop: 6 } }, "• ", a)))), plan.msg && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, { color: "var(--tx)" }, /* @__PURE__ */ React.createElement("span", { style: { color: "var(--tx)" } }, plan.msg))), hard3 && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, { color: "var(--caution)" }, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--caution)" } }, "Three weeks running with every PT at 8/10 or harder."), " Cut lifting now, using the bad-week order on the Plan tab.")), t0.pre && week === 1 && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, null, /* @__PURE__ */ React.createElement("strong", { className: "k" }, "This is a preview of the first session."), " Start on the scheduled Monday. Record only the work completed.")), plan.taper != null && !plan.coach && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, null, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--test)" } }, "Taper active — the written day is suspended."), " Nothing you add now produces adaptation; it produces fatigue. ", /* @__PURE__ */ React.createElement("strong", { style: { color: "var(--tx)" } }, "The taper is not the last chance to get fitter. It is the only chance to arrive un-tired."), isAcademy(week) ? /* @__PURE__ */ React.createElement(React.Fragment, null, " Inside the academy the taper only cuts ", /* @__PURE__ */ React.createElement("em", null, "your"), " work — the academy's PT still happens and still counts.") : /* @__PURE__ */ React.createElement(React.Fragment, null, " Volume comes down; ", /* @__PURE__ */ React.createElement("strong", { style: { color: "var(--tx)" } }, "frequency and intensity do not.")), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("strong", { style: { color: "var(--tx)" } }, "Nothing new."), " No movement, shoe, supplement or caffeine protocol you have not already used. ", /* @__PURE__ */ React.createElement("strong", { style: { color: "var(--tx)" } }, "Maintenance calories"), " until the test is done.")), isNew(week) && week < V10_FROM && !plan.rest && dow === 0 && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, { color: "var(--ok)" }, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--ok)" } }, "Steps: build to 8,000+ a day, rest days included — 1,000–2,000 more a week than last week, not in one jump."), " From about 4,000 that is roughly 5k, 6k, 7k, then 8k. The academy's long days on your feet in boots will be new load at the academy. Bone needs that built gradually too — the boot walks build the boot part; the step floor builds the time on feet.")), !paused && !dayClosed && plan.mock && [...plan.am, ...plan.pm].some((x) => x.id === "t300") && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Note, { color: "var(--test)" }, /* @__PURE__ */ React.createElement("strong", { className: "k", style: { color: "var(--test)" } }, "Mock PFT — full test order, full effort."), " Sit-ups → 300 m → push-ups → 1.5 mile, ≥5 min between, inside two hours. Log every number and the 15-second splits on the Records tab. It is the last full read before the final on ", fmtDate(gradT), ", and every dose after it rescales from these numbers. If your shins have flagged anything in the last week, the two runs come out and the sit-ups and push-ups stay.")), coaching && (isNow || preview) && /* @__PURE__ */ React.createElement(CoachDay11, { key: "adjust" + b, w: week, d: dow, ctx, plan, update: mark, locked: started, paused }), plan.assessment && plan.coach && !paused && /* @__PURE__ */ React.createElement("div", { className: "coach-call" }, /* @__PURE__ */ React.createElement("strong", null, "Follow the caller."), " Touch both ends on sit-ups. Let the pack go on lap one. Check the test card under Plan and record the staff result in Records."), plan.coach && preview && (plan.cls === "pt" || plan.assessment) && /* @__PURE__ */ React.createElement(Fold, { id: "extra" + b, f: F, title: "ADDITIONAL RUNNING", sum: "Reserve a known increase before class" }, /* @__PURE__ */ React.createElement("label", { className: "lab" }, "Minutes beyond the current academy estimate", /* @__PURE__ */ React.createElement("input", { className: "inp", inputMode: "decimal", type: "number", min: "0", max: "1440", value: coach11[b]?.extra ?? "", onChange: (e) => mark("extra", e.target.value) })), /* @__PURE__ */ React.createElement("div", { className: "fine" }, "Only add known extra running. Actual minutes replace the estimate when logged.")), !!plan.why10?.length && !(week === 12 && dow === 1 && plan.manual10 && plan.label === "Easy spin") && /* @__PURE__ */ React.createElement("div", { className: "why" }, /* @__PURE__ */ React.createElement("strong", null, "Why today changed"), plan.why10.join(" ")), dayClosed && /* @__PURE__ */ React.createElement("div", { className: "status-day" }, /* @__PURE__ */ React.createElement("strong", null, "Marked ", status[b]), week >= NEW_FROM && !plan.rest && /* @__PURE__ */ React.createElement("button", { className: "inline-link", onClick: () => document.getElementById("day-status")?.scrollIntoView() }, "Review status")), plan.rest ? /* @__PURE__ */ React.createElement(React.Fragment, null, tools, /* @__PURE__ */ React.createElement("div", { className: "rest" }, /* @__PURE__ */ React.createElement("div", { className: "rest-h" }, plan.sun === "range" ? "RANGE DAY" : plan.sun ? plan.sun.toUpperCase() : "REST DAY"), /* @__PURE__ */ React.createElement("div", { className: "rest-b" }, plan.sun ? "Hours on your feet in boots count as load. No training of your own today." : "Full recovery.", " Sleep is the highest-value thing you can track — short sleep carries roughly 34% higher injury odds, and no wearable metric detects bone stress.", /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("br", null), isV7(week) ? "Walk if you feel like it. Nothing else is asked of you today." : "Walk if you feel like it. Still do the daily prehab battery — about 15–20 minutes, and the strongest MTSS prevention evidence there is.")), plan.am.length > 0 && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Block, { rows: true, count: `${tStat.am.done}/${tStat.am.total}`, label: plan.taper != null ? "Last Touch Before The Test" : isV7(week) ? "Weekly Shin Check · One Minute" : "Weekly Objective Screen", color: "var(--ok)", badge: plan.taper != null ? `T−${plan.taper}` : "SUNDAY" }, plan.am.map((item, i) => {
     const k = `${b}-am-${i}`;
-    return /* @__PURE__ */ React.createElement(ExItem, { readOnly: preview || !done[k] && (isNow && (paused || dayClosed) || status[b] === "sick" || status[b] === "skipped"), key: k, item, checked: !!done[k], onToggle: () => toggle(k), isOpen: !!openItems[k], onOpen: () => flip(k), isNext: !!nextUp && !paused && !dayClosed && isNow && nextUp.k === k });
+    return /* @__PURE__ */ React.createElement(ExItem, { loadView: view12(item, k), readOnly: preview || !done[k] && (isNow && (paused || dayClosed) || status[b] === "sick" || status[b] === "skipped"), key: k, item, checked: !!done[k], onToggle: () => toggle(k), isOpen: !!openItems[k], onOpen: () => flip(k), isNext: !!nextUp && !paused && !dayClosed && isNow && nextUp.k === k });
   })), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 10 } }, /* @__PURE__ */ React.createElement(Note, { color: "var(--ok)" }, isV7(week) ? /* @__PURE__ */ React.createElement(React.Fragment, null, "You no longer rate your shins every day, so this one-minute check is the weekly safety net: it catches tenderness that builds quietly. Anything you find goes in the ", /* @__PURE__ */ React.createElement("strong", { style: { color: "var(--tx)" } }, "Shins"), " card below.") : /* @__PURE__ */ React.createElement(React.Fragment, null, "The daily gates are things you ", /* @__PURE__ */ React.createElement("em", null, "feel"), ". These two are things you ", /* @__PURE__ */ React.createElement("strong", { style: { color: "var(--tx)" } }, "measure"), " — and they catch the drift a pain score misses. Tenderness lengthening while your daily ratings sit at zero is exactly the pattern worth finding early."))))) : /* @__PURE__ */ React.createElement(React.Fragment, null, nextUp && !plan.recorded11 && !dayClosed && !paused ? (() => {
     const ex = strengthHow10(nextUp.item), d = doseParts(nextUp.item.sr || ex.sr), kd = kindOf(nextUp.item.id), hk = "how:" + nextUp.k, op = !!openItems[hk];
-    return /* @__PURE__ */ React.createElement("section", { className: "next", "aria-label": preview ? "Session preview" : isNow ? "Next exercise" : "Review exercise" }, /* @__PURE__ */ React.createElement(ProgressDial, { count: doneCount, total: totalItems }), /* @__PURE__ */ React.createElement("div", { className: "next-k" }, /* @__PURE__ */ React.createElement("span", null, preview ? "Preview" : !isNow ? "Unmarked" : "Up next"), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("span", { className: "kind k-" + (kd || "none") }, kindWord(nextUp.item.id))), /* @__PURE__ */ React.createElement("h2", { className: "next-n", "aria-live": "polite" }, ex.n), /* @__PURE__ */ React.createElement("div", { className: "next-d" + (d.big ? "" : " long") }, d.main), d.rest && /* @__PURE__ */ React.createElement("div", { className: "next-x" }, d.rest), op && /* @__PURE__ */ React.createElement("div", { className: "next-c" }, ex.c), /* @__PURE__ */ React.createElement("div", { className: "next-b" + (preview ? " preview" : "") }, !preview && /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => {
+    const v = view12(nextUp.item, nextUp.k), stop = v?.a && !v.a.done && v.a.wt == null;
+    return /* @__PURE__ */ React.createElement("section", { className: "next", "aria-label": preview ? "Session preview" : isNow ? "Next exercise" : "Review exercise" }, /* @__PURE__ */ React.createElement(ProgressDial, { count: doneCount, total: totalItems }), /* @__PURE__ */ React.createElement("div", { className: "next-k" }, /* @__PURE__ */ React.createElement("span", null, preview ? "Preview" : !isNow ? "Unmarked" : "Up next"), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("span", { className: "kind k-" + (kd || "none") }, kindWord(nextUp.item.id))), /* @__PURE__ */ React.createElement("h2", { className: "next-n", "aria-live": "polite" }, ex.n), !stop && /* @__PURE__ */ React.createElement("div", { className: "next-d" + (d.big ? "" : " long") }, d.main), !stop && d.rest && /* @__PURE__ */ React.createElement("div", { className: "next-x" }, d.rest), v?.a ? /* @__PURE__ */ React.createElement(LiftTool12, { key: draftId, ...v }) : v?.free ? /* @__PURE__ */ React.createElement("div", { className: "ex-load12" }, "Bodyweight · no added weight") : null, stop && /* @__PURE__ */ React.createElement("div", { className: "fine" }, "Leave skipped work unchecked. Use the list below for remaining exercises."), op && /* @__PURE__ */ React.createElement("div", { className: "next-c" }, ex.c), /* @__PURE__ */ React.createElement("div", { className: "next-b" + (preview ? " preview" : "") }, !preview && !stop && /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => {
       const [, , s, i] = nextUp.k.split("-");
       setUndo10({ k: nextUp.k, b, s, i, name: ex.n, id: nextUp.item.id });
       toggle(nextUp.k);
-      setLogQuick(null);
     } }, /* @__PURE__ */ React.createElement(Check, null), " DONE"), /* @__PURE__ */ React.createElement("button", { className: "btn-ghost", onClick: () => flip(hk), "aria-expanded": op }, op ? "Hide" : "How to")));
   })() : totalItems > 0 && doneCount === totalItems && !paused && !dayClosed && /* @__PURE__ */ React.createElement("div", { className: "alldone" }, /* @__PURE__ */ React.createElement(Check, null), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "All ", totalItems, " done."), " Untick anything below to change it.")), tools, preview && /* @__PURE__ */ React.createElement("div", { className: "hint10" }, "Preview · Short and swap choices save to this day. Log completed work on its date."), isV9(week) && !plan.am.length && !plan.pm.length && /* @__PURE__ */ React.createElement(Block, { label: plan.label, color: "var(--tx)" }, /* @__PURE__ */ React.createElement("div", { className: "pad body" }, plan.offMsg || "Nothing today. This is part of the plan.")), (!isV9(week) || plan.am.length > 0) && /* @__PURE__ */ React.createElement(Block, { rows: true, count: tStat.am.total ? `${tStat.am.done}/${tStat.am.total}` : null, label: isV9(week) ? amName === "ACADEMY PT" ? amName : plan.pm.length ? "First block" : "Full session" : `${isV7(week) ? "FIRST" : "AM"} · ${plan.label}`, badge: plan.dl ? isV7(week) ? "LIGHT RUN WEEK" : "DELOAD" : plan.strain === "high" ? "HIGH STRAIN" : null }, plan.am.length > 0 ? plan.am.map((item, i) => {
     const k = `${b}-am-${i}`;
-    return /* @__PURE__ */ React.createElement(ExItem, { readOnly: preview || !done[k] && (isNow && (paused || dayClosed) || status[b] === "sick" || status[b] === "skipped"), key: k, item, checked: !!done[k], onToggle: () => toggle(k), isOpen: !!openItems[k], onOpen: () => flip(k), isNext: !!nextUp && !paused && !dayClosed && isNow && nextUp.k === k });
+    return /* @__PURE__ */ React.createElement(ExItem, { loadView: view12(item, k), readOnly: preview || !done[k] && (isNow && (paused || dayClosed) || status[b] === "sick" || status[b] === "skipped"), key: k, item, checked: !!done[k], onToggle: () => toggle(k), isOpen: !!openItems[k], onOpen: () => flip(k), isNext: !!nextUp && !paused && !dayClosed && isNow && nextUp.k === k });
   }) : /* @__PURE__ */ React.createElement("div", { className: "pad body" }, "Nothing in this block today.")), /* @__PURE__ */ React.createElement("div", null, isV9(week) && !plan.pm.length ? plan.am.length > 0 && plan.offMsg ? /* @__PURE__ */ React.createElement(Block, { label: plan.cls === "off" ? "AFTER THAT" : "EVENING", color: "var(--tx)" }, /* @__PURE__ */ React.createElement("div", { className: "pad body" }, plan.offMsg)) : null : plan.pmOff ? /* @__PURE__ */ React.createElement(Block, { label: isV7(week) ? "THEN · Nothing Else" : "PM · Single-Session Day", color: "var(--tx)" }, /* @__PURE__ */ React.createElement("div", { className: "pad body" }, isV7(week) ? "That is the whole day. No lifting today." : "No second session today. This is deliberate — single-session days are what keep a two-a-day structure from becoming the same moderate day repeated seven times.")) : /* @__PURE__ */ React.createElement(Block, { rows: true, count: tStat.pm.total ? `${tStat.pm.done}/${tStat.pm.total}` : null, label: isV9(week) ? pmName === "THEN" ? "Then · Lifting + core" : pmName === "EVENING" ? "Evening session" : pmName === "BEFORE NOON" ? "Before noon" : "Full session" : isV7(week) ? "THEN · Lifting" : "PM · Second Session", color: "var(--tx)", badge: isV9(week) ? anyTime ? "NO CLASS · ANY TIME" : pmName === "THEN" ? "SAME SESSION, OR 6+ H LATER" : null : isV7(week) ? "SAME SESSION, OR 6+ H LATER" : "≥4–5 H AFTER AM" }, plan.pm.map((item, i) => {
     const k = `${b}-pm-${i}`;
-    return /* @__PURE__ */ React.createElement(ExItem, { readOnly: preview || !done[k] && (isNow && (paused || dayClosed) || status[b] === "sick" || status[b] === "skipped"), key: k, item, checked: !!done[k], onToggle: () => toggle(k), isOpen: !!openItems[k], onOpen: () => flip(k), isNext: !!nextUp && !paused && !dayClosed && isNow && nextUp.k === k });
+    return /* @__PURE__ */ React.createElement(ExItem, { loadView: view12(item, k), readOnly: preview || !done[k] && (isNow && (paused || dayClosed) || status[b] === "sick" || status[b] === "skipped"), key: k, item, checked: !!done[k], onToggle: () => toggle(k), isOpen: !!openItems[k], onOpen: () => flip(k), isNext: !!nextUp && !paused && !dayClosed && isNow && nextUp.k === k });
   }))), (() => {
     if (activeHold || dayClosed || coaching && started || !isNow && !preview) return null;
     const rd = buildDay(week, dow, dtf(week, dow), { ...ctx, sub: null, trend: trendFor(H, week, dow, tdy) });
@@ -4946,7 +5252,17 @@ function App() {
   })(), isPastOrToday && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { id: "calis-warnings" }, /* @__PURE__ */ React.createElement(Block, { label: "Other Warning Signs · Push-Ups & Sit-Ups", color: calisHit ? "var(--warn)" : null, badge: calisHit ? `${calisHit} HIT` : null }, /* @__PURE__ */ React.createElement("div", { className: "pad" }, !(warnOpen || calisHit > 0) ? /* @__PURE__ */ React.createElement("button", { className: "btn-ghost wide", onClick: () => setWarnOpen(true) }, "Show the five stop signs") : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fine", style: { marginBottom: 10 } }, "Any single item stops push-ups and sit-ups on its own."), CALIS_FLAGS.map((f, i) => {
     const k = `${b}-c${i}`, on = !!flags[k];
     return /* @__PURE__ */ React.createElement("button", { key: i, className: "flag", "aria-pressed": !!on, onClick: () => setFlags((p) => ({ ...p, [k]: !p[k] })) }, /* @__PURE__ */ React.createElement("span", { className: "flag-b" + (on ? " on" : "") }, on && /* @__PURE__ */ React.createElement(CheckSm, null)), /* @__PURE__ */ React.createElement("span", { className: "flag-t" + (on ? " on" : "") }, f));
-  }), calisHit > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement(Gate, { info: { c: "var(--warn)", h: "STOP — SEEN IN PERSON", m: "Item 1 is an emergency department visit today, not a phone call: ask for a creatine kinase level. In the academy, tell the staff the same day — high-rep PT is exactly the setting rhabdomyolysis happens in. The rest need an in-person assessment before another rep of either movement." } })), /* @__PURE__ */ React.createElement("div", { className: "fine", style: { marginTop: 12 } }, "Also worth knowing: elbow stiffness lasting more than 15 minutes in the morning is the earliest sign of tendon trouble. If it shows up, or an elbow or shoulder reaches 3/10, ", isV9(week) ? "drop triceps extensions first, then Friday's push-up sets, then incline press. Keep bench and rows." : "drop Wednesday's push-up volume sets first. Keep Friday's max and the rows."), calisHit === 0 && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost wide", style: { marginTop: 10 }, onClick: () => setWarnOpen(false) }, "Close"))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Block, { label: "Sleep & Recovery · Optional", color: "var(--tx-3)", badge: rdy.k !== "unrated" ? rdy.k.toUpperCase() : null }, /* @__PURE__ */ React.createElement("div", { className: "pad" }, !(readyOpen || rdy.k !== "unrated") ? /* @__PURE__ */ React.createElement("button", { className: "btn-ghost wide", onClick: () => setReadyOpen(true) }, "Log sleep, resting heart rate or soreness") : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "lab", htmlFor: "blp-field-7" }, "Sleep (h)"), /* @__PURE__ */ React.createElement("input", { id: "blp-field-7", className: "inp", type: "number", inputMode: "decimal", value: (ready[b] || {}).sleep || "", onChange: (e) => setReady((p) => ({ ...p, [b]: { ...p[b] || {}, sleep: e.target.value, base: rhrBase } })), placeholder: "h" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "lab", htmlFor: "blp-field-8" }, "Resting HR"), /* @__PURE__ */ React.createElement("input", { id: "blp-field-8", className: "inp", type: "number", inputMode: "numeric", value: (ready[b] || {}).rhr || "", onChange: (e) => setReady((p) => ({ ...p, [b]: { ...p[b] || {}, rhr: e.target.value, base: rhrBase } })), placeholder: "bpm" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "lab", htmlFor: "blp-field-9" }, "Soreness 0–10"), /* @__PURE__ */ React.createElement("input", { id: "blp-field-9", className: "inp", type: "number", inputMode: "numeric", value: (ready[b] || {}).sore ?? "", onChange: (e) => setReady((p) => ({ ...p, [b]: { ...p[b] || {}, sore: e.target.value, base: rhrBase } })), placeholder: "—" }))), rdy.k !== "unrated" && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement(Gate, { info: rdy })), /* @__PURE__ */ React.createElement("div", { className: "fine", style: { marginTop: 12 } }, "Optional only. One night under seven hours means Short without extra impact. Two in a row means rest. If drowsy, avoid driving and tell staff.")))))), streak > 0 && isNow && /* @__PURE__ */ React.createElement("div", { className: "week-summary" }, streak, "-day streak · ", ph.name)), tab === "plan" && /* @__PURE__ */ React.createElement("div", { className: "pane", key: "plan" }, nextTest && /* @__PURE__ */ React.createElement("section", { className: "assessment10" }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow" }, /* @__PURE__ */ React.createElement(Ink, { name: "test", size: 16 }), "Next assessment", /* @__PURE__ */ React.createElement("span", null, daysToTest === 0 ? "Today" : daysToTest === 1 ? "Tomorrow" : daysToTest + " days")), /* @__PURE__ */ React.createElement("h2", null, nextTest.label, " · ", fmtDate(nextTest.d)), /* @__PURE__ */ React.createElement("div", { className: "events" }, ["Sit-ups", "300 m", "Push-ups", "1.5 mile"].map((label, i) => /* @__PURE__ */ React.createElement("div", { key: label }, /* @__PURE__ */ React.createElement("small", null, label), /* @__PURE__ */ React.createElement("b", null, ["35", "62.1 s", "26", "13:16"][i])))), /* @__PURE__ */ React.createElement("p", { className: "fine" }, "State example for men 18–29. The college pre-test lists 13:08. Confirm the in-class cutoff and age band with staff. A date never clears symptoms."), activeHold && /* @__PURE__ */ React.createElement("p", { className: "note warn", role: "alert" }, "Shin hold active. Tell staff before participating.")), /* @__PURE__ */ React.createElement("h2", { className: "grp" }, "This week"), /* @__PURE__ */ React.createElement(Fold, { id: "f6", f: F, def: true, sum: (() => {
+  }), calisHit > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement(Gate, { info: { c: "var(--warn)", h: "STOP — SEEN IN PERSON", m: "Item 1 is an emergency department visit today, not a phone call: ask for a creatine kinase level. In the academy, tell the staff the same day — high-rep PT is exactly the setting rhabdomyolysis happens in. The rest need an in-person assessment before another rep of either movement." } })), /* @__PURE__ */ React.createElement("div", { className: "fine", style: { marginTop: 12 } }, "Also worth knowing: elbow stiffness lasting more than 15 minutes in the morning is the earliest sign of tendon trouble. If it shows up, or an elbow or shoulder reaches 3/10, ", isV9(week) ? "drop triceps extensions first, then Friday's push-up sets, then incline press. Keep bench and rows." : "drop Wednesday's push-up volume sets first. Keep Friday's max and the rows."), calisHit === 0 && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost wide", style: { marginTop: 10 }, onClick: () => setWarnOpen(false) }, "Close"))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Block, { label: "Sleep & Recovery · Optional", color: "var(--tx-3)", badge: rdy.k !== "unrated" ? rdy.k.toUpperCase() : null }, /* @__PURE__ */ React.createElement("div", { className: "pad" }, !(readyOpen || rdy.k !== "unrated") ? /* @__PURE__ */ React.createElement("button", { className: "btn-ghost wide", onClick: () => setReadyOpen(true) }, "Log sleep, resting heart rate or soreness") : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "lab", htmlFor: "blp-field-7" }, "Sleep (h)"), /* @__PURE__ */ React.createElement("input", { id: "blp-field-7", className: "inp", type: "number", inputMode: "decimal", value: (ready[b] || {}).sleep || "", onChange: (e) => setReady((p) => ({ ...p, [b]: { ...p[b] || {}, sleep: e.target.value, base: rhrBase } })), placeholder: "h" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "lab", htmlFor: "blp-field-8" }, "Resting HR"), /* @__PURE__ */ React.createElement("input", { id: "blp-field-8", className: "inp", type: "number", inputMode: "numeric", value: (ready[b] || {}).rhr || "", onChange: (e) => setReady((p) => ({ ...p, [b]: { ...p[b] || {}, rhr: e.target.value, base: rhrBase } })), placeholder: "bpm" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "lab", htmlFor: "blp-field-9" }, "Soreness 0–10"), /* @__PURE__ */ React.createElement("input", { id: "blp-field-9", className: "inp", type: "number", inputMode: "numeric", value: (ready[b] || {}).sore ?? "", onChange: (e) => setReady((p) => ({ ...p, [b]: { ...p[b] || {}, sore: e.target.value, base: rhrBase } })), placeholder: "—" }))), rdy.k !== "unrated" && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement(Gate, { info: rdy })), /* @__PURE__ */ React.createElement("div", { className: "fine", style: { marginTop: 12 } }, "Optional only. One night under seven hours means Short without extra impact. Two in a row means rest. If drowsy, avoid driving and tell staff.")))))), streak > 0 && isNow && /* @__PURE__ */ React.createElement("div", { className: "week-summary" }, streak, "-day streak · ", ph.name)), tab === "plan" && /* @__PURE__ */ React.createElement("div", { className: "pane", key: "plan" }, nextTest && /* @__PURE__ */ React.createElement("section", { className: "assessment10" }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow" }, /* @__PURE__ */ React.createElement(Ink, { name: "test", size: 16 }), "Next assessment", /* @__PURE__ */ React.createElement("span", null, daysToTest === 0 ? "Today" : daysToTest === 1 ? "Tomorrow" : daysToTest + " days")), /* @__PURE__ */ React.createElement("h2", null, nextTest.label, " · ", fmtDate(nextTest.d)), /* @__PURE__ */ React.createElement("div", { className: "events" }, ["Sit-ups", "300 m", "Push-ups", "1.5 mile"].map((label, i) => /* @__PURE__ */ React.createElement("div", { key: label }, /* @__PURE__ */ React.createElement("small", null, label), /* @__PURE__ */ React.createElement("b", null, ["35", "62.1 s", "26", "13:16"][i])))), /* @__PURE__ */ React.createElement("p", { className: "fine" }, "State example for men 18–29. The college pre-test lists 13:08. Confirm the in-class cutoff and age band with staff. A date never clears symptoms."), activeHold && /* @__PURE__ */ React.createElement("p", { className: "note warn", role: "alert" }, "Shin hold active. Tell staff before participating.")), week >= V10_FROM && /* @__PURE__ */ React.createElement(Fold, { id: "weekweights12", f: F, def: true, title: "WORKING WEIGHTS", sum: "This week · weights and plate setup" }, /* @__PURE__ */ React.createElement(WeekLoads12, { week, today: todayMid(), planOf, guide: guide12, selectDay: (d) => {
+    pick(week, d);
+    setTab("today");
+  } })), /* @__PURE__ */ React.createElement(Fold, { id: "whyweights12", f: F, title: "HOW WEIGHTS ADJUST", sum: "Use your working sets and reps left" }, coachRows11(
+    ["Start with a warm-up.", "Each exercise uses only matching records. First checks are deliberately light. Vary the warm-up to find a load that leaves the listed good reps. No extra maximum tests."],
+    ["Record every work set.", "Use actual pounds and clean reps. Leave about three reps at the start. If the set is too hard, reduce the next weight. A limit set ends that exercise. Stop for pain or altered form."],
+    ["Progress in small steps.", "Add a clean rep within the range. When every prescribed set reaches the top at the same load on two separate full days, take the smallest available increase up to 10%. Hold if the jump is larger."],
+    ["Recovery wins.", "Short days, hard PT and nearby assessments can hold or reduce the load. Older logs are discounted after four weeks and rechecked after four months. A standalone record is useful even on a skipped day, but never earns a load increase. Future weights assume no new logs."],
+    ["Set up your equipment.", "Barbell totals include the bar. Dumbbells show per hand, per knee or a single weight. Change available weights in Records. Use the matching entry if you substitute."],
+    ["Evidence and judgment.", "ACSM’s 2026 review supports progressive resistance without requiring failure. Reps left are approximate. The two-session rule, discounts and starting checks are coaching choices for this program."]
+  ), /* @__PURE__ */ React.createElement("div", { className: "links12" }, /* @__PURE__ */ React.createElement("a", { href: "https://pubmed.ncbi.nlm.nih.gov/41843416/", target: "_blank", rel: "noopener noreferrer" }, "ACSM review"), /* @__PURE__ */ React.createElement("a", { href: "https://pubmed.ncbi.nlm.nih.gov/38563729/", target: "_blank", rel: "noopener noreferrer" }, "Reps in reserve review"), /* @__PURE__ */ React.createElement("a", { href: "https://pubmed.ncbi.nlm.nih.gov/36199287/", target: "_blank", rel: "noopener noreferrer" }, "Reps and load progression"))), /* @__PURE__ */ React.createElement("h2", { className: "grp" }, "This week"), /* @__PURE__ */ React.createElement(Fold, { id: "f6", f: F, def: true, sum: (() => {
     const w = weekSummary(week, { ...ctx, planOf });
     return `${w.total} min planned · ${w.bike} min bike + rower`;
   })(), title: /* @__PURE__ */ React.createElement(React.Fragment, null, "THIS WEEK'S RUNNING BUDGET") }, (() => {
@@ -5020,16 +5336,20 @@ function App() {
     const delta = (n, unit) => n === 0 ? "at line" : Math.abs(Math.round(n * 10) / 10) + " " + unit + (n > 0 ? " inside" : " short");
     const time = parseMMSS(x.run15);
     return /* @__PURE__ */ React.createElement(Fold, { id: "margin11", f: F, title: "LAST COMPLETE SCORECARD", sum: fmtDate(parseISO(x.iso)) + " · one recorded set" }, /* @__PURE__ */ React.createElement("p", { className: "fine" }, "Compared with the provisional state row for men 18–29. Only staff can confirm a pass. A capped count is a lower bound."), coachRows11(["Sit-ups", delta(x.situps - 35, "reps") + (x.capped?.situps ? " · capped" : "")], ["300 m", delta(62.1 - x.t300, "s")], ["Push-ups", delta(x.pushups - 26, "reps") + (x.capped?.pushups ? " · capped" : "")], ["1.5 miles", delta(796 - time, "s") + " at 13:16. " + delta(788 - time, "s") + " against the 13:08 pre-test."]));
-  })(), /* @__PURE__ */ React.createElement("h2", { className: "grp" }, "Log · ", fmtDate(todayMid())), /* @__PURE__ */ React.createElement(Fold, { id: "f22", f: F, def: true, sum: lifts.length ? ((x) => `${(LIFTS.find((L) => L.k === x.k) || { n: x.k }).n.split(" (")[0]} ${x.wt} lb × ${x.reps}`)(lifts[lifts.length - 1]) : "Nothing logged", title: /* @__PURE__ */ React.createElement(React.Fragment, null, "LIFT LOG · e1RM") }, /* @__PURE__ */ React.createElement("div", { className: "fine", style: { marginBottom: 12 } }, "Log the last main set and how many good reps remained. Estimates are references only. Increase the smallest step after two full sessions at the top of the range. Keep alternative lifts separate."), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6, marginBottom: 10 } }, LIFTS.map((L) => {
-    const on = liftK === L.k;
-    return /* @__PURE__ */ React.createElement("button", { key: L.k, onClick: () => setLiftK(L.k), "aria-pressed": !!on, className: "opt" + (on ? " on" : "") }, L.n);
-  })), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 } }, /* @__PURE__ */ React.createElement("input", { className: "inp", style: { flex: 1 }, "aria-label": "Weight in pounds", value: liftWt, onChange: (e) => setLiftWt(e.target.value), type: "number", inputMode: "decimal", placeholder: "lb" }), /* @__PURE__ */ React.createElement("input", { className: "inp", style: { flex: 1 }, "aria-label": "Repetitions", value: liftReps, onChange: (e) => setLiftReps(e.target.value), type: "number", inputMode: "numeric", placeholder: "reps" }), /* @__PURE__ */ React.createElement("input", { className: "inp", style: { flex: 1 }, "aria-label": "Reps left", value: liftRpe, onChange: (e) => setLiftRpe(e.target.value), type: "number", inputMode: "decimal", placeholder: "reps left" }), /* @__PURE__ */ React.createElement("button", { className: "btn", style: { gridColumn: "1 / -1" }, onClick: () => addLift() }, "LOG")), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 } }, LIFTS.map((L) => {
-    const hist = lifts.filter((x) => x.k === L.k);
-    const first = hist.length ? e1Of(hist[0]) : null, cur = e1[L.k];
-    return /* @__PURE__ */ React.createElement("div", { key: L.k, className: "stat" }, /* @__PURE__ */ React.createElement("div", { className: "stat-l" }, L.n.split(" (")[0].toUpperCase()), /* @__PURE__ */ React.createElement("div", { className: "stat-v" }, cur ? Math.round(cur) : "—"), cur && first && hist.length > 1 && /* @__PURE__ */ React.createElement("div", { className: "stat-d", style: { color: cur >= first ? "var(--tx-2)" : "var(--warn)" } }, cur >= first ? "+" : "", Math.round(cur - first), " lb"));
-  })), liftSaved > 0 && saveState === "saved" && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 10, fontSize: 12.5, fontWeight: 700, color: "var(--ok)" } }, "Saved ✓"), lifts.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14 } }, /* @__PURE__ */ React.createElement("div", { className: "sublab", style: { marginBottom: 6 } }, "RECENT LOGS"), lifts.map((x, idx) => ({ x, idx })).slice(-8).reverse().map(({ x, idx }) => /* @__PURE__ */ React.createElement("div", { key: idx, className: "lrow", style: { alignItems: "center", justifyContent: "space-between" } }, /* @__PURE__ */ React.createElement("span", { className: "lval" }, /* @__PURE__ */ React.createElement("strong", { style: { color: "var(--tx)" } }, (LIFTS.find((L) => L.k === x.k) || { n: x.k }).n.split(" (")[0]), " · ", x.wt, " lb × ", x.reps, x.rpe != null ? ` · ${10 - x.rpe} left` : "", " · ", x.date || x.iso, isEasyLog(x) ? /* @__PURE__ */ React.createElement("span", { style: { color: "var(--tx-3)" } }, " · easy week: kept, only counts until a build-week log exists") : null), /* @__PURE__ */ React.createElement("button", { className: "btn-ghost sm", onClick: () => {
-    if (window.confirm("Delete this lift log?")) setLifts((p) => p.filter((_, k) => k !== idx));
-  }, "aria-label": "delete" }, "✕"))))), /* @__PURE__ */ React.createElement(Fold, { id: "f21", f: F, sum: `Push-ups ${latest("pushups") ?? "—"} · sit-ups ${latest("situps") ?? "—"}${latest("run15") ? ` · 1.5 mile ${latest("run15")}` : ""}`, title: /* @__PURE__ */ React.createElement(React.Fragment, null, "LOG A TEST") }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 } }, [[logPU, setLogPU, "Push-ups (1-min)", "reps", "number"], [logSU, setLogSU, "Sit-ups (1-min)", "reps", "number"]].map(([val, setter, label, ph2, type]) => /* @__PURE__ */ React.createElement("div", { key: label }, /* @__PURE__ */ React.createElement("span", { className: "lab" }, label), /* @__PURE__ */ React.createElement("input", { "aria-label": label, className: "inp", value: val, onChange: (e) => setter(e.target.value), type, inputMode: "numeric", placeholder: ph2 }))), [
+  })(), /* @__PURE__ */ React.createElement("h2", { className: "grp" }, "Log · ", fmtDate(todayMid())), /* @__PURE__ */ React.createElement(Fold, { id: "f22", f: F, def: true, title: "LIFT LOG · WORK SETS", sum: lifts.length ? lifts.length + " sets on this device" : "No sets yet" }, /* @__PURE__ */ React.createElement("div", { className: "coach-fields" }, /* @__PURE__ */ React.createElement("label", null, "Exercise", /* @__PURE__ */ React.createElement("select", { className: "inp", value: liftK, onChange: (e) => setLiftK(e.target.value) }, MOVES12.map((m) => /* @__PURE__ */ React.createElement("option", { key: m.k, value: m.k }, m.name))))), logAdvice12 && /* @__PURE__ */ React.createElement(LoadReadout12, { a: logAdvice12 }), upcoming12 && /* @__PURE__ */ React.createElement(LoadReadout12, { a: { ...upcoming12.a, label: "Preview · " + fmtDate(upcoming12.date) } }), !logAdvice12 && /* @__PURE__ */ React.createElement("p", { className: "fine" }, "Log only work already performed today. ", upcoming12 ? "The preview is for the scheduled day." : "The next matching workout will use these sets.", " Barbell totals include the bar."), /* @__PURE__ */ React.createElement(SetForm12, { manual: true, key: liftK + todayKey, m: logMove, a: logAdvice12, save: addSet12, feedback: feedback12(liftK) }), lifts.length > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", { className: "sublab", style: { marginTop: 18 } }, "Recent sets"), lifts.map((x, idx) => ({ x, idx })).slice(-liftLimit).reverse().map(({ x, idx }) => {
+    const m = move12(x.k), legacy = m?.unit !== "bar" && !x.unit12;
+    const load2 = m && !legacy ? loadText12(m, x.wt) : String(x.wt) + " lb · previous format";
+    return /* @__PURE__ */ React.createElement("div", { key: idx, className: "lrow" }, /* @__PURE__ */ React.createElement("div", { className: "lval" }, /* @__PURE__ */ React.createElement("strong", null, m?.name || "Other lift"), " · ", load2, " × ", String(x.reps), m?.carry ? m.timed ? " s" : " m" : "", /* @__PURE__ */ React.createElement("div", { className: "fine" }, String(x.date || x.iso || "Undated"), x.rpe != null ? " · " + left12(x) + (m?.carry ? " ease" : " left") : "", x.light12 ? " · reduced day" : x.manual12 ? " · standalone" : "")), /* @__PURE__ */ React.createElement("button", { className: "btn-ghost sm", onClick: () => {
+      if (window.confirm("Remove this mistaken set? Suggested loads will update.")) {
+        setLiftSaved(null);
+        setLifts((p) => p.filter((_, k) => k !== idx));
+      }
+    }, "aria-label": "Delete set " + (idx + 1) }, "✕"));
+  }), liftLimit < lifts.length && /* @__PURE__ */ React.createElement("button", { className: "btn-ghost wide", onClick: () => setLiftLimit((n) => n + 12) }, "Show older sets"))), /* @__PURE__ */ React.createElement(Fold, { id: "rack12", f: F, title: "EQUIPMENT", sum: rack.gear.bar + " lb bar · " + rack.bar.at(-1) + " lb total · dumbbells to " + rack.db.at(-1) + " lb" }, /* @__PURE__ */ React.createElement(Equipment12, { rack, apply: setGear12 })), /* @__PURE__ */ React.createElement(Fold, { id: "est12", f: F, title: "ESTIMATED MAXES · e1RM", sum: "Historical references in pounds" }, /* @__PURE__ */ React.createElement("div", { className: "fine" }, "These are estimates from previous lifts. Current work sets use the most recent matching sessions and recovery. An old calf entry without units is kept separately."), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14, display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 8 } }, LIFTS.map((L) => {
+    const hist = maxHistory12(lifts, L.k);
+    const first = hist.length ? e1Of(hist[0]) : null, cur = L.k === "sol" ? e1Track(hist) : e1[L.k];
+    return /* @__PURE__ */ React.createElement("div", { key: L.k, className: "stat" }, /* @__PURE__ */ React.createElement("div", { className: "stat-l" }, L.k === "sol" ? "LEGACY SOLEUS" : L.n.toUpperCase()), /* @__PURE__ */ React.createElement("div", { className: "stat-v" }, cur ? Math.round(cur) : "—"), cur && first && hist.length > 1 && /* @__PURE__ */ React.createElement("div", { className: "stat-d" }, cur >= first ? "+" : "", Math.round(cur - first), " lb"));
+  }))), /* @__PURE__ */ React.createElement(Fold, { id: "f21", f: F, sum: `Push-ups ${latest("pushups") ?? "—"} · sit-ups ${latest("situps") ?? "—"}${latest("run15") ? ` · 1.5 mile ${latest("run15")}` : ""}`, title: /* @__PURE__ */ React.createElement(React.Fragment, null, "LOG A TEST") }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 } }, [[logPU, setLogPU, "Push-ups (1-min)", "reps", "number"], [logSU, setLogSU, "Sit-ups (1-min)", "reps", "number"]].map(([val, setter, label, ph2, type]) => /* @__PURE__ */ React.createElement("div", { key: label }, /* @__PURE__ */ React.createElement("span", { className: "lab" }, label), /* @__PURE__ */ React.createElement("input", { "aria-label": label, className: "inp", value: val, onChange: (e) => setter(e.target.value), type, inputMode: "numeric", placeholder: ph2 }))), [
     [logPUsp, setLogPUsp, "Push-up splits", "15/30/45/60"],
     [logSUsp, setLogSUsp, "Sit-up splits", "15/30/45/60"],
     [logRun, setLogRun, "1.5-Mile Run", "MM:SS"],

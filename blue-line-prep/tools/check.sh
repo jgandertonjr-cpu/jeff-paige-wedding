@@ -45,7 +45,7 @@ run_suite(){
     echo "Invalid or failing $suite summary" >&2; exit 1;
   }
 }
-for name in unit impact fuzz capacity coaching; do run_suite "$name" "$T"; done
+for name in unit impact fuzz capacity coaching loads; do run_suite "$name" "$T"; done
 if [ -n "${BLP_PRIVATE_TESTS:-}" ]; then
   for name in unit impact fuzz capacity; do run_suite "$name" "$BLP_PRIVATE_TESTS"; done
 fi

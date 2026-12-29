@@ -43,3 +43,11 @@ The relative training menu represents opportunities. The local schedule supplies
 The optional coach11 map uses the existing day key. Rep and easy stages carry forward by effective day. Speed and recovery confirmations apply only to their date. Evidence of two separated easy segments and a stable recovery confirmation are required for speed. Keep original scores, including staff-capped counts. Exclude capped counts from max estimates. Never infer missing recovery history.
 
 Run the coaching suite with the other public suites. Include the whole started week in check.sh. Verify a returning profile both with and without a local schedule, first save, both existing Tuesday variants, a started partial, minutes before the tick, a moved weekend test, graded return, restore and stale-tab behavior on a disposable origin. Avoid publishing private profile contents or failure excerpts.
+
+## 16. Working weights
+
+Read weights as a display layer over scheduled strength items. Keep the ordered exercise list and its saved doses intact. The optional gear12 settings describe a bar, plates on one side, fixed pairs and adjustable settings in pounds. Validate equipment before restore. Missing equipment uses the home rack defaults. Use balanced plate pairs and distinguish pounds per hand, per knee and for one dumbbell.
+
+Keep original lift entries. New work sets retain weight, reps and effort, plus explicit units and optional session metadata. A matching dated set locks the started checklist. A standalone record can inform a starting estimate without counting as a completed session. Keep barbell, dumbbell and timed or distance variations distinct. Past checklists and safety holds take priority over advice.
+
+Run the loads suite through check.sh. Simulate multiple visits using the suggested reps, reduced days, a hard set, a rack change, old imports and limits. Verify Today, Plan and Records in a disposable browser, including a first-set save before checking any box, a reload, a correction and a backup round trip. Never use personal records as public fixtures.
