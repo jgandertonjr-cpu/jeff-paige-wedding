@@ -22,7 +22,7 @@ vm.runInContext(eng.join("\n")+`
   if(!validSchedule(__schedule)||__b&&(!validLog(__b)||inferStart(__b)&&inferStart(__b)!==__schedule.start))throw Error("Invalid or mismatched profile");
   const b=__b||{},today=__asOf?parseISO(__asOf):todayMid(),nowW=weekOfDate(today);
   const H={done:{},built:{},acad:{},status:{},subs:{},pmPain:{},pmShape:{},amPain:{},flags:{},runAct:{},runLog:{},...b};
-  const last=k=>[...(b.scores||[])].reverse().find(x=>x[k]!=null&&x[k]!==""&&(!x.iso||x.iso<=isoOf(today)));
+  const last=k=>[...(b.scores||[])].reverse().find(x=>!x.capped?.[k]&&x[k]!=null&&x[k]!==""&&(!x.iso||x.iso<=isoOf(today)));
   const e1={},acadPT=b.acadPT||{};
   const T=(Array.isArray(b.tests)?b.tests:[...(b.tests||[]),...COURSE_TESTS.filter(x=>!(b.tests||[]).some(y=>y.date===x.date))]).filter(x=>x&&x.date).map(x=>({...x,d:parseISO(x.date)})).sort((x,y)=>x.d-y.d);
   const dtf=(w,d)=>{const day=dateOf(w,d),nx=T.find(x=>x.d>=day);if(!nx)return null;const n=daysBetween(day,nx.d);return n<=(nx.d>=dateOf(ACADEMY_WK,0)?ACAD_TAPER_WINDOW:TAPER_WINDOW)?n:null;};
@@ -31,12 +31,13 @@ vm.runInContext(eng.join("\n")+`
   const totals=k=>Object.fromEntries(Array.from({length:35},(_,i)=>[i+1,DAYS.reduce((n,_,d)=>n+(H.acad[B(i+1,d)]||[]).reduce((a,x)=>a+(+x[k]||0),0),0)]));
   const hard=hardWeeksOf(H.acad),status=H.status;
   const ctx={puMax:pu?.pushups||PU_BASE,suMax:su?.situps||SU_BASE,run15:raw?.sec||RUN15_ENTRY,e1,trend:0,acadPT,dtf,testsD,gradT,H,status,today,
-    mock15:mock15Of(b.scores),last15:last15Of(b.scores),readiness:b.ready||{},shortDays:b.shortDays||{},scores10:b.scores||[],rtr:b.rtr||null,acadHardWk:hard,acadHardAny:Object.values(hard).some(x=>x>0),acadPu:totals("pu"),acadJumps:totals("jumps"),
-    acadPlan:academyWeeks9({logged:acadLoggedOf(H.acad),ownPre:ownTotalsPre(null),ownDone:ownDoneOf(H,nowW),nowW,ctx:{acadPT,gradT,testsD,status},peak:isGrad9({gradT})}),...runHistory9(H,today),screenDone:!!b.screen,programDays:daysBetween(START,today)};
+    mock15:mock15Of(b.scores),last15:last15Of(b.scores),readiness:b.ready||{},shortDays:effectiveShort11(H,b.shortDays||{}),scores10:b.scores||[],rtr:b.rtr||null,acadHardWk:hard,acadHardAny:Object.values(hard).some(x=>x>0),acadPu:totals("pu"),acadJumps:totals("jumps"),
+    acadPlan:academyWeeks9({logged:acadLoggedOf(H.acad),ownPre:ownTotalsPre(null),ownDone:ownDoneOf(H,nowW),nowW,ctx:{acadPT,gradT,testsD,status,H},peak:isGrad9({gradT})}),...runHistory9(H,today),screenDone:!!b.screen,programDays:daysBetween(START,today)};
   const out=[];for(let w=__f;w<=__t;w++)for(let d=0;d<7;d++){
     const k=B(w,d),f=H.built[k],c={...ctx,shortDays:__short?{[k]:true}:ctx.shortDays};
     let p=summaryDay9(w,d,c);
-    if(f&&+dateOf(w,d)===+today&&!p.assessment&&!f.assessment&&!load10(w,d,c).skip&&(f._sub||null)===(H.subs[k]||null)){
+    if(f&&+dateOf(w,d)===+today&&coachDate11(w,d)&&started11(H,k))p=locked11(H,k,f,p);
+    else if(f&&+dateOf(w,d)===+today&&!p.assessment&&!f.assessment&&!load10(w,d,c).skip&&(f._sub||null)===(H.subs[k]||null)){
       const rows=["am","pm"].flatMap(s=>f[s].map((x,i)=>[x,H.done[k+"-"+s+"-"+i]])).filter(([x])=>!x.opt),finished=L=>L.length&&L.every(x=>x[1]);
       const completed=finished(rows)||finished(rows.filter(([x])=>RUNIDS.includes(x.id)||x.id==="pz"));
       p=completed&&!p.impactHold&&!f.impactHold&&!painOn(H,k)&&status[k]!=="sick"&&!!f.manual10===!!c.shortDays[k]?f:preserve10(k,f,p,H.done);
@@ -51,7 +52,8 @@ if(flag("--json")){process.stdout.write(JSON.stringify({out,ctx}));process.exit(
 const mid=(a,b)=>b?(+a+ +b)/2:+a;
 function minutes(x){                                  // rough: work + rest
   const s=x.sr;
-  if(x.opt)return 0;                                  // optional
+  if(x.opt)return 0;
+  if(x.coachName&&Number.isFinite(x.duration))return x.duration;
   if(["bootWalk","walk"].includes(x.id)||x.id==="tender"||x.id==="slHop")return 0;      // done around the day, or a one-minute check
   if(x.id==="acadPT")return 0;
   if(x.id==="testday")return 25; if(x.id==="primer")return 3; if(x.id==="ptSim")return 15; if(x.id==="obRun")return 15;
