@@ -74,7 +74,7 @@ canonical: ""
     </section>
 {%- endmacro %}
 {%- macro countdown() %}
-        <div class="countdown reveal" data-countdown>
+        <div class="countdown reveal" data-countdown data-day-message="{{ home.countdown.day_message }}" data-after-message="{{ home.countdown.after_message }}" data-day-end="{{ site.wedding_date | dateFormat('iso') }}T23:59:59.999{{ site.wedding_date | easternOffset }}">
           <span class="countdown__number" data-days>---</span>
           <span class="countdown__label">{{ home.labels.days }} {{ home.countdown.label }}</span>
         </div>
@@ -164,7 +164,7 @@ canonical: ""
       <div class="hero__card" data-enter>
         <div class="hero__photo-wrap">
           <div class="hero__photo">
-            <img src="{{ hero.photo | relUrl }}" srcset="{{ hero.photo | srcset }}" sizes="{{ heroSizes }}" width="{{ heroSize.width }}" height="{{ heroSize.height }}" alt="{{ hero.photo_alt }}" fetchpriority="high">
+            <img src="{{ hero.photo | relUrl }}" srcset="{{ hero.photo | srcset }}" sizes="{{ heroSizes }}" width="{{ heroSize.width }}" height="{{ heroSize.height }}" alt="{{ hero.photo_alt }}"{% if hero.focus and hero.focus != "center" %} class="img-focus-{{ hero.focus }}"{% endif %} fetchpriority="high">
           </div>
         </div>
         <div class="hero__text">
@@ -203,7 +203,7 @@ canonical: ""
     {%- elif s.name == "countdown" %}
     {%- if home.section_order[loop.index] != "save_the_date" %}
     <section class="section section--dark section--sage countdown-band text-center">
-      <h2 class="section-title reveal">{{ home.countdown.title }}</h2>
+      <h2 id="countdown-heading" class="section-title reveal">{{ home.countdown.title }}</h2>
       {{ countdown() }}
     </section>
     {%- endif %}

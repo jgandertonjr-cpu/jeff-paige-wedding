@@ -91,6 +91,9 @@ collections:
               - { name: start_time, label: Start time (Eastern), widget: datetime, type: time, required: false, hint: "Leave empty for an all-day event, e.g. until the ceremony time is set. Use when guests should arrive." }
               - { name: end_time, label: End time (Eastern), widget: datetime, type: time, required: false, hint: "Optional. If empty, the event lasts six hours. A time after midnight counts as the next day." }
               - { name: description, label: Note in the event, widget: text, hint: "The website link is added automatically." }
+              - { name: pending_note, label: Note for an all-day event, widget: text, required: false }
+          - { name: share_image, label: Link preview photo, widget: image }
+          - { name: share_alt, label: Link preview photo description, widget: string, required: false }
           - { name: email, label: Contact email, widget: string, pattern: ['^[^\s@]+@[^\s@]+\.[^\s@]+$', "Enter an email address like name@example.com"], hint: "Every \"Email us\" link on the site uses this address." }
           - { name: footer_text, label: Footer text, widget: string, hint: "The small line at the bottom of every page." }
           - name: labels
@@ -99,6 +102,7 @@ collections:
             collapsed: true
             hint: "The words on the Get directions links, Show map buttons and the Add to Calendar menu, which appear on several pages."
             fields:
+              - { name: home_link, label: Home link in the menu and footer, widget: string }
               - { name: copy_address, label: Copy address button, widget: string }
               - { name: copied, label: Confirmation after copying, widget: string }
               - { name: get_directions, label: "Link: Get directions", widget: string }
@@ -196,8 +200,9 @@ collections:
             hint: The names, date and venue come from Site Settings.
             fields:
               - { name: eyebrow, label: Small text above the photo, widget: string }
-              - { name: photo, label: Main photo, widget: image, hint: "A tall (portrait) photo works best." }
+              - { name: photo, label: Cover photo, widget: image, hint: "A tall (portrait) photo works best." }
               - { name: photo_alt, label: Photo description, widget: string, hint: "Describe the photo for people using screen readers, e.g. \"Jeff and Paige on the beach\"." }
+              - { name: focus, label: Cover photo crop, widget: select, default: center, options: [center, high, low, left] }
           - name: countdown
             label: Countdown band
             widget: object
@@ -206,6 +211,8 @@ collections:
             fields:
               - { name: label, label: Small text, widget: string }
               - { name: title, label: Heading, widget: string }
+              - { name: day_message, label: Message on the wedding day, widget: string }
+              - { name: after_message, label: Message after the wedding, widget: string, required: false }
           - name: welcome
             label: Welcome section
             widget: object
@@ -344,7 +351,13 @@ collections:
         file: src/_data/details.json
         fields:
           - *seo
-          - *hero
+          - name: hero
+            label: Top of page
+            widget: object
+            fields:
+              - { name: label, label: Previous heading, widget: hidden, preserved: string }
+              - { name: title, label: Page title, widget: string }
+              - { name: subtitle, label: Previous introduction, widget: hidden, preserved: text, required: false }
           - name: section_order
             label: Order of sections
             widget: select
@@ -359,8 +372,8 @@ collections:
             widget: object
             hint: The venue name, address and map come from Site Settings. The small date above the heading comes from the wedding date.
             fields:
-              - { name: title, label: Heading, widget: string }
-              - { name: box_heading, label: Box heading, widget: string }
+              - { name: title, label: Heading, widget: hidden, preserved: string }
+              - { name: box_heading, label: Box heading, widget: hidden, preserved: string }
               - name: items
                 label: Ceremony details
                 label_singular: Detail
@@ -375,10 +388,10 @@ collections:
             label: Reception
             widget: object
             fields:
-              - { name: label, label: Small text, widget: string }
+              - { name: label, label: Small text, widget: hidden, preserved: string }
               - { name: title, label: Heading, widget: string }
-              - { name: subtitle, label: Intro text, widget: text }
-              - { name: box_heading, label: Box heading, widget: string }
+              - { name: subtitle, label: Intro text, widget: hidden, preserved: text }
+              - { name: box_heading, label: Box heading, widget: hidden, preserved: string }
               - name: items
                 label: Reception details
                 label_singular: Detail
@@ -418,7 +431,7 @@ collections:
             collapsed: true
             hint: "The words on this page's buttons and small labels. Rarely needs changing."
             fields:
-              - { name: venue, label: "Label: Venue", widget: string }
+              - { name: venue, label: "Label: Venue", widget: hidden, preserved: string }
               - { name: address, label: "Label: Address", widget: string }
               - { name: plan_your_trip, label: "Button: Plan your trip", widget: string }
 
@@ -542,6 +555,26 @@ collections:
               - { name: title, label: Heading, widget: string }
               - { name: text, label: Message, widget: text }
 
+          - name: labels
+            label: Reply form wording
+            widget: object
+            collapsed: true
+            fields:
+              - { name: reply_by, label: Reply-by introduction, widget: string }
+              - { name: code, label: Invitation code label, widget: string }
+              - { name: find, label: Find invitation button, widget: string }
+              - { name: reset, label: Change invitation button, widget: string }
+              - { name: email, label: Email label, widget: string }
+              - { name: dietary, label: Dietary question, widget: string }
+              - { name: dance, label: Dance request, widget: string }
+              - { name: note, label: Message for you, widget: string }
+              - { name: send, label: Send button, widget: string }
+              - { name: guest_name, label: Guest name label, widget: string }
+              - { name: meal, label: Meal question, widget: string }
+              - { name: help, label: Contact introduction, widget: string }
+              - { name: email_us, label: Contact link, widget: string }
+              - { name: fallback, label: Help if the form cannot open, widget: string }
+
       # Registry --------------------------------------------------------------
       - name: registry
         preview_path: registry
@@ -573,7 +606,7 @@ collections:
             label: Amazon registry
             widget: object
             fields:
-              - { name: url, label: Registry link, widget: string, pattern: ['^https?://\S+$', "Paste the full web address, starting with https://"], hint: "Your Amazon registry's share link. Opens in a new tab." }
+              - { name: url, label: Registry link, widget: string, pattern: ['^https://[^/\s]+(?:/\S*)?$', "Paste the full web address, starting with https://"], hint: "Your Amazon registry's share link. Opens in a new tab." }
               - { name: title, label: Card heading, widget: string }
               - { name: text, label: Note under the heading, widget: text }
               - { name: button_text, label: Button text, widget: string }
@@ -586,7 +619,7 @@ collections:
               - { name: enabled, label: Show the cash fund card, widget: boolean, default: false }
               - { name: title, label: Card heading, widget: string }
               - { name: text, label: Note under the heading, widget: text }
-              - { name: url, label: Fund page link, widget: string, required: false, pattern: ['^https?://\S+$', "Paste the full web address, starting with https://"], hint: "Optional. Leave empty for no button." }
+              - { name: url, label: Fund page link, widget: string, required: false, pattern: ['^https://[^/\s]+(?:/\S*)?$', "Paste the full web address, starting with https://"], hint: "Optional. Leave empty for no button." }
               - { name: button_text, label: Button text, widget: string, required: false }
               - name: handles
                 label: Payment handles
@@ -614,9 +647,15 @@ collections:
         file: src/_data/travel.json
         fields:
           - *seo
-          - *hero
+          - name: hero
+            label: Top of page
+            widget: object
+            fields:
+              - { name: label, label: Previous heading, widget: hidden, preserved: string }
+              - { name: title, label: Page title, widget: string }
+              - { name: subtitle, label: Previous introduction, widget: hidden, preserved: text, required: false }
           - name: walk
-            label: Local recommendation
+            label: River walk
             widget: object
             fields:
               - { name: title, label: Heading, widget: string }
@@ -637,11 +676,11 @@ collections:
             label: Room block
             widget: object
             fields:
-              - { name: label, label: Small text, widget: string }
+              - { name: label, label: Small text, widget: hidden, preserved: string }
               - { name: title, label: Heading, widget: string }
               - { name: intro, label: Intro text, widget: text }
-              - { name: hotel_name, label: Hotel name, widget: string }
-              - { name: badge, label: Badge text, widget: string }
+              - { name: hotel_name, label: Hotel name, widget: string, required: false }
+              - { name: badge, label: Badge text, widget: hidden, preserved: string }
               - { name: hotel_details, label: Hotel address / distance, widget: string, required: false }
               - name: deadline
                 label: Booking deadline
@@ -650,14 +689,14 @@ collections:
                 required: false
                 hint: 'Leave empty to hide the deadline.'
               - { name: booking_note, label: Group code / booking note, widget: string, required: false }
-              - { name: booking_url, label: Booking link, widget: string, required: false, pattern: ['^https?://\S+$', "Paste the full web address, starting with https://"], hint: "The full web address, starting with https://" }
+              - { name: booking_url, label: Booking link, widget: string, required: false, pattern: ['^https://[^/\s]+(?:/\S*)?$', "Paste the full web address, starting with https://"], hint: "The full web address, starting with https://" }
           - name: nearby
             label: Nearby hotels
             widget: object
             fields:
               - { name: label, label: Small text, widget: string }
               - { name: title, label: Heading, widget: string }
-              - { name: empty_text, label: Message when no hotels are listed, widget: string }
+              - { name: empty_text, label: Message when no hotels are listed, widget: hidden, preserved: string }
               - name: hotels
                 label: Hotels
                 label_singular: Hotel
@@ -669,13 +708,13 @@ collections:
                   - { name: address, label: Address, widget: string, required: false }
                   - { name: distance, label: Distance from the venue, widget: string, required: false, hint: "e.g. 10 minutes, 4 miles" }
                   - { name: note, label: Note, widget: string, required: false }
-                  - { name: url, label: Website, widget: string, required: false, pattern: ['^https?://\S+$', "Paste the full web address, starting with https://"], hint: "The full web address, starting with https://" }
+                  - { name: url, label: Website, widget: string, required: false, pattern: ['^https://[^/\s]+(?:/\S*)?$', "Paste the full web address, starting with https://"], hint: "The full web address, starting with https://" }
           - name: airports
             label: Airports
             widget: object
             collapsed: true
             fields:
-              - { name: label, label: Small text, widget: string }
+              - { name: label, label: Small text, widget: hidden, preserved: string }
               - { name: title, label: Heading, widget: string }
               - { name: card_title, label: Box heading, widget: string }
               - name: list
@@ -693,7 +732,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: label, label: Small text, widget: string }
+              - { name: label, label: Small text, widget: hidden, preserved: string }
               - { name: title, label: Heading, widget: string }
               - name: list
                 label: Tips
@@ -701,20 +740,7 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - &icon
-                    name: icon
-                    label: Icon
-                    widget: select
-                    default: star
-                    options:
-                      - { label: "☀️ Sun / weather", value: sun }
-                      - { label: "🚗 Car", value: car }
-                      - { label: "🧭 Compass / explore", value: compass }
-                      - { label: "🛏️ Bed / hotel", value: bed }
-                      - { label: "🍺 Drink", value: mug }
-                      - { label: "🎱 Billiard ball / games", value: billiard }
-                      - { label: "👥 People", value: people }
-                      - { label: "⭐ Star", value: star }
+                  - { name: icon, label: Previous icon, widget: hidden, required: false, default: star, preserved: select, options: [sun, car, compass, bed, mug, billiard, people, star] }
                   - { name: title, label: Title, widget: string }
                   - { name: text, label: Tip, widget: text }
           - name: labels
@@ -725,9 +751,9 @@ collections:
             fields:
               - { name: directions, label: Directions button, widget: string }
               - { name: block_deadline, label: "Label: Block deadline", widget: string }
-              - { name: to_be_announced, label: "Text when there is no deadline yet", widget: string }
+              - { name: to_be_announced, label: "Text when there is no deadline yet", widget: hidden, preserved: string }
               - { name: book_your_room, label: "Button: Book your room", widget: string }
-              - { name: booking_link_coming_soon, label: "Text when there is no booking link yet", widget: string }
+              - { name: booking_link_coming_soon, label: "Text when there is no booking link yet", widget: hidden, preserved: string }
               - { name: visit_website, label: "Button: Visit website", widget: string }
 
       # After Party -----------------------------------------------------------
@@ -775,7 +801,19 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - *icon
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    default: star
+                    options:
+                      - { label: "☀️ Sun / weather", value: sun }
+                      - { label: "🚗 Car", value: car }
+                      - { label: "🧭 Compass / explore", value: compass }
+                      - { label: "🛏️ Bed / hotel", value: bed }
+                      - { label: "🍺 Drink", value: mug }
+                      - { label: "🎱 Billiard ball / games", value: billiard }
+                      - { label: "👥 People", value: people }
+                      - { label: "⭐ Star", value: star }
                   - { name: title, label: Title, widget: string }
                   - { name: text, label: Description, widget: text }
           - name: cta
@@ -817,7 +855,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: label, label: Small text, widget: string }
+              - { name: label, label: Small text, widget: hidden, preserved: string }
               - { name: title, label: Heading, widget: string }
           - name: questions
             label: Questions

@@ -47,7 +47,7 @@ export function itemName(item, i) {
 // that is never shown (a menu link's address).
 export const canAdd = (listField) => !(listField.fields || []).some((f) => f.type === "hidden" && f.required);
 
-const FOCUS_NAMES = { center: "Centered", high: "Toward the top", left: "Toward the left" };
+const FOCUS_NAMES = { center: "Centered", high: "Toward the top", top: "Top edge", left: "Toward the left", low: "Bottom edge" };
 const humanize = (s) => {
   const words = String(s).replace(/_/g, " ").trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -333,12 +333,32 @@ function found(tokens, text, form) {
   return tokens.some((t) => t.startsWith(form)) ? 1 : 0;
 }
 
+const aliases = {
+  "home/hero/photo": "main cover portrait invitation picture hero",
+  "home/welcome/illustration": "bridge drawing artwork new hope",
+  "home/photos/items": "strip pictures trio carousel",
+  "home/quick_links/title": "explore links",
+  "home/countdown/day_message": "countdown greeting",
+  "home/countdown/after_message": "countdown follow up thank you",
+  "travel/walk/text": "river walk stroll stella recommendation",
+  "travel/room_block/booking_url": "hotel booking link reservations",
+  "travel/room_block/deadline": "hotel deadline cutoff",
+  "travel/nearby/hotels": "lodging accommodations",
+  "site/share_image": "sharing preview card link photo social",
+  "site/email": "email contact",
+  "site/wedding_date": "wedding date",
+  "story/events": "chapters timeline moments",
+  "gallery/wedding_photos/text": "post wedding photos message",
+  "rsvp/rsvp_open": "open close replies invitations",
+};
 function pieces(e, pageNamed) {
   const last = e.trail.length - 1;
   // A list item's name is words from the site, so it counts like a value. A page
   // she named in full ("after party") counts like a section.
   const levelAt = (i) => (i === 0 && last > 0 ? (pageNamed ? LEVEL.section : LEVEL.page) : i === last || i === e.rowAt ? LEVEL.own : e.names?.includes(i) ? LEVEL.value : LEVEL.section);
   const out = e.trail.map((text, i) => ({ text, level: levelAt(i), label: i === last || i === e.rowAt }));
+  const alias = aliases[e.file + e.path];
+  if (alias) out.push({ text: alias, level: e.path.startsWith("/room_block/") ? LEVEL.own - 5 : LEVEL.own + 15, label: false });
   out.push({ text: valueText(e), level: LEVEL.value, label: false });
   for (const p of out) {
     p.norm = norm(p.text);
@@ -523,6 +543,13 @@ export function checkLocal(field, value) {
     if (field.maxlength && value.length > field.maxlength) {
       return `Please keep this to ${field.maxlength} characters or fewer (it has ${value.length}).`;
     }
+    if (field.name === "url" || field.name.endsWith("_url")) {
+      let valid;
+      try { valid = value.startsWith("https://") && !!new URL(value).hostname; } catch { valid = false; }
+      if (!valid) {
+        return "Paste a complete link starting with https://";
+      }
+    }
     if (field.pattern && !new RegExp(field.pattern).test(value)) {
       return field.patternMessage ? field.patternMessage.replace(/[.]?$/, ".") : "This isn't in the right format.";
     }
@@ -557,7 +584,10 @@ function emptyValue(f) {
 export function emptyItem(listField, items = [], alsoUsed = []) {
   const out = {};
   for (const f of listField.fields || []) {
-    if (f.type === "hidden") continue;
+    if (f.type === "hidden") {
+      if (f.preserved && f.default !== undefined) out[f.name] = f.default;
+      continue;
+    }
     if (f.name === "id") {
       const used = [...items, ...alsoUsed].map((x) => Number.parseInt(x && x.id, 10)).filter(Number.isFinite);
       out.id = String(used.length ? Math.max(...used) + 1 : 1);

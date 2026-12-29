@@ -7,7 +7,7 @@ Paige edits the wedding site at **https://jeffandpaige.net/admin/** by finding w
 ## 1. What changed
 
 - Paige no longer needs a GitHub account. She signs in at `/admin/` with a password you choose.
-- She searches for the thing to change (or picks a page), edits it with an ordinary control, collects her changes in a tray, taps **Review** to read a plain summary, and taps **Publish**. Every change can be undone with one tap.
+- She searches for the thing to change (or picks a page), edits it with an ordinary control, collects her changes in a tray, taps **Review** to read a plain summary, and taps **Publish**. Review compares each change with its previous value. Undo works on a publication as a whole and can be blocked by later edits or by meal codes already in use.
 - There is no AI and no running cost. Nothing is paid per change, so there is no key to buy, no credit to top up and no spend limit to set.
 - The old form editor (Sveltia) is still at `/admin/forms/` as your fallback.
 - The RSVP dashboard at `/admin/rsvps/` now uses the same password. No GitHub sign-in there either.
@@ -60,7 +60,7 @@ Those four are all the editor needs. Never put any of them in the repo or an ema
 
 ### d. Confirm Deploy Previews are on
 
-**Project configuration** → **Build & deploy** → **Continuous deployment** → **Deploy Previews** should be set to "Any pull request against your production branch / branch deploy branches". The editor's **See it first** depends on it.
+**Project configuration** → **Build & deploy** → **Continuous deployment** → **Deploy Previews** should be set to "Any pull request against your production branch / branch deploy branches". The editor's **Preview changes** depends on it.
 
 ### e. Test it on a preview copy, then merge
 
@@ -118,9 +118,14 @@ Earlier guest lists remain visible in public Git history. Making the repository 
 
 **Site check:** every build ends with `scripts/check-site.mjs`. It fails if a page is missing, a link or image is broken, a private page loses its `noindex`, or a protected file has changed. A failed check fails the preview; on `main`, Netlify keeps the previous version live.
 
-**Automatic put-back:** if a publish reaches `main` but the live build fails (Netlify keeps the previous version live meanwhile), the editor undoes the edit. It does this while Paige's page is open and checking on the change, which tells her so; if she has closed the page, it happens the next time anyone uses the editor (reviewing, publishing or opening **Recent changes**), and she is told an earlier change was put back. A change whose live result is still unknown after 30 minutes is no longer checked (logged as `unconfirmed_dropped`); check **Deploys** if you see that.
+**Automatic put-back:** if a publish reaches `main` but the live build fails (Netlify keeps the previous version live meanwhile), the editor undoes the edit. It does this while Paige's page is open and checking on the change, which tells her so; if she has closed the page, it happens the next time anyone uses the editor (reviewing, publishing or opening **History**), and she is told an earlier change was put back. A change whose live result is still unknown after 30 minutes is no longer checked (logged as `unconfirmed_dropped`); check **Deploys** if you see that.
 
 **For developers**
+
+- For a fresh local copy, use `npm run editor:dev -- --isolated`. Each run creates a new folder under `.editor-local/` and prints its name. It leaves previous copies intact. Use a fresh browser profile for tests. Website drafts live in the current tab. New photos stay in memory until submitted.
+- Run `npm run editor:coverage` or add `-- --json` for the field report. The check traces JSON keys through the schema, search and controls and changes each setting in the guest templates under different conditions. Add a fixture for a new display state. Document any intentionally hidden key in `scripts/editor-coverage.mjs` and keep its value in the schema. Also test guest wording added directly to a template in `test/labels.test.mjs`.
+- Page aliases, previews, hints and ceremony matching live in `src/admin/context.js` and `src/admin/find.js`. The paired time shortcut recognizes a Time or Ceremony time row and a Ceremony event. If you rename them, check the shortcut and calendar note. The calendar start remains independent of the displayed text.
+- Check both guides when a control changes. Website drafts and history do not apply to invitation saves. Test the latter with fictional responses only.
 
 - After you intentionally change a template, script, `_headers`, `robots.txt` or `sitemap.xml`, or add a page, run `npm run protect:record` and commit `scripts/protected-files.json`, or the next build fails its site check.
 - After editing `src/admin/config.yml`, run `npm run schema`.
@@ -141,7 +146,7 @@ When you no longer want it: delete `src/admin/forms/` and uninstall the provider
 
 | Symptom | What to do |
 |---|---|
-| "The editor isn't set up yet." | A variable is missing or too short (password under 8 characters, secret under 32). Signing in needs only `ADMIN_PASSWORD` and `SESSION_SECRET`, so if this appears at sign-in, it is one of those two. After sign-in each step checks only what it uses: loading the site, **See it first**, **Undo this** and **Cancel** need `GITHUB_TOKEN`; **Review**, **Publish**, checking whether a change is live and **Recent changes** need `GITHUB_TOKEN` and `NETLIFY_RSVP_TOKEN`. Open **Logs → Functions** in Netlify; the line with event `setup` names the missing ones. Fix it, then trigger a deploy. Signing in, and so the RSVP dashboard, does not depend on the editor's other variables. |
+| "The editor isn't set up yet." | A variable is missing or too short (password under 8 characters, secret under 32). Signing in needs only `ADMIN_PASSWORD` and `SESSION_SECRET`, so if this appears at sign-in, it is one of those two. After sign-in each step checks only what it uses: loading the site, **Preview changes**, **Undo this** and **Cancel** need `GITHUB_TOKEN`; **Review**, **Publish**, checking whether a change is live and **History** need `GITHUB_TOKEN` and `NETLIFY_RSVP_TOKEN`. Open **Logs → Functions** in Netlify; the line with event `setup` names the missing ones. Fix it, then trigger a deploy. Signing in, and so the RSVP dashboard, does not depend on the editor's other variables. |
 | "I can't reach the site right now. Try again in a minute." | The page got no usable answer from the editor: a connection problem, or the function failed before it could reply. Try again; if it keeps happening, check **Logs → Functions** for event `error`. |
 | "Something went wrong. Nothing changed. Try again in a minute." every time | Usually GitHub or Netlify, for example an expired GitHub token. In **Logs → Functions** look for a line with event `error`, the route and an error name (nothing more). Renew the GitHub token (step a) and update `GITHUB_TOKEN`, or check `NETLIFY_RSVP_TOKEN`, then trigger a deploy. |
 | Reading the logs | The function log never contains the keys, tokens or passwords themselves, only event names, short codes and error names. |
@@ -185,9 +190,9 @@ Elsewhere: pages are built by [Eleventy](https://www.11ty.dev/) from `src/*.njk`
 
 ## 9. The RSVP dashboard
 
-**https://jeffandpaige.net/admin/rsvps/** shows live totals, meal counts, every response, and who hasn't replied yet. Sign in at `/admin/` first; the same password and sign-in cover the dashboard. It is also linked from the editor as **Invitations & RSVPs**.
+**https://jeffandpaige.net/admin/rsvps/** shows live totals, meal counts, every response, and who hasn't replied yet. Sign in at `/admin/` first; the same password and sign-in cover the dashboard. It is also linked from the editor as **More → Invitations & RSVPs**.
 
-**Before opening RSVPs** sign in on the live site and select **Invitations & RSVPs**. When the list is empty, import the original JSON backup, review it and confirm once. The file must contain a guests list with a unique numeric id, a name and optional party members for each invitation. Leave an optional companion name blank. Keep the original backup outside version control.
+**Before opening RSVPs** sign in on the live site and select **More → Invitations & RSVPs**. When the list is empty, import the original JSON backup, review it and confirm once. The file must contain a guests list with a unique numeric id, a name and optional party members for each invitation. Leave an optional companion name blank. Keep the original backup outside version control.
 
 **Codes** are generated when invitations are saved. Copy or print them privately and include one per invitation. Anyone with a code can view the named people on that invitation and submit a replacement reply when RSVPs open. They cannot read previous responses. Changing the names or party issues a new code, and removing the invitation cancels it. Invitations with replies are locked.
 

@@ -15,11 +15,14 @@
   "hero": {
     "eyebrow": "Save the Date",
     "photo": "/images/she_said_yes.jpg",
-    "photo_alt": "Paige hugs Jeff and shows her engagement ring after the proposal."
+    "photo_alt": "Paige hugs Jeff and shows her engagement ring after the proposal.",
+    "focus": "center"
   },
   "countdown": {
     "label": "Until We Say I Do",
-    "title": "Counting Down"
+    "title": "Counting Down",
+    "day_message": "Today's the day!",
+    "after_message": ""
   },
   "welcome": {
     "label": "A Note from Us",

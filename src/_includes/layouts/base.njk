@@ -17,7 +17,7 @@
 {%- set mainJsVersion = [mainJsSource, site] | fingerprint -%}
 {#- Navigation comes from src/_data/nav.json: "essentials" are the four pages
     guests need most (they lead every menu); "more" is everything else. -#}
-{%- set homeLink = { "label": "Home", "url": "index.html" } -%}
+{%- set homeLink = { "label": site.labels.home_link, "url": "index.html" } -%}
 {#- The 404 page is served at whatever address was mistyped (it can be several
     folders deep), so its links and files are addressed from the site root. -#}
 {%- set root = "/" if bare else "" -%}
@@ -49,16 +49,19 @@
   <meta property="og:url" content="https://jeffandpaige.net/{{ canonical }}">
   {#- The picture shown when the link is texted or posted: a 1200 x 630 card in the
       invitation's style (artwork in design/share-card). #}
-  <meta property="og:image" content="https://jeffandpaige.net/images/share-card.jpg">
+  {%- set share = site.share_image | imgSize %}
+  <meta property="og:image" content="https://jeffandpaige.net/{{ site.share_image | relUrl }}">
+  {%- if site.share_image == "/images/share-card.jpg" %}
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ c.partner1_first }} &amp; {{ c.partner2_first }} — {{ site.wedding_date | dateFormat('weekdayLong') }}, {{ site.venue.name }}, {{ site.venue.city }}, {{ site.venue.state }}">
+  {%- endif %}
+  <meta property="og:image:width" content="{{ share.width }}">
+  <meta property="og:image:height" content="{{ share.height }}">
+  <meta property="og:image:alt" content="{% if site.share_alt %}{{ site.share_alt }}{% else %}{{ c.partner1_first }} &amp; {{ c.partner2_first }} — {{ site.wedding_date | dateFormat('weekdayLong') }}, {{ site.venue.name }}, {{ site.venue.city }}, {{ site.venue.state }}{% endif %}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ seo.social_title or seo.title }}">
   <meta name="twitter:description" content="{{ seo.social_description or seo.description }}">
-  <meta name="twitter:image" content="https://jeffandpaige.net/images/share-card.jpg">
+  <meta name="twitter:image" content="https://jeffandpaige.net/{{ site.share_image | relUrl }}">
 {%- endif %}
   {#- Google only shows favicons sized in multiples of 48px; the others are for browser tabs. #}
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">

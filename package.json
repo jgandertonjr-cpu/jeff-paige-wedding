@@ -11,7 +11,8 @@
     "parity": "node scripts/parity.mjs",
     "schema": "node scripts/build-editor-schema.mjs",
     "protect:record": "eleventy && node scripts/check-site.mjs --record",
-    "editor:dev": "node scripts/editor-dev.mjs"
+    "editor:dev": "node scripts/editor-dev.mjs",
+    "editor:coverage": "node scripts/editor-coverage.mjs"
   },
   "engines": {
     "node": ">=22.12"
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.6",
+    "nunjucks": "3.2.4",
     "parse5": "7.3.0",
     "sharp": "0.35.5",
     "yaml": "2.9.1"

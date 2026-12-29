@@ -122,8 +122,26 @@ export default {
               "label": "Note in the event",
               "type": "text",
               "required": true
+            },
+            {
+              "name": "pending_note",
+              "label": "Note for an all-day event",
+              "type": "text",
+              "required": false
             }
           ]
+        },
+        {
+          "name": "share_image",
+          "label": "Link preview photo",
+          "type": "image",
+          "required": true
+        },
+        {
+          "name": "share_alt",
+          "label": "Link preview photo description",
+          "type": "string",
+          "required": false
         },
         {
           "name": "email",
@@ -145,6 +163,12 @@ export default {
           "type": "object",
           "required": true,
           "fields": [
+            {
+              "name": "home_link",
+              "label": "Home link in the menu and footer",
+              "type": "string",
+              "required": true
+            },
             {
               "name": "copy_address",
               "label": "Copy address button",
@@ -478,7 +502,7 @@ export default {
             },
             {
               "name": "photo",
-              "label": "Main photo",
+              "label": "Cover photo",
               "type": "image",
               "required": true
             },
@@ -487,6 +511,19 @@ export default {
               "label": "Photo description",
               "type": "string",
               "required": true
+            },
+            {
+              "name": "focus",
+              "label": "Cover photo crop",
+              "type": "select",
+              "required": true,
+              "options": [
+                "center",
+                "high",
+                "low",
+                "left"
+              ],
+              "default": "center"
             }
           ]
         },
@@ -507,6 +544,18 @@ export default {
               "label": "Heading",
               "type": "string",
               "required": true
+            },
+            {
+              "name": "day_message",
+              "label": "Message on the wedding day",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "after_message",
+              "label": "Message after the wedding",
+              "type": "string",
+              "required": false
             }
           ]
         },
@@ -957,9 +1006,10 @@ export default {
           "fields": [
             {
               "name": "label",
-              "label": "Small text above the title",
-              "type": "string",
-              "required": true
+              "label": "Previous heading",
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "title",
@@ -969,9 +1019,10 @@ export default {
             },
             {
               "name": "subtitle",
-              "label": "Text under the title",
-              "type": "text",
-              "required": false
+              "label": "Previous introduction",
+              "type": "hidden",
+              "required": false,
+              "preserved": "text"
             }
           ]
         },
@@ -999,14 +1050,16 @@ export default {
             {
               "name": "title",
               "label": "Heading",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "box_heading",
               "label": "Box heading",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "items",
@@ -1045,8 +1098,9 @@ export default {
             {
               "name": "label",
               "label": "Small text",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "title",
@@ -1057,14 +1111,16 @@ export default {
             {
               "name": "subtitle",
               "label": "Intro text",
-              "type": "text",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "text"
             },
             {
               "name": "box_heading",
               "label": "Box heading",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "items",
@@ -1175,8 +1231,9 @@ export default {
             {
               "name": "venue",
               "label": "Label: Venue",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "address",
@@ -1635,6 +1692,98 @@ export default {
               "required": true
             }
           ]
+        },
+        {
+          "name": "labels",
+          "label": "Reply form wording",
+          "type": "object",
+          "required": true,
+          "fields": [
+            {
+              "name": "reply_by",
+              "label": "Reply-by introduction",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "code",
+              "label": "Invitation code label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "find",
+              "label": "Find invitation button",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "reset",
+              "label": "Change invitation button",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "email",
+              "label": "Email label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "dietary",
+              "label": "Dietary question",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "dance",
+              "label": "Dance request",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "note",
+              "label": "Message for you",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "send",
+              "label": "Send button",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "guest_name",
+              "label": "Guest name label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "meal",
+              "label": "Meal question",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "help",
+              "label": "Contact introduction",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "email_us",
+              "label": "Contact link",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "fallback",
+              "label": "Help if the form cannot open",
+              "type": "string",
+              "required": true
+            }
+          ]
         }
       ]
     },
@@ -1798,7 +1947,7 @@ export default {
               "label": "Registry link",
               "type": "string",
               "required": true,
-              "pattern": "^https?://\\S+$",
+              "pattern": "^https://[^/\\s]+(?:/\\S*)?$",
               "patternMessage": "Paste the full web address, starting with https://"
             },
             {
@@ -1851,7 +2000,7 @@ export default {
               "label": "Fund page link",
               "type": "string",
               "required": false,
-              "pattern": "^https?://\\S+$",
+              "pattern": "^https://[^/\\s]+(?:/\\S*)?$",
               "patternMessage": "Paste the full web address, starting with https://"
             },
             {
@@ -1952,9 +2101,10 @@ export default {
           "fields": [
             {
               "name": "label",
-              "label": "Small text above the title",
-              "type": "string",
-              "required": true
+              "label": "Previous heading",
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "title",
@@ -1964,15 +2114,16 @@ export default {
             },
             {
               "name": "subtitle",
-              "label": "Text under the title",
-              "type": "text",
-              "required": false
+              "label": "Previous introduction",
+              "type": "hidden",
+              "required": false,
+              "preserved": "text"
             }
           ]
         },
         {
           "name": "walk",
-          "label": "Local recommendation",
+          "label": "River walk",
           "type": "object",
           "required": true,
           "fields": [
@@ -2032,8 +2183,9 @@ export default {
             {
               "name": "label",
               "label": "Small text",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "title",
@@ -2051,13 +2203,14 @@ export default {
               "name": "hotel_name",
               "label": "Hotel name",
               "type": "string",
-              "required": true
+              "required": false
             },
             {
               "name": "badge",
               "label": "Badge text",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "hotel_details",
@@ -2082,7 +2235,7 @@ export default {
               "label": "Booking link",
               "type": "string",
               "required": false,
-              "pattern": "^https?://\\S+$",
+              "pattern": "^https://[^/\\s]+(?:/\\S*)?$",
               "patternMessage": "Paste the full web address, starting with https://"
             }
           ]
@@ -2108,8 +2261,9 @@ export default {
             {
               "name": "empty_text",
               "label": "Message when no hotels are listed",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "hotels",
@@ -2146,7 +2300,7 @@ export default {
                   "label": "Website",
                   "type": "string",
                   "required": false,
-                  "pattern": "^https?://\\S+$",
+                  "pattern": "^https://[^/\\s]+(?:/\\S*)?$",
                   "patternMessage": "Paste the full web address, starting with https://"
                 }
               ]
@@ -2162,8 +2316,9 @@ export default {
             {
               "name": "label",
               "label": "Small text",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "title",
@@ -2220,8 +2375,9 @@ export default {
             {
               "name": "label",
               "label": "Small text",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "title",
@@ -2237,9 +2393,10 @@ export default {
               "fields": [
                 {
                   "name": "icon",
-                  "label": "Icon",
-                  "type": "select",
-                  "required": true,
+                  "label": "Previous icon",
+                  "type": "hidden",
+                  "required": false,
+                  "preserved": "select",
                   "options": [
                     "sun",
                     "car",
@@ -2289,8 +2446,9 @@ export default {
             {
               "name": "to_be_announced",
               "label": "Text when there is no deadline yet",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "book_your_room",
@@ -2301,8 +2459,9 @@ export default {
             {
               "name": "booking_link_coming_soon",
               "label": "Text when there is no booking link yet",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "visit_website",
@@ -2665,8 +2824,9 @@ export default {
             {
               "name": "label",
               "label": "Small text",
-              "type": "string",
-              "required": true
+              "type": "hidden",
+              "required": true,
+              "preserved": "string"
             },
             {
               "name": "title",

@@ -4,6 +4,7 @@
 //
 // Times are US Eastern. With no start time set, it's an all-day event.
 import fs from "node:fs";
+import { ceremonyIndices } from "../admin/context.js";
 
 const SITE_URL = "https://jeffandpaige.net";
 const TZ = "America/New_York";
@@ -52,8 +53,11 @@ function fold(line) {
   return out.join("\r\n ");
 }
 
-export default function () {
-  const site = JSON.parse(fs.readFileSync(new URL("./site.json", import.meta.url), "utf8"));
+export default function calendarFor({ site, details } = {}) {
+  site ??= JSON.parse(fs.readFileSync(new URL("./site.json", import.meta.url), "utf8"));
+  details ??= JSON.parse(fs.readFileSync(new URL("./details.json", import.meta.url), "utf8"));
+  const { row, event } = ceremonyIndices({ details });
+  const confirmed = details.ceremony.items[row]?.value?.trim() || details.schedule.events[event]?.time?.trim();
   const cal = site.calendar || {};
   const [y, mo, d] = String(site.wedding_date).split("-").map(Number);
   const v = site.venue || {};
@@ -78,7 +82,7 @@ export default function () {
 
   const description = [
     cal.description,
-    allDay ? "Ceremony time to come; we'll post it on the website." : "",
+    allDay && !confirmed ? cal.pending_note : "",
     SITE_URL,
   ].filter(Boolean).join("\n\n");
 

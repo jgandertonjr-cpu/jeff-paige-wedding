@@ -924,7 +924,7 @@ main p a:not(.btn):hover,
 .hero__actions { order: 7; margin-top: var(--space-6); max-width: 100%; }
 .hero__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
 .hero__note { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--fs-sm); }
-.hero__photo img { object-position: center 40%; }
+.hero__photo img:not([class]) { object-position: center 40%; }
 
 /* ── Essentials — Details, Travel, Registry, RSVP as a small ruled table.
       Pinned to the bottom of
@@ -2629,6 +2629,7 @@ main .form-success .section-ornament { display: block; }
   object-position: center 52%;
 }
 /* The CMS "Photo crop" choices, for this wide frame */
+.registry-photo img.img-focus-low { object-position: center bottom; }
 .registry-photo img.img-focus-high { object-position: center 25%; }
 .registry-photo img.img-focus-left { object-position: 18% 52%; }
 @media (min-width: 768px) {

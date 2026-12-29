@@ -1,5 +1,6 @@
 // A local server for testing the website editor end to end, with no GitHub
 // and no Netlify.   npm run editor:dev   (then open http://localhost:8081/admin/)
+//   npm run editor:dev -- --isolated   new folder, leaving every earlier copy alone
 //   node scripts/editor-dev.mjs --reset   starts again from a fresh copy of the site
 //
 // All editor writes go to a copy of the site in .editor-local/work/, never to the
@@ -232,18 +233,27 @@ async function sendWeb(res, response) {
   res.end(Buffer.from(await response.arrayBuffer()));
 }
 
-async function sendFile(res, method, found) {
+async function sendFile(res, method, found, previewRoot = "") {
   if (!found.file) {
     res.writeHead(404, { "content-type": found.type });
     return res.end("Not found");
   }
-  const body = await fs.readFile(found.file);
+  let body = await fs.readFile(found.file);
+  // Netlify gives previews their own origin. In the local subfolder, keep
+  // root-relative assets, calendar downloads and 404 links in that preview.
+  if (previewRoot && found.type.startsWith("text/html")) {
+    body = Buffer.from(body.toString().replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${previewRoot}/`));
+  }
   res.writeHead(found.status, { "content-type": found.type, "content-length": body.length, "cache-control": "no-store" });
   res.end(method === "HEAD" ? undefined : body);
 }
 
 async function main() {
-  const localDir = path.join(ROOT, ".editor-local");
+  const baseDir = path.join(ROOT, ".editor-local");
+  const isolated = process.argv.includes("--isolated");
+  await fs.mkdir(baseDir, { recursive: true });
+  const localDir = isolated ? await fs.mkdtemp(path.join(baseDir, "session-")) : baseDir;
+  console.log("editor-dev: local session", path.relative(ROOT, localDir));
   const workDir = path.join(localDir, "work");
   const siteDir = path.join(workDir, "_site");
   const builtRoot = path.join(localDir, "previews-built");
@@ -258,9 +268,9 @@ async function main() {
     import("../netlify/editor/schema.gen.mjs"),
   ]);
 
-  const reset = process.argv.includes("--reset");
+  const reset = !isolated && process.argv.includes("--reset");
   if (reset || !(await exists(workDir))) {
-    console.log("editor-dev: making a fresh working copy of the site in .editor-local/work/");
+    console.log("editor-dev: preparing a fresh local copy");
     await fs.rm(builtRoot, { recursive: true, force: true });
     await freshCopy(workDir);
   }
@@ -316,7 +326,7 @@ async function main() {
           res.writeHead(302, { location: `/__preview/${preview[1]}/` });
           return res.end();
         }
-        return sendFile(res, req.method, resolveStatic(path.join(builtRoot, preview[1]), preview[2]));
+        return sendFile(res, req.method, resolveStatic(path.join(builtRoot, preview[1]), preview[2]), `/__preview/${preview[1]}`);
       }
       return sendFile(res, req.method, resolveStatic(siteDir, pathname));
     } catch (e) {
@@ -326,7 +336,7 @@ async function main() {
     }
   });
   await listenLocal(server, PORT);
-  console.log("editor-dev: the working copy in .editor-local/work/ keeps earlier edits until you run with --reset.");
+  console.log("editor-dev: this session writes only inside " + path.relative(ROOT, localDir));
   console.log(`editor-dev: ready at ${ORIGIN}/  (this computer only; sign in with local-test-password)`);
 }
 

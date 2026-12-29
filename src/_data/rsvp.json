@@ -51,5 +51,21 @@
   "thank_you": {
     "title": "Thank You!",
     "text": "We’ve received your reply. Thank you for letting us know!"
+  },
+  "labels": {
+    "reply_by": "Kindly reply by",
+    "code": "Invitation code",
+    "find": "Find My Invitation",
+    "reset": "Use a Different Code",
+    "email": "Your email",
+    "dietary": "Food allergies or dietary restrictions, with each guest’s name",
+    "dance": "Dance floor request",
+    "note": "A note for us",
+    "send": "Send Reply",
+    "guest_name": "Guest’s full name",
+    "meal": "Meal choice",
+    "help": "Questions?",
+    "email_us": "Email us",
+    "fallback": "Please email us if you can’t open your invitation here."
   }
 }

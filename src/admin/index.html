@@ -18,13 +18,21 @@
     <div class="scroller" id="scroller">
       <header class="band">
         <div class="band-inner">
-          <p class="monogram">Jeff <span class="amp">&amp;</span> Paige</p>
-          <h1 class="subtitle">Change the website</h1>
+          <div class="brand">
+            <p class="monogram">Jeff <span class="amp">&amp;</span> Paige</p>
+            <h1 class="subtitle">Website editor</h1>
+          </div>
           <nav class="links" id="links" aria-label="Editor" hidden>
-            <button type="button" class="link" id="recent-toggle" aria-expanded="false" aria-controls="recent">Recent changes</button>
-            <a class="link" href="/admin/guide/">How this works</a>
-            <a class="link" href="/admin/rsvps/">Invitations &amp; RSVPs</a>
-            <button type="button" class="link" id="sign-out">Sign out</button>
+            <button type="button" class="link" id="recent-toggle" aria-expanded="false" aria-controls="recent">History</button>
+            <details class="tools" id="tools">
+              <summary class="link">More</summary>
+              <div class="tools-menu">
+                <a href="/" target="_blank" rel="noopener">View guest site</a>
+                <a href="/admin/guide/">Editing guide</a>
+                <a href="/admin/rsvps/">Invitations &amp; RSVPs<small>Private · Saves take effect immediately</small></a>
+                <button type="button" id="sign-out">Sign out</button>
+              </div>
+            </details>
           </nav>
         </div>
       </header>
@@ -64,7 +72,7 @@
       <div class="tray-bar-inner">
         <button type="button" class="tray-open" id="tray-open">
           <span class="tray-count" id="tray-count">1 change ready</span>
-          <span class="tray-see">See the list</span>
+          <span class="tray-see">Edit or discard</span>
         </button>
         <button type="button" class="btn btn-dark tray-review" id="tray-review">Review</button>
       </div>

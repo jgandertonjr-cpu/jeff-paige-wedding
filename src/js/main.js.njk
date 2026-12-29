@@ -171,16 +171,24 @@ eleventyExcludeFromCollections: true
     /* Days only — the page shows one quiet number, so it is checked once a
        minute rather than ticking every second. */
     function update() {
-      var diff = target - Date.now();
+      var now = Date.now();
+      var diff = target - now;
       containers.forEach(function (el) {
         if (diff <= 0) {
-          el.innerHTML = '<p class="countdown__message">Today\'s the day!</p>';
+          var after = now > Date.parse(el.dataset.dayEnd);
+          var message = qs('.countdown__message', el);
+          if (!message) {
+            message = document.createElement('p');
+            message.className = 'countdown__message';
+            el.replaceChildren(message);
+          }
+          message.textContent = (after && el.dataset.afterMessage) || el.dataset.dayMessage;
+          if (after || !el.dataset.afterMessage) clearInterval(timer);
           return;
         }
         /* Rounded up, so the last day before the wedding reads 1, not 0 */
         set(el, '[data-days]', String(Math.ceil(diff / 86400000)));
       });
-      if (diff <= 0) clearInterval(timer);
     }
 
     var timer = setInterval(update, 60000);
