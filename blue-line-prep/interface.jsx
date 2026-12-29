@@ -97,10 +97,11 @@ function CheckBox({checked,onToggle,name,disabled}){
   );
 }
 
-function ExItem({item,checked,onToggle,isOpen,onOpen,isNext,readOnly}){
+function ExItem({item,checked,onToggle,isOpen,onOpen,isNext,readOnly,loadView}){
   const ex=strengthHow10(item);
   if(!ex)return null;
   const d=doseParts(item.sr||ex.sr);
+  const stop=loadView?.a&&!loadView.a.done&&loadView.a.wt==null;
   return(
     <div className={"ex"+(isOpen?" open":"")+(checked?" done":"")+(isNext?" is-next":"")}>
       <div className="ex-row">
@@ -108,12 +109,17 @@ function ExItem({item,checked,onToggle,isOpen,onOpen,isNext,readOnly}){
         <button className="ex-main" onClick={onOpen} aria-expanded={isOpen}>
           <span className={"kind k-"+(kindOf(item.id)||"none")}>{kindWord(item.id)}{item.opt?" · Optional":isNext?" · Up next":""}</span>
           <span className="ex-n">{ex.n}</span>
-          <span className={"ex-d"+(d.big?"":" long")}>{d.main}</span>
-          {d.rest&&<span className={"ex-x"+(isOpen?"":" clamp")}>{d.rest}</span>}
+          {loadView?.a&&<span className="ex-load12">{loadView.a.text}{!loadView.a.done&&loadView.a.wt!=null?" · "+loadView.a.label:""}</span>}
+          {loadView?.free&&<span className="ex-load12">Bodyweight · no added weight</span>}
+          {stop?<span className="ex-x">{loadView.a.reason}</span>:<span className={"ex-d"+(d.big?"":" long")}>{d.main}</span>}
+          {!stop&&d.rest&&<span className={"ex-x"+(isOpen?"":" clamp")}>{d.rest}</span>}
           <span className="chev" aria-hidden="true"><Chev/></span>
         </button>
       </div>
-      {isOpen&&<div className="ex-c">{ex.c}</div>}
+      {isOpen&&<div className="ex-c">
+        {loadView?.a&&!isNext&&<LiftTool12 {...loadView}/>}
+        {ex.c}
+      </div>}
     </div>
   );
 }
@@ -430,6 +436,108 @@ function CoachLog11({m,update,valid,past,assessment}){
   </Fold>;
 }
 
+function LoadReadout12({a,innerRef}){
+  if(!a)return null;
+  return <div className="load12" aria-live="polite" aria-atomic="true" ref={innerRef} tabIndex={-1}>
+    <div className="load-head12"><span>{a.label}</span>{a.count>0&&a.wt!=null&&<span>Set {a.count+1} of {a.m.n}</span>}</div>
+    <strong>{a.text}</strong>
+    {a.wt!=null&&<div className="fine">{a.m.name}</div>}
+    {a.target&&<div className="target12">{a.target}</div>}
+    {a.setup&&<div className="plates12">{a.setup}</div>}
+    <div className="fine">{a.reason}</div>
+    {a.wt!=null&&a.count>0&&a.m.paired&&<div className="plates12">Finish the paired round and rest before repeating.</div>}
+    {a.lastText&&<div className="prev12">Last · {a.lastText}</div>}
+  </div>;
+}
+
+function SetForm12({m,a,save,feedback,manual=false}){
+  const [wt,setWt]=useState(""),[reps,setReps]=useState(""),[left,setLeft]=useState(""),[error,setError]=useState("");
+  const weightInput=useRef(null);
+  const submit=()=>{
+    const num=+wt,count=+reps,effort=+left;
+    if(wt.trim()===""||num<(m.unloaded?0:.25)||!Number.isFinite(num)||num>(m.unit==="bar"?1200:200)||!Number.isInteger(num*4))
+      return setError("Check the actual weight in pounds. Use quarter-pound steps or larger.");
+    if(!Number.isInteger(count)||count<1||count>(m.carry?200:40))return setError(m.timed?"Enter seconds completed.":m.carry?"Enter metres completed per side.":"Enter the clean reps in this set.");
+    if(left.trim()===""||!Number.isInteger(effort*2)||effort<0||effort>5)return setError("Enter a number from 0 to 5. Half steps are OK.");
+    if(!save(m,num,count,effort))return setError("The day changed. Reopen Today before logging.");
+    setWt("");setReps("");setLeft("");setError("");
+    weightInput.current?.focus();
+  };
+  return <div className="setbox12" role="group" aria-label={m.name+" work set"}>
+    {!manual&&<div className="fine">Logging <b>{m.name}</b>. For a substitute, select the matching exercise in Records.</div>}
+    {!manual&&a?.count>0&&<div className="fine">{a.count} of {m.n} work sets logged. Keep the planned rest.</div>}
+    <div className="quick10">
+      <label className="lab">{units12[m.unit]}
+        <input ref={weightInput} className="inp" aria-label={"Weight in pounds · "+units12[m.unit]} inputMode="decimal" type="number" min={m.unloaded?0:.25} step=".25" value={wt} onChange={e=>setWt(e.target.value)} placeholder={a?.wt!=null?String(a.wt):"lb"}/>
+      </label>
+      <label className="lab">{m.timed?(m.k==="carry"?"Seconds":"s per side"):m.carry?"m per side":m.side?"Reps / side":"Reps"}
+        <input className="inp" aria-label={m.timed?(m.k==="carry"?"Seconds":"Seconds per side"):m.carry?"Metres per side":m.side?"Repetitions per side":"Repetitions"} inputMode="numeric" type="number" min="1" step="1" value={reps} onChange={e=>setReps(e.target.value)} placeholder={a?.wt!=null?String(a.reps):"—"}/>
+      </label>
+      <label className="lab">{m.carry?"Ease 0–5":"Reps left"}
+        <input className="inp" inputMode="decimal" type="number" min="0" max="5" step=".5" value={left} onChange={e=>setLeft(e.target.value)} placeholder="0–5"/>
+      </label>
+      {a?.wt!=null&&<button className="btn-ghost sm" onClick={()=>setWt(String(a.wt))}>Use {a.text}</button>}
+      {error&&<div role="alert" className="warn12">{error}</div>}
+      <button className="btn" onClick={submit}>Save set</button>
+    </div>
+    <div className="fine">{m.carry?"Log one round at a time. Rate your grip and posture. 0 means failing, 3 means steady and 5 means very easy.":"Log work sets only. Enter clean reps left, up to 5. For two sides, log once using the weaker side."}</div>
+    {feedback}
+  </div>;
+}
+function LiftTool12({a,live,save,feedback}){
+  const [open,setOpen]=useState(false),readout=useRef(null),wasLogging=useRef(false);
+  useEffect(()=>{
+    if(wasLogging.current&&a?.wt==null)readout.current?.focus();
+    wasLogging.current=open&&a?.wt!=null;
+  },[open,a?.wt]);
+  if(!a)return null;
+  return <>
+    <LoadReadout12 a={a} innerRef={readout}/>
+    {live&&!a.done&&a.wt!=null&&<>
+      <button className="btn-ghost wide record-action" aria-expanded={open} onClick={()=>setOpen(!open)}><Ink name="log" size={16}/>{open?"Close set log":"Log set "+(a.count+1)+" of "+a.m.n}</button>
+      {open&&<SetForm12 key={a.m.k} m={a.m} a={a} save={save} feedback={feedback}/>}
+    </>}
+    {a.wt==null&&feedback}
+  </>;
+}
+function Equipment12({rack,apply}){
+  const draft=x=>({bar:String(x.bar),pairs:x.pairs.join(", "),fixed:x.fixed.join(", "),adjustable:x.adjustable.join(", ")});
+  const [inputs,setInputs]=useState(()=>draft(rack.gear)),[msg,setMsg]=useState("");
+  const commit=()=>{
+    const list=s=>s.trim()?s.trim().split(/[,\s]+/).map(Number):[];
+    const gear={bar:Number(inputs.bar),pairs:list(inputs.pairs),fixed:list(inputs.fixed),adjustable:list(inputs.adjustable)};
+    if(!validRack12(gear))return setMsg("Use positive pounds up to 150 in quarter-pound steps and include at least one dumbbell weight.");
+    apply(gear);setMsg("Equipment applied. Check the save status before leaving.");
+  };
+  return <div className="coach-fields">
+    <div className="fine">All weights in pounds. List each plate on one side of the bar, including duplicates. List each available dumbbell weight once per type. The default assumes 5 lb adjustable steps. Edit the list to match the dial.</div>
+    {[["bar","Empty bar"],["pairs","Plates on one side"],["fixed","Fixed dumbbells"],["adjustable","Adjustable dumbbells · available settings"]].map(([k,label])=>
+      <label key={k}>{label}<input className="inp" value={inputs[k]} onChange={e=>{const v=e.target.value;setInputs(s=>({...s,[k]:v}));setMsg("")}}/></label>)}
+    <button className="btn" onClick={commit}>Apply equipment</button>
+    {msg&&<div role="status" className="fine">{msg}</div>}
+  </div>;
+}
+function WeekLoads12({week,today,planOf,guide,selectDay}){
+  const groups=DAYS.map((day,d)=>{
+    const p=planOf(week,d),date=dateOf(week,d);
+    if(date<today||p.rest||p.assessment)return null;
+    const list=[...p.am,...p.pm].map(item=>guide(item,week,d,p)).filter(Boolean);
+    return list.length?{day,d,date,list}:null;
+  }).filter(Boolean);
+  if(!groups.length)return <div className="fine">No remaining eligible lifting session this week. Recovery and class work take priority. Use the week arrows to preview later sessions.</div>;
+  return <>
+    {groups.map(({day,d,date,list})=><div className="weightday12" key={d}>
+      <button className="inline-link" onClick={()=>selectDay(d)}>{day} · {fmtDate(date)} <span aria-hidden="true">→</span></button>
+      {list.map(a=><div className="weightrow12" key={a.m.k}>
+        <div>{a.m.name}<small>{a.label}{a.wt!=null&&" · "+(a.count?"Set "+(a.count+1)+" of "+a.m.n+" · ":a.m.n+" × ")+a.reps+(a.m.carry?" "+a.unit:"")+(a.m.side?" per side":"")}</small></div>
+        <strong>{a.text}</strong>
+        {a.m.unit==="bar"&&a.setup&&<div className="plates12">{a.setup}</div>}
+      </div>)}
+    </div>)}
+    <div className="fine">Open a date for plate setup and the reason for each weight. Future loads update from your log. First checks are light starting points to verify during warm-up. Use bodyweight for test reps, pull-ups and unweighted core work.</div>
+  </>;
+}
+
 function App(){
   const t0=weekOfToday();
   const[week,setWeek]=useState(t0.week);
@@ -457,10 +565,10 @@ function App(){
   const[newTestLbl,setNewTestLbl]=useState("");
   const[lifts,setLifts]=useState([]);
   const[liftK,setLiftK]=useState("squat");
-  const[liftWt,setLiftWt]=useState("");
-  const[liftReps,setLiftReps]=useState("");
-  const[liftRpe,setLiftRpe]=useState("");
-  const[liftSaved,setLiftSaved]=useState(0);
+  const[liftLimit,setLiftLimit]=useState(12);
+  const[gear12,setGear12]=useState(null);
+  const rack=useMemo(()=>rack12(gear12),[gear12]);
+  const[liftSaved,setLiftSaved]=useState(null);
   const[acad,setAcad]=useState({});
   const[acadForm,setAcadForm]=useState({type:ACAD_TYPES[0],dur:"",run:"",rpe:"",dt:"",pu:"",jumps:"",shoes:"PT shoes"});
   const[acadAssume,setAcadAssume]=useState(ACAD_ASSUME_DEFAULT);
@@ -490,12 +598,8 @@ function App(){
   const[backupMsg,setBackupMsg]=useState("");
 
   const[folds,setFolds]=useState({});
-  const[logQuick,setLogQuick]=useState(null);
-  const[quick,setQuick]=useState({wt:"",reps:"",left:""});
-  const[quickSaved,setQuickSaved]=useState(null);
   const[undo10,setUndo10]=useState(null);
-  useEffect(()=>{if(logQuick)document.querySelector(".quick10")?.scrollIntoView({block:"nearest"})},[logQuick]);
-  useEffect(()=>{setLogQuick(null);setQuickSaved(null)},[week,dow,tab]);
+  useEffect(()=>setLiftSaved(null),[week,dow,tab,liftK]);
   const F={s:folds,set:setFolds};
   const toShins10=()=>{setShinOpen(true);requestAnimationFrame(()=>{const el=document.getElementById("report-shins");el?.focus({preventScroll:true});el?.scrollIntoView({block:"start"});});};
 
@@ -544,6 +648,7 @@ function App(){
         if(d.body)setBody(b=>({...b,...d.body}));
         if(d.tests)setTests(d.tests);
         if(d.lifts)setLifts(d.lifts);
+        if(validRack12(d.gear12))setGear12(d.gear12);
         if(d.acad)setAcad(d.acad);
         if(d.acadAssume!=null)setAcadAssume(d.acadAssume);
         if(d.subs)setSubs(d.subs);
@@ -566,7 +671,7 @@ function App(){
     setLoaded(true);
   },[]);
 
-  const snap=()=>({...boot.data,v:6,programStart:localISO(START),...(course?{privateSchedule:course}:{}),done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,shortDays:preferences,coach11,status,runAct,built});
+  const snap=()=>({...boot.data,v:6,programStart:localISO(START),...(course?{privateSchedule:course}:{}),done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,gear12,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,shortDays:preferences,coach11,status,runAct,built});
 
   const snapRef=useRef(null);
   snapRef.current=snap;
@@ -595,7 +700,7 @@ function App(){
     clearTimeout(saveRef.current);
     saveRef.current=setTimeout(()=>writeNowRef.current(),600);
     return()=>clearTimeout(saveRef.current);
-  },[done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,preferences,coach11,status,runAct,built,loaded,loadErr]);
+  },[done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,gear12,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,preferences,coach11,status,runAct,built,loaded,loadErr]);
 
   useEffect(()=>{
     const flush=()=>{if(document.visibilityState==="hidden")writeNowRef.current();};
@@ -625,7 +730,7 @@ function App(){
     return()=>{document.removeEventListener("visibilitychange",onVis);window.removeEventListener("pageshow",check);window.removeEventListener("focus",check);clearInterval(iv);};
   },[]);
 
-  const e1=useMemo(()=>{const o={};LIFTS.forEach(L=>{const v=e1Track(lifts.filter(x=>x.k===L.k));if(v)o[L.k]=v;});return o;},[lifts]);
+  const e1=useMemo(()=>{const o={};LIFTS.forEach(L=>{const v=e1Track(maxHistory12(lifts,L.k));if(v)o[L.k]=v;});return o;},[lifts]);
 
   const acadWeek=useMemo(()=>{
     const o={};
@@ -641,8 +746,8 @@ function App(){
   const todayKey=isoOf(todayMid());
   const nowW=weekOfDate(todayMid());
 
-  const H=useMemo(()=>({built,done,status,subs,runAct,runLog,acad,coach11,pmPain,pmShape,amPain,flags,shinRelease,scores}),
-    [built,done,status,subs,runAct,runLog,acad,coach11,pmPain,pmShape,amPain,flags,shinRelease,scores]);
+  const H=useMemo(()=>({built,done,status,subs,runAct,runLog,acad,coach11,lifts,pmPain,pmShape,amPain,flags,shinRelease,scores}),
+    [built,done,status,subs,runAct,runLog,acad,coach11,lifts,pmPain,pmShape,amPain,flags,shinRelease,scores]);
 
   const histKey=JSON.stringify([ownDoneOf(H,nowW),runHistory9(H,todayMid())]);
   const[ownDone,runHist]=useMemo(()=>JSON.parse(histKey),[histKey]);
@@ -900,23 +1005,6 @@ function App(){
     setBody(p=>({...p,bw:String(bw),bwAt:isoOf(todayMid())}));
     setLogBW("");
   };
-  const addLift=(specific=null)=>{
-    const wtv=parseFloat(specific?quick.wt:liftWt),r=parseInt(specific?quick.reps:liftReps);
-    if(!(wtv>0&&r>0&&r<=100)){window.alert("Enter the weight and the reps of your last set.");return;}
-
-    const left=parseFloat(specific?quick.left:liftRpe);
-    if(!(left>=0&&left<=5)){window.alert("Add how many more reps you could have done on that set (0–5). Without it the app cannot tell a hard set from an easy one, and your loads would drift down.");return;}
-    const rpe=10-left;
-    if(r>10&&!window.confirm("e1RM estimates are unreliable past 10 reps. Log anyway?"))return;
-    const reNow=reentryOf(missStreakBefore(status,todayMid()));
-    setLifts(p=>[...p,{...nowStamp(),k:specific||liftK,wt:wtv,reps:r,rpe,...(reNow&&reNow.lift&&(reNow.lift.p||reNow.lift.t)?{re:true}:{})}]);
-    if(specific){
-      setQuick({wt:"",reps:"",left:""});setQuickSaved(logQuick);
-      setTimeout(()=>setQuickSaved(null),2500);return;
-    }
-    setLiftWt("");setLiftReps("");setLiftRpe("");
-    setLiftSaved(Date.now());setTimeout(()=>setLiftSaved(0),3000);
-  };
   const addAcad=()=>{
     if(dateOf(week,dow)>todayMid())return;
     const f=acadForm;
@@ -980,7 +1068,7 @@ function App(){
   const resetAll=()=>{
     if(!window.confirm("Wipe all progress? This can't be undone."))return;
     setDone({});setPmPain({});setPmShape({});setAmPain({});setFlags({});setScores([]);setWeights([]);setScreen(null);setSubs({});setRtr(null);setEfforts([]);
-    setLifts([]);setAcad({});setShortDays({});setTests([...COURSE_TESTS]);setRunLog({...SEED_RUNLOG});
+    setLifts([]);setGear12(null);setAcad({});setShortDays({});setTests([...COURSE_TESTS]);setRunLog({...SEED_RUNLOG});
     setCoach11({});setReady({});setStatus({});setRunAct({});setAcadPT({});setShinRelease(null);
     // Replace only after the full state has been serialized successfully.
   };
@@ -1036,24 +1124,66 @@ function App(){
   const headline=tab==="today"?(plan.rest?(plan.sun==="range"?"Range day":"Rest day"):plan.label||"Training"):tab==="plan"?"Training plan":tab==="fuel"?"Fuel & recovery":"Records";
   const info=plan.taper===0?"Test day":plan.taper!=null?"Taper · "+plan.taper+" days out":plan.rest?"Recovery":acd&&plan.cls==="pt"?"Academy PT":acd&&plan.cls==="class"?"Class day":ph.name;
   const preview=dayDate>todayMid();
-  const canLogSet=week>=V10_FROM&&isNow&&nextUp&&!plan.rest&&!paused&&!dayClosed&&!(nextUp.item.id==="bench"&&nextUp.item.coachName)&&["bench","ohp","squat","dl","calfSol"].includes(nextUp.item.id);
+  const lightLift12=(w,d,p)=>{
+    const key=B(w,d),r=ready[key],last=dayOf(dateOf(w,d-1)),before=B(last.w,last.d);
+    const hard=(acad[before]||[]).some(x=>+x.rpe>=8||+x.jumps>0||x.type==="Sprints / shuttles");
+    const gap=testGap9(dateOf(w,d),ctx);
+    return !!(p.short10||p.reentry||p.dl||p.taper!=null||rtr||readinessOf(r,w).k==="amber"||
+      (+r?.sleep>0&&+r.sleep<7)||hard||coach11[before]?.hard||gap.until!=null&&gap.until<=7||gap.since!=null&&gap.since<=3);
+  };
+  const guide12=(item,w=week,d=dow,p=plan)=>{
+    const key=B(w,d),day=isoOf(dateOf(w,d)),m=prescription12(item);
+    if(!m||w<V10_FROM||day<todayKey)return null;
+    const held=p.rest||p.stop11||p.impactHold||p.assessment||activeHold||p.cls==="pt"||painOn(H,key)||status[key]==="done"||
+      isMiss(status[key])||readinessOf(ready[key],w).k==="red"||CALIS_FLAGS.some((_,i)=>flags[key+"-c"+i])||
+      (w===week&&d===dow&&paused);
+    const checked=["am","pm"].some(side=>p[side].some((x,i)=>x===item&&done[key+"-"+side+"-"+i]));
+    return weightAdvice12(m,{lifts,rack,day,today:todayKey,status,light:lightLift12(w,d,p),hold:held,checked});
+  };
+  const feedback12=k=>liftSaved===k?<div role="status" className="hint10">{saveState==="saved"?"Set saved on this device.":saveState==="error"?"Not saved. Export a backup before closing.":saveState==="saving"?"Saving set…":""}</div>:null;
+  const addSet12=(movement,wt,reps,left)=>{
+    if(isoOf(todayMid())!==todayKey)return false;
+    const w=tdy.week,d=tdy.dow,key=B(w,d),p=planOf(w,d);
+    const item=[...p.am,...p.pm].find(x=>prescription12(x)?.k===movement.k);
+    const m=prescription12(item),a=m&&guide12(item,w,d,p);
+    const light=lightLift12(w,d,p)||!!m&&!a||!!a&&a.wt==null&&!a.done;
+    const extra=m&&a?{day12:key,n12:m.n,top12:m.hi}:{manual12:true};
+    const record={...nowStamp(),k:movement.k,wt,reps,rpe:10-left,unit12:movement.unit,light12:light,...extra};
+    setLifts(old=>[...old,record]);
+    setLiftSaved(movement.k);
+    return true;
+  };
+  const view12=(item,key)=>{
+    if(!coaching||!isNow&&!preview||paused||dayClosed)return null;
+    const a=guide12(item);
+    return {a,free:free12(item.id),live:isNow&&!done[key],save:addSet12,feedback:a&&feedback12(a.m.k)};
+  };
+  const logMove=move12(liftK);
+  const todayPlan12=tab==="records"?planOf(tdy.week,tdy.dow):null;
+  const logItem12=todayPlan12&&[...todayPlan12.am,...todayPlan12.pm].find(item=>prescription12(item)?.k===liftK);
+  const logAdvice12=logItem12&&guide12(logItem12,tdy.week,tdy.dow,todayPlan12);
+  // Only preview an actual scheduled movement. A Records entry never adds a workout.
+  const upcoming12=(()=>{
+    if(!todayPlan12||logAdvice12||logItem12||activeHold||todayPlan12.impactHold||todayPlan12.stop11||
+      painOn(H,B(tdy.week,tdy.dow))||isMiss(status[B(tdy.week,tdy.dow)])||todayPlan12.assessment)return null;
+    for(let i=1;i<=14;i++){
+      const date=dateOf(tdy.week,tdy.dow+i),{w,d}=dayOf(date);
+      if(w>TOTAL_WEEKS||!course&&w>=ACADEMY_WK)break;
+      const p=planOf(w,d);
+      if(p.rest||p.assessment)continue;
+      const item=[...p.am,...p.pm].find(x=>prescription12(x)?.k===liftK);
+      if(!item)continue;
+      const a=guide12(item,w,d,p);
+      if(a&&a.wt!=null)return {date,a};
+    }
+    return null;
+  })();
   const tools=<>
     <div className="tools10">
-      {canLogSet&&<button className="btn-ghost record-action" aria-expanded={logQuick===draftId} onClick={()=>{
-        if(logQuick!==draftId){setQuick({wt:"",reps:"",left:""});setQuickSaved(null)}
-        setLogQuick(logQuick===draftId?null:draftId);
-      }}><Ink name="log" size={17}/>Log last set</button>}
       {week>=V10_FROM&&!(coaching&&started)&&(isNow||preview)&&!dayClosed&&!paused&&((personal10(plan).length>0&&!plan.short10&&(plan.minutes10>15||plan.label.includes("instead of bike")))||shortDays[b])&&
         <button className="btn-ghost" aria-pressed={!!shortDays[b]} onClick={()=>setShortDays(p=>({...p,[b]:!shortDays[b]}))}><Ink name="short"/>{shortDays[b]?(week===12&&dow===1?"Show Full":"Restore plan"):"Short"}</button>}
       {isPastOrToday&&<button className="btn-ghost alert10" onClick={toShins10}><Ink name="pain"/>Shin pain</button>}
     </div>
-    {canLogSet&&logQuick===draftId&&<div className="quick10">
-      {[["wt","Weight (lb)","decimal"],["reps","Reps","numeric"],["left","Reps left","numeric"]].map(([field,label,mode])=><label key={field} className="lab">{label}
-        <input className="inp" inputMode={mode} type="number" placeholder={field==="left"?"0–5":"—"} value={quick[field]} onChange={e=>{const value=e.target.value;setQuick(p=>({...p,[field]:value}));setQuickSaved(null)}}/>
-      </label>)}
-      <button className="btn" onClick={()=>addLift(nextUp.item.id==="calfSol"?"sol":nextUp.item.id)}>{quickSaved===draftId&&saveState==="saved"?"Saved":"Save set"}</button>
-      <div className="hint10" style={{gridColumn:"1/-1"}}>Main lift only. Enter reps left from 0 to 5. Use Records to correct a log.</div>
-    </div>}
     {undo10&&undo10.b===b&&done[undo10.k]&&plan[undo10.s]?.[undo10.i]?.id===undo10.id&&
       <button className="btn-ghost undoUI" onClick={()=>{toggle(undo10.k);setUndo10(null);}}>Undo · {undo10.name}</button>}
   </>;
@@ -1221,7 +1351,7 @@ function App(){
               {plan.am.length>0&&(
                 <div>
                   <Block rows count={`${tStat.am.done}/${tStat.am.total}`} label={plan.taper!=null?"Last Touch Before The Test":isV7(week)?"Weekly Shin Check · One Minute":"Weekly Objective Screen"} color="var(--ok)" badge={plan.taper!=null?`T−${plan.taper}`:"SUNDAY"}>
-                    {plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})}
+                    {plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem loadView={view12(item,k)} readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})}
                   </Block>
                   <div style={{marginTop:10}}>
                     <Note color="var(--ok)">
@@ -1235,16 +1365,19 @@ function App(){
             <>
               {nextUp&&!plan.recorded11&&!dayClosed&&!paused?(()=>{
                 const ex=strengthHow10(nextUp.item),d=doseParts(nextUp.item.sr||ex.sr),kd=kindOf(nextUp.item.id),hk="how:"+nextUp.k,op=!!openItems[hk];
+                const v=view12(nextUp.item,nextUp.k),stop=v?.a&&!v.a.done&&v.a.wt==null;
                 return(
                   <section className="next" aria-label={preview?"Session preview":isNow?"Next exercise":"Review exercise"}>
                     <ProgressDial count={doneCount} total={totalItems}/>
                     <div className="next-k"><span>{preview?"Preview":!isNow?"Unmarked":"Up next"}</span><i/><span className={"kind k-"+(kd||"none")}>{kindWord(nextUp.item.id)}</span></div>
                     <h2 className="next-n" aria-live="polite">{ex.n}</h2>
-                    <div className={"next-d"+(d.big?"":" long")}>{d.main}</div>
-                    {d.rest&&<div className="next-x">{d.rest}</div>}
+                    {!stop&&<div className={"next-d"+(d.big?"":" long")}>{d.main}</div>}
+                    {!stop&&d.rest&&<div className="next-x">{d.rest}</div>}
+                    {v?.a?<LiftTool12 key={draftId} {...v}/>:v?.free?<div className="ex-load12">Bodyweight · no added weight</div>:null}
+                    {stop&&<div className="fine">Leave skipped work unchecked. Use the list below for remaining exercises.</div>}
                     {op&&<div className="next-c">{ex.c}</div>}
                     <div className={"next-b"+(preview?" preview":"")}>
-                      {!preview&&<button className="btn" onClick={()=>{const [,,s,i]=nextUp.k.split("-");setUndo10({k:nextUp.k,b,s,i,name:ex.n,id:nextUp.item.id});toggle(nextUp.k);setLogQuick(null);}}><Check/> DONE</button>}
+                      {!preview&&!stop&&<button className="btn" onClick={()=>{const [,,s,i]=nextUp.k.split("-");setUndo10({k:nextUp.k,b,s,i,name:ex.n,id:nextUp.item.id});toggle(nextUp.k);}}><Check/> DONE</button>}
                       <button className="btn-ghost" onClick={()=>flip(hk)} aria-expanded={op}>{op?"Hide":"How to"}</button>
                     </div>
                   </section>);
@@ -1261,7 +1394,7 @@ function App(){
               {(!isV9(week)||plan.am.length>0)&&(
               <Block rows count={tStat.am.total?`${tStat.am.done}/${tStat.am.total}`:null} label={isV9(week)?(amName==="ACADEMY PT"?amName:plan.pm.length?"First block":"Full session"):`${isV7(week)?"FIRST":"AM"} · ${plan.label}`} badge={plan.dl?(isV7(week)?"LIGHT RUN WEEK":"DELOAD"):plan.strain==="high"?"HIGH STRAIN":null}>
                 {plan.am.length>0
-                  ?plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})
+                  ?plan.am.map((item,i)=>{const k=`${b}-am-${i}`;return<ExItem loadView={view12(item,k)} readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})
                   :<div className="pad body">Nothing in this block today.</div>}
               </Block>)}
 
@@ -1276,7 +1409,7 @@ function App(){
                   </Block>
                 ):(
                   <Block rows count={tStat.pm.total?`${tStat.pm.done}/${tStat.pm.total}`:null} label={isV9(week)?(pmName==="THEN"?"Then · Lifting + core":pmName==="EVENING"?"Evening session":pmName==="BEFORE NOON"?"Before noon":"Full session"):isV7(week)?"THEN · Lifting":"PM · Second Session"} color="var(--tx)" badge={isV9(week)?(anyTime?"NO CLASS · ANY TIME":pmName==="THEN"?"SAME SESSION, OR 6+ H LATER":null):isV7(week)?"SAME SESSION, OR 6+ H LATER":"≥4–5 H AFTER AM"}>
-                    {plan.pm.map((item,i)=>{const k=`${b}-pm-${i}`;return<ExItem readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})}
+                    {plan.pm.map((item,i)=>{const k=`${b}-pm-${i}`;return<ExItem loadView={view12(item,k)} readOnly={preview||(!done[k]&&(isNow&&(paused||dayClosed)||status[b]==="sick"||status[b]==="skipped"))} key={k} item={item} checked={!!done[k]} onToggle={()=>toggle(k)} isOpen={!!openItems[k]} onOpen={()=>flip(k)} isNext={!!nextUp&&!paused&&!dayClosed&&isNow&&nextUp.k===k}/>;})}
                   </Block>
                 )}
               </div>
@@ -1574,6 +1707,20 @@ function App(){
             <p className="fine">State example for men 18–29. The college pre-test lists 13:08. Confirm the in-class cutoff and age band with staff. A date never clears symptoms.</p>
             {activeHold&&<p className="note warn" role="alert">Shin hold active. Tell staff before participating.</p>}
           </section>}
+          {week>=V10_FROM&&<Fold id="weekweights12" f={F} def title="WORKING WEIGHTS" sum="This week · weights and plate setup">
+            <WeekLoads12 week={week} today={todayMid()} planOf={planOf} guide={guide12} selectDay={d=>{pick(week,d);setTab("today")}}/>
+          </Fold>}
+          <Fold id="whyweights12" f={F} title="HOW WEIGHTS ADJUST" sum="Use your working sets and reps left">
+            {coachRows11(
+              ["Start with a warm-up.","Each exercise uses only matching records. First checks are deliberately light. Vary the warm-up to find a load that leaves the listed good reps. No extra maximum tests."],
+              ["Record every work set.","Use actual pounds and clean reps. Leave about three reps at the start. If the set is too hard, reduce the next weight. A limit set ends that exercise. Stop for pain or altered form."],
+              ["Progress in small steps.","Add a clean rep within the range. When every prescribed set reaches the top at the same load on two separate full days, take the smallest available increase up to 10%. Hold if the jump is larger."],
+              ["Recovery wins.","Short days, hard PT and nearby assessments can hold or reduce the load. Older logs are discounted after four weeks and rechecked after four months. A standalone record is useful even on a skipped day, but never earns a load increase. Future weights assume no new logs."],
+              ["Set up your equipment.","Barbell totals include the bar. Dumbbells show per hand, per knee or a single weight. Change available weights in Records. Use the matching entry if you substitute."],
+              ["Evidence and judgment.","ACSM’s 2026 review supports progressive resistance without requiring failure. Reps left are approximate. The two-session rule, discounts and starting checks are coaching choices for this program."]
+            )}
+            <div className="links12"><a href="https://pubmed.ncbi.nlm.nih.gov/41843416/" target="_blank" rel="noopener noreferrer">ACSM review</a><a href="https://pubmed.ncbi.nlm.nih.gov/38563729/" target="_blank" rel="noopener noreferrer">Reps in reserve review</a><a href="https://pubmed.ncbi.nlm.nih.gov/36199287/" target="_blank" rel="noopener noreferrer">Reps and load progression</a></div>
+          </Fold>
           <h2 className="grp">This week</h2>
           <Fold id="f6" f={F} def sum={(()=>{const w=weekSummary(week,{...ctx,planOf});return `${w.total} min planned · ${w.bike} min bike + rower`;})()} title={<>THIS WEEK'S RUNNING BUDGET</>}>
             {(()=>{
@@ -1766,43 +1913,49 @@ function App(){
             </Fold>;
           })()}
           <h2 className="grp">Log · {fmtDate(todayMid())}</h2>
-          <Fold id="f22" f={F} def sum={lifts.length?(x=>`${(LIFTS.find(L=>L.k===x.k)||{n:x.k}).n.split(" (")[0]} ${x.wt} lb × ${x.reps}`)(lifts[lifts.length-1]):"Nothing logged"} title={<>LIFT LOG · e1RM</>}>
-            <div className="fine" style={{marginBottom:12}}>Log the last main set and how many good reps remained. Estimates are references only. Increase the smallest step after two full sessions at the top of the range. Keep alternative lifts separate.</div>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6,marginBottom:10}}>
-              {LIFTS.map(L=>{const on=liftK===L.k;return(
-                <button key={L.k} onClick={()=>setLiftK(L.k)} aria-pressed={!!on} className={"opt"+(on?" on":"")}>{L.n}</button>);})}
+          <Fold id="f22" f={F} def title="LIFT LOG · WORK SETS" sum={lifts.length?lifts.length+" sets on this device":"No sets yet"}>
+            <div className="coach-fields">
+              <label>Exercise
+                <select className="inp" value={liftK} onChange={e=>setLiftK(e.target.value)}>
+                  {MOVES12.map(m=><option key={m.k} value={m.k}>{m.name}</option>)}
+                </select>
+              </label>
             </div>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
-              <input className="inp" style={{flex:1}} aria-label="Weight in pounds" value={liftWt} onChange={e=>setLiftWt(e.target.value)} type="number" inputMode="decimal" placeholder="lb"/>
-              <input className="inp" style={{flex:1}} aria-label="Repetitions" value={liftReps} onChange={e=>setLiftReps(e.target.value)} type="number" inputMode="numeric" placeholder="reps"/>
-              <input className="inp" style={{flex:1}} aria-label="Reps left" value={liftRpe} onChange={e=>setLiftRpe(e.target.value)} type="number" inputMode="decimal" placeholder="reps left"/>
-              <button className="btn" style={{gridColumn:"1 / -1"}} onClick={()=>addLift()}>LOG</button>
-            </div>
-            <div style={{marginTop:14,display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
-              {LIFTS.map(L=>{
-                const hist=lifts.filter(x=>x.k===L.k);
-                const first=hist.length?e1Of(hist[0]):null, cur=e1[L.k];
-                return(
-                  <div key={L.k} className="stat">
-                    <div className="stat-l">{L.n.split(" (")[0].toUpperCase()}</div>
-                    <div className="stat-v">{cur?Math.round(cur):"—"}</div>
-                    {cur&&first&&hist.length>1&&<div className="stat-d" style={{color:cur>=first?"var(--tx-2)":"var(--warn)"}}>{cur>=first?"+":""}{Math.round(cur-first)} lb</div>}
+            {logAdvice12&&<LoadReadout12 a={logAdvice12}/>}
+            {upcoming12&&<LoadReadout12 a={{...upcoming12.a,label:"Preview · "+fmtDate(upcoming12.date)}}/>}
+            {!logAdvice12&&<p className="fine">Log only work already performed today. {upcoming12?"The preview is for the scheduled day.":"The next matching workout will use these sets."} Barbell totals include the bar.</p>}
+            <SetForm12 manual key={liftK+todayKey} m={logMove} a={logAdvice12} save={addSet12} feedback={feedback12(liftK)}/>
+            {lifts.length>0&&<>
+              <h3 className="sublab" style={{marginTop:18}}>Recent sets</h3>
+              {lifts.map((x,idx)=>({x,idx})).slice(-liftLimit).reverse().map(({x,idx})=>{
+                const m=move12(x.k),legacy=m?.unit!=="bar"&&!x.unit12;
+                const load=m&&!legacy?loadText12(m,x.wt):String(x.wt)+" lb · previous format";
+                return <div key={idx} className="lrow">
+                  <div className="lval"><strong>{m?.name||"Other lift"}</strong> · {load} × {String(x.reps)}{m?.carry?(m.timed?" s":" m"):""}
+                    <div className="fine">{String(x.date||x.iso||"Undated")}{x.rpe!=null?" · "+left12(x)+(m?.carry?" ease":" left"):""}{x.light12?" · reduced day":x.manual12?" · standalone":""}</div>
                   </div>
-                );
+                  <button className="btn-ghost sm" onClick={()=>{if(window.confirm("Remove this mistaken set? Suggested loads will update.")){setLiftSaved(null);setLifts(p=>p.filter((_,k)=>k!==idx))}}} aria-label={"Delete set "+(idx+1)}>✕</button>
+                </div>;
+              })}
+              {liftLimit<lifts.length&&<button className="btn-ghost wide" onClick={()=>setLiftLimit(n=>n+12)}>Show older sets</button>}
+            </>}
+          </Fold>
+          <Fold id="rack12" f={F} title="EQUIPMENT" sum={rack.gear.bar+" lb bar · "+rack.bar.at(-1)+" lb total · dumbbells to "+rack.db.at(-1)+" lb"}>
+            <Equipment12 rack={rack} apply={setGear12}/>
+          </Fold>
+          <Fold id="est12" f={F} title="ESTIMATED MAXES · e1RM" sum="Historical references in pounds">
+            <div className="fine">These are estimates from previous lifts. Current work sets use the most recent matching sessions and recovery. An old calf entry without units is kept separately.</div>
+            <div style={{marginTop:14,display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
+              {LIFTS.map(L=>{
+                const hist=maxHistory12(lifts,L.k);
+                const first=hist.length?e1Of(hist[0]):null,cur=L.k==="sol"?e1Track(hist):e1[L.k];
+                return <div key={L.k} className="stat">
+                  <div className="stat-l">{L.k==="sol"?"LEGACY SOLEUS":L.n.toUpperCase()}</div>
+                  <div className="stat-v">{cur?Math.round(cur):"—"}</div>
+                  {cur&&first&&hist.length>1&&<div className="stat-d">{cur>=first?"+":""}{Math.round(cur-first)} lb</div>}
+                </div>;
               })}
             </div>
-            {liftSaved>0&&saveState==="saved"&&<div style={{marginTop:10,fontSize:12.5,fontWeight:700,color:"var(--ok)"}}>Saved ✓</div>}
-            {lifts.length>0&&(
-              <div style={{marginTop:14}}>
-                <div className="sublab" style={{marginBottom:6}}>RECENT LOGS</div>
-                {lifts.map((x,idx)=>({x,idx})).slice(-8).reverse().map(({x,idx})=>(
-                  <div key={idx} className="lrow" style={{alignItems:"center",justifyContent:"space-between"}}>
-                    <span className="lval"><strong style={{color:"var(--tx)"}}>{(LIFTS.find(L=>L.k===x.k)||{n:x.k}).n.split(" (")[0]}</strong> · {x.wt} lb × {x.reps}{x.rpe!=null?` · ${10-x.rpe} left`:""} · {x.date||x.iso}{isEasyLog(x)?<span style={{color:"var(--tx-3)"}}> · easy week: kept, only counts until a build-week log exists</span>:null}</span>
-                    <button className="btn-ghost sm" onClick={()=>{if(window.confirm("Delete this lift log?"))setLifts(p=>p.filter((_,k)=>k!==idx));}} aria-label="delete">✕</button>
-                  </div>
-                ))}
-              </div>
-            )}
           </Fold>
           <Fold id="f21" f={F} sum={`Push-ups ${latest("pushups")??"—"} · sit-ups ${latest("situps")??"—"}${latest("run15")?` · 1.5 mile ${latest("run15")}`:""}`} title={<>LOG A TEST</>}>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
