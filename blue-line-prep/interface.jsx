@@ -244,6 +244,192 @@ function Welcome(){
  </main>;
 }
 
+function coachRows11(...rows){
+  return rows.map(([lead,text])=>(
+    <div className="lrow" key={lead}><p className="lval"><strong>{lead}</strong> {text}</p></div>
+  ));
+}
+
+function CoachGuide11(){
+  const [s,set]=useState({});
+  const f={s,set};
+  return(<>
+    <h2 className="grp">Academy training guide</h2>
+    <Fold id="stop11" f={f} title="WHEN TO STOP" sum="Shin symptoms, illness or restrictions override every session and test">
+      <p className="note warn"><strong>Shin pain during, later or on waking?</strong> Stop impact and loaded legs, including marches, obstacles and test warm-ups. Only log symptoms when they occur.</p>
+      {coachRows11(
+        ["Before exertion","tell staff when and where it started, how walking feels and any restrictions. Follow reporting rules. No exertion while restricted."],
+        ["Get assessed","before impact if pain recurs. Seek prompt care for focal tenderness, swelling, limping, worsening pain or pain walking, resting or at night. Severe sudden pain or inability to bear weight needs urgent care."],
+        ["Return with clearance.","Follow clinician and academy directions. Walk pain-free first, then walk-jog on separated days. Check the next morning. Build easy duration before speed. Stop if symptoms return."],
+        ["Illness.","Rest with fever or systemic illness. Notify staff. Stop and seek care for chest pain, unusual breathlessness, dizziness or palpitations."]
+      )}
+    </Fold>
+    <Fold id="choose11" f={f} title="FULL, SHORT OR REST" sum="Choose once before you start. Count class work first.">
+      {coachRows11(
+        ["Rest","after PT at 8/10 or harder, heavy sprints, PT plus tactics, late driving or two nights under seven hours. Skip if drowsy or under 15 minutes free."],
+        ["Short","for ordinary fatigue, exams or 15–30 minutes free. After one short night, use easy cycling or seated upper work. No hard legs the day after hard training."],
+        ["Full","only if recovered, walking normally and clear on recent load. Cap at 45 minutes including setup and cleanup. Choose one session before starting. Let missed work go."],
+        ["Count once.","Separate PT and personal running. Include jogging, exclude walking. Record the longest unbroken stretch separately. Blank means unknown. Zero means none."],
+        ["Extra impact","must fit the week and every seven-day window containing it, including future PT. Leave a clear day either side and 48 hours around hard legs, speed, jumps or hard mats. Hold if uncertain. Flag overload to staff."]
+      )}
+    </Fold>
+    <Fold id="run11" f={f} title="EASY RUNNING AND PACE" sum="Build continuous time first. Replace part of a run to practice speed.">
+      {coachRows11(
+        ["Easy means full sentences.","If eligible and only duration is uncertain, jog 4 × 3 minutes at 3–4/10. Walk 5 minutes before, 1 between and 3 after. Log 12 running minutes, longest 3."],
+        ["After two clean repeats","with normal mornings, move to 2 × 6 minutes, then 12, 15, 18 and 20 continuous. Repeat each step twice. Shorten after unplanned walking."],
+        ["After 7–13 days away","restart shorter and easy. After 14 days, review why. If well and eligible, try 16 minutes including walks. Follow clearance rules after illness or injury."],
+        ["Before speed","complete two separated 20-minute continuous easy runs in 14 days with two stable weeks and normal mornings. No holds, graded return, hard PT running that week or full test within seven days either side."],
+        ["Replace part of one run per week at most.","Move for 3 minutes, run easy for 8–10 and walk 3–5 afterward. Include warm-up in proven running time. Stop for pain, strained form or fading splits."],
+        ["Choose one.","If the 1.5-mile margin is thin, start with 2 × 60 seconds at 6/10. For missing 300 m practice, try 2 × 10 seconds of relaxed builds on track instead. Walk 2 minutes between efforts. No solo trials."],
+        ["First lap.","Multiply recent comparable 1.5-mile seconds by 400/2414 for 400 m or divide by six for 440 yd. Six metric laps leave about 14 m. On a treadmill, go by effort."]
+      )}
+    </Fold>
+    <Fold id="practice11" f={f} title="CALLED REPS AND STRENGTH" sum="Practice before pressing. Keep three good reps in reserve.">
+      {coachRows11(
+        ["15 minutes with a caller.","Warm up for 3 minutes. Spend 4 on sit-ups, 4 on push-ups and 4 on corrections and cleanup. Do 2 × 15 seconds each with 60–90 seconds rest. Skip movements covered in PT."],
+        ["Missed rep?","The caller repeats the last valid number. Fix one thing and make the next rep clean. Stop on repeated errors. Without a holder, rehearse positions unjudged."],
+        ["After two clean practices","with normal mornings, add one valid rep to one bout or extend to 30 seconds at the same rhythm."],
+        ["Lift when rested.","Practice before pressing. Leave three clean reps in reserve. Keep a press and pull. Alternate squat and hinge across total-body sessions, 48 hours clear of hard legs and tests."],
+        ["Add one rep","at the same effort. Reach the top of the range twice before the smallest load increase. Drop accessories first. Stop painful lifts."]
+      )}
+    </Fold>
+
+    <h2 className="grp">Assessment day</h2>
+    <Fold id="standards11" f={f} title="PASS LINES AND TRAINING TARGETS" sum="Provisional Pennsylvania example for men 18–29">
+      <p className="body"><strong>Provisional PA example for men 18–29.</strong> Pass each event. The state lists 35 sit-ups, 300 m in 62.1 seconds, 26 push-ups and 1.5 miles in 13:16. Plan for the stricter 13:08 college pre-test time until staff confirm the class cutoff and age band.</p>
+      {coachRows11(
+        ["Example coaching goals","in test order. Reps are minimums and times are maximums."],
+        ["Initial","40 sit-ups · 59 s · 34 push-ups · 12:40"],
+        ["Midterm","42 sit-ups · 58 s · 36 push-ups · 12:35"],
+        ["Final","44 sit-ups · 57 s · 38 push-ups · 12:30"],
+        ["Comfort takes two days.","Meet the target twice under comparable judging, once in order after preceding events. Look for clean form, even pacing and normal next mornings. A capped result proves only the accepted count. Never combine days into a pass."]
+      )}
+    </Fold>
+    <Fold id="card11" f={f} title="FOUR EVENTS IN ORDER" sum="Touch both ends · Run through · Stay straight · Let the pack go">
+      <p className="body"><strong>Follow the examiner.</strong> All four within two hours, at least five minutes apart. Each rep event lasts up to one minute. Rest only at the top. Stop when directed.</p>
+      {coachRows11(
+        ["1 · Sit-ups.","Start down, feet flat and held, knees near 90°, fingers interlocked behind head. Hips down, neck neutral. Elbows to knees, blades to mat. Resting down ends it."],
+        ["2 · 300 m.","Accelerate smoothly, relax on the bend and run through the line."],
+        ["3 · Push-ups.","Start up, palms just wider than shoulders, fingers forward. Stay straight. Lower to the examiner’s marker or 90° elbows, then fully extend. Hands and toes stay planted."],
+        ["4 · 1.5 miles.","Confirm laps and first split. No earphones or physical help. Let the pack go, hold steady and build late. If the first split is off, adjust gradually over the next straight."]
+      )}
+    </Fold>
+    <Fold id="rehearse11" f={f} title="REHEARSE UNDER PRESSURE" sum="Reset after a missed rep or a rushed first lap">
+      {coachRows11(
+        ["30 seconds before sit-ups.","Exhale. Check feet, fingers and hips. “I can start nervous. Elbows, blades. Listen for the count.”"],
+        ["30 seconds before running.","Relax your hands. Picture the first split. “Let them go. Settle, then hold.”"],
+        ["During a hold","picture one correction and all four events for 90 seconds. Save full efforts for official assessments."],
+        ["Partial rehearsal","replaces the skill session only when speed is eligible and both pace and builds have gone well. Use familiar distances. Allow 12 minutes for setup, mobility and 8 minutes of easy running."],
+        ["Rest at least five minutes between events.","Practice 15–30 seconds of sit-ups, a controlled 60–100 m, 15–30 seconds of push-ups and 400–800 m at familiar effort. Walk 4 minutes out. Count warm-up and both runs once."]
+      )}
+    </Fold>
+    <Fold id="finish11" f={f} title="OBSTACLES AND GRADUATION" sum="Ask for coached practice and confirm each result">
+      {coachRows11(
+        ["Staff supervision only.","Walk through belted vehicle exit, low obstacles and turns, 5 ft wall, 36 in barrier, 165 lb dummy drag and 25 lb carry. No solo attempts."],
+        ["Track each station","as unseen, coached, clean twice or staff pass. Stop for pain, unsafe landings, dizziness or failing grip. A demanding course replaces speed and hard legs."],
+        ["Missing or failed result?","Ask staff immediately about restrictions, remediation and retests. Keep all holds. No unofficial redo. Confirm the obstacle pass separately."],
+        ["After confirmed passes","recover and keep scenario days light. If graduation moves later, repeat a light week when eligible. Day 1 easy, day 3 Short total body, day 5 easy or 18 minutes cycling. Otherwise rest outside class. End at confirmed graduation."]
+      )}
+    </Fold>
+    <Fold id="review11" f={f} title="WEEKEND REVIEW" sum="What felt easier? Pair one observation with one next step.">
+      {coachRows11(
+        ["Count class first.","Look for two tolerated running days, one sustained easy stretch and two separated practices per rep event. After two weeks without easy, pace or speed practice, ask staff what’s coming."],
+        ["Replace, never stack.","Trade an eligible ride or accessory for missing practice. Drop duplicates after three PT weeks with steady results. Keep a full personal rest day."],
+        ["After each test","record all four results, rejected reps, caps, course, conditions, rests, first split and obstacle status. Check valid reps above minimum and seconds under cutoff."],
+        ["What felt easier?","Name one fact, like fixing a missed rep without rushing. If worry persists despite progress, hold the load and rehearse one cue with a caller."]
+      )}
+    </Fold>
+  </>);
+}
+
+function CoachFuel11(){
+  const [s,set]=useState({});
+  const f={s,set};
+  return(<>
+    <Fold id="pack11" f={f} title="PACK FOR CLASS AND TESTS" sum="Plan around permitted breaks and a short changeover">
+      {coachRows11(
+        ["Pack ahead.","Try oats, eggs and a banana for breakfast. Bring chicken or beans, rice, vegetables and fruit. Keep cold foods chilled."],
+        ["Before PT","try pretzels and applesauce or a bagel at a permitted break. Rehearse before test day. If lunch looks unlikely, request a morning break in advance."],
+        ["Tight changeover?","Have kit and shoes ready. Confirm travel, check-in and staff warm-up. Ask for preparation time if class overruns. Skip rushed sprints."],
+        ["Drink to thirst","at permitted breaks if sweat needs are unknown. Consider a familiar carb and electrolyte drink for heat or prolonged hard work. Avoid water loading and new stimulants."],
+        ["After training","try yogurt and cereal if dinner waits. Eat a regular meal with protein, starch and vegetables."]
+      )}
+    </Fold>
+    <Fold id="recovery11" f={f} title="ENERGY AND SLEEP" sum="Use weekly trends, uniform fit and comparable lifts">
+      {coachRows11(
+        ["Start with maintenance.","Keep three meals and a planned snack through the first assessment and three representative PT weeks. Compare weekly energy, uniform fit and strength."],
+        ["Only consider a reduction","during lighter training with good recovery and comfortable results. Keep protein and training carbs. Adjust one extra portion away from training. Review in two weeks."],
+        ["Restore food","for hard PT, test week, illness, shin symptoms, poor sleep, unusual hunger, fatigue, rapid weight loss or falling performance. Discuss persistent concerns with a sports dietitian or clinician."],
+        ["Work back from report time.","Allow for prep, travel and a buffer, then aim for 8½ hours in bed. If drowsy, skip driving and drills, tell staff and arrange a ride. If driving, pull over safely."]
+      )}
+    </Fold>
+  </>);
+}
+
+function CoachDay11({w,d,ctx,plan,update,locked,paused}){
+  const [s,set]=useState({}),f={s,set},key=B(w,d),m=ctx.H.coach11?.[key]||{},slot=plan.slot;
+  const toggle=(id,label)=><label className="toggle11"><input type="checkbox" checked={!!m[id]} onChange={e=>update(id,e.target.checked)}/>{label}</label>;
+  const select=(id,label,items)=><label>{label}<select className="inp" value={id==="speed"?m.speed||0:setting11(w,d,ctx,id)}
+    onChange={e=>update(id,+e.target.value)}>{items.map((item,i)=><option value={i} key={i}>{item}</option>)}</select></label>;
+  if(w===V11_FROM-1&&(paused||locked))return null;
+  if(w===V11_FROM-1)return <div className="coach-call">
+    {d===1?<><strong>{plan.manual10?"Easy spin · 18 minutes.":"Choose once before starting."}</strong> {plan.manual10?"Skip the boots.":"Choose Short if recovery is uncertain. Full needs fresh legs and familiar loads."} Skip if unwell. No make-up work.</>:
+      plan.impact?<><strong>Keep it conversational.</strong> Run only if your last outing, walking and first steps were pain-free. If uncertain, choose a comfortable non-impact swap or rest. No test or extra miles.</>:
+      <><strong>Protect recovery.</strong> No catch-up work or extra tests. Eat, sleep and get ready for class.</>}
+  </div>;
+  if(!slot||slot==="-"||plan.assessment||plan.cls==="pt"||paused||locked)return null;
+  const run="EePQRGBHLO".includes(slot),reps="TtUuBCGQHL".includes(slot),pace="PHRQO".includes(slot);
+  const slotName={U:"Upper",u:"Upper Short",C:"Optional called reps",T:"Total body",t:"Total Short",b:"Optional easy spin",E:"Easy",e:"Easy Short",P:"Easy or pace",B:"Easy or strength",H:"Recovery or one skill",L:"Recovery first",Q:"Easy, pace or strength",R:"Easy, pace or rehearsal",O:"Mental or partial order",G:"Called reps or Easy Short"};
+  return <Fold id="day" f={f} title="ADJUST BEFORE STARTING" sum={slotName[slot]+" · choose one session"}>
+    <div className="coach-fields">
+      <div className="fine">Only train if well, permitted and rested. Choose once. If the day gets worse, stop. Stage choices carry forward from this date. Repeat a dose twice with normal next mornings before advancing one step.</div>
+      {toggle("rest","No personal training today")}
+      {"CbL".includes(slot)&&toggle("fresh",slot==="C"?"Study done, rested and missing rep work":"Fully recovered, alert and class was light")}
+      {w>=34&&toggle("passed","Staff confirmed final and obstacle passes. Recovered and still in training.")}
+      {w===35&&toggle("delayed","Graduation is delayed beyond this date")}
+      {"UuTt".includes(slot)&&toggle("technique","Only 15 minutes available. Use called reps instead of lifting.")}
+      {"Uu".includes(slot)&&!m.technique&&toggle("total","No lower lift in 7–10 days and legs recovered. Use Total Short instead.")}
+      {"BQ".includes(slot)&&toggle("covered","Running already covered. Use strength if eligible.")}
+      {run&&toggle("gap","Missing sustained running despite light class work. Check for an eligible run.")}
+      {slot==="H"&&toggle("bike","Choose a comfortable easy bike instead of recovery lifting")}
+      {run&&select("stage","Easy stage · verified continuous minutes needed to extend",EASY11)}
+      {w===15&&d===0&&toggle("pair","Rehearse a push-up start before an eligible full easy run")}
+      {pace&&<>
+        <div className="fine">Optional speed replaces an easy run. Two separate easy 20s must be recorded in the last 14 days. No fast work near tests, during graded return or after hard PT. Pacing comes first.</div>
+        {select("speed","Practice today · only use a stage you have earned",SPEED11)}
+        {!!m.speed&&toggle("stable","Two stable weeks, normal next mornings, suitable track and no recent hard running")}
+        {m.speed===11&&toggle("paired","Pace and sprint drills both tolerated, transitions practiced and study done")}
+      </>}
+      {reps&&<>
+        {select("reps","Called rhythm · keep at least three clean reps left",["2 × 15 s","1 × 30 s","30 + 15 s","2 × 30 s","45 + 15 s"])}
+        {toggle("skipSit","Class covered sit-ups")}
+        {toggle("skipPush","Class covered push-ups")}
+      </>}
+    </div>
+  </Fold>;
+}
+
+function CoachLog11({m,update,valid,past,assessment}){
+  const [s,set]=useState({}),f={s,set};
+  return <Fold id="record" f={f} title="ONE-MINUTE LOG" sum={m.note||m.longest?"Review this day":"Longest continuous run, called counts and first split"}>
+    <div className="coach-fields">
+      <label>Longest unbroken run today · minutes
+        <input className="inp" inputMode="decimal" type="number" min="0" max="1440" step="any" value={m.longest??""}
+          onChange={e=>update("longest",e.target.value)} placeholder="Walk breaks end a segment"/>
+      </label>
+      <div className="fine">Enter total minutes separately under Academy PT or your own running. Use the longest single segment from either. Walks and rests stay out.</div>
+      {+m.longest>0&&!valid&&<div className="note warn">Confirm the total for that session first. This segment does not count toward progression yet.</div>}
+      <label className="toggle11"><input type="checkbox" disabled={!past||!valid} checked={!!m.easy} onChange={e=>update("easy",e.target.checked)}/>That segment was conversational, with normal recovery through the next morning {past?"":"(confirm tomorrow)"}</label>
+      <label className="toggle11"><input type="checkbox" checked={!!m.hard} onChange={e=>update("hard",e.target.checked)}/>Hard legs, fast work, obstacles, jumps, hard mats or loaded marching</label>
+      <label>{assessment?"Course, conditions, capped counts and staff feedback":"Reps, confidence and next step"}
+        <textarea className="inp" maxLength={700} rows={4} value={m.note||""} onChange={e=>update("note",e.target.value)}
+          placeholder="Valid / rejected sits and pushes, first split, surface, fast reps, obstacles, boots, effort, energy. What felt easier?"/>
+      </label>
+      <div className="fine">Optional and saved on this device. Use Shins for symptoms and Records for scores. Check your easy segment again tomorrow.</div>
+    </div>
+  </Fold>;
+}
+
 function App(){
   const t0=weekOfToday();
   const[week,setWeek]=useState(t0.week);
@@ -285,7 +471,8 @@ function App(){
   const[acadPT,setAcadPT]=useState({});
 
   const[ready,setReady]=useState({});
-  const[shortDays,setShortDays]=useState({});
+  const[preferences,setShortDays]=useState({});
+  const[coach11,setCoach11]=useState({});
 
   const[status,setStatus]=useState({});
   const[runAct,setRunAct]=useState({});
@@ -315,6 +502,7 @@ function App(){
   useEffect(()=>{setShinOpen(false);setWarnOpen(false);setReadyOpen(false);
     setAcadForm({type:ACAD_TYPES[0],dur:"",run:"",rpe:"",dt:"",pu:"",jumps:"",shoes:"PT shoes"});
   },[week,dow]);
+  const[capped,setCapped]=useState({});
   const[logPU,setLogPU]=useState("");
   const[logSU,setLogSU]=useState("");
   const[logRun,setLogRun]=useState("");
@@ -364,6 +552,7 @@ function App(){
         if(d.ptTemplate)setPtTemplate(d.ptTemplate);
         if(d.acadPT&&typeof d.acadPT==="object"&&!Array.isArray(d.acadPT))setAcadPT(d.acadPT);
         if(d.ready)setReady(d.ready);
+        if(d.coach11)setCoach11(d.coach11);
         if(d.shortDays&&typeof d.shortDays==='object')setShortDays(d.shortDays);
         if(d.status)setStatus(d.status);
         if(d.runAct)setRunAct(d.runAct);
@@ -377,7 +566,7 @@ function App(){
     setLoaded(true);
   },[]);
 
-  const snap=()=>({...boot.data,v:6,programStart:localISO(START),...(course?{privateSchedule:course}:{}),done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,shortDays,status,runAct,built});
+  const snap=()=>({...boot.data,v:6,programStart:localISO(START),...(course?{privateSchedule:course}:{}),done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,shortDays:preferences,coach11,status,runAct,built});
 
   const snapRef=useRef(null);
   snapRef.current=snap;
@@ -406,7 +595,7 @@ function App(){
     clearTimeout(saveRef.current);
     saveRef.current=setTimeout(()=>writeNowRef.current(),600);
     return()=>clearTimeout(saveRef.current);
-  },[done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,shortDays,status,runAct,built,loaded,loadErr]);
+  },[done,pmPain,pmShape,amPain,screen,subs,rtr,flags,shinRelease,scores,weights,efforts,runLog,body,tests,lifts,acad,acadAssume,ptDays,ptTemplate,acadPT,ready,preferences,coach11,status,runAct,built,loaded,loadErr]);
 
   useEffect(()=>{
     const flush=()=>{if(document.visibilityState==="hidden")writeNowRef.current();};
@@ -452,8 +641,8 @@ function App(){
   const todayKey=isoOf(todayMid());
   const nowW=weekOfDate(todayMid());
 
-  const H=useMemo(()=>({built,done,status,subs,runAct,runLog,acad,pmPain,pmShape,amPain,flags,shinRelease,scores}),
-    [built,done,status,subs,runAct,runLog,acad,pmPain,pmShape,amPain,flags,shinRelease,scores]);
+  const H=useMemo(()=>({built,done,status,subs,runAct,runLog,acad,coach11,pmPain,pmShape,amPain,flags,shinRelease,scores}),
+    [built,done,status,subs,runAct,runLog,acad,coach11,pmPain,pmShape,amPain,flags,shinRelease,scores]);
 
   const histKey=JSON.stringify([ownDoneOf(H,nowW),runHistory9(H,todayMid())]);
   const[ownDone,runHist]=useMemo(()=>JSON.parse(histKey),[histKey]);
@@ -471,7 +660,7 @@ function App(){
 
   const gradT=useMemo(()=>{return gradOf(testDates);},[testDates]);
   const testsD=useMemo(()=>testDates.map(t=>t.d),[testDates]);
-  const acadPlan=useMemo(()=>academyWeeks9({logged:acadLogged,ownPre:OWN_PRE,ownDone,nowW,ctx:{acadPT,status,gradT,testsD},peak:isGrad9({gradT})}),[acadLogged,ownDone,nowW,acadPT,status,gradT,testsD]);
+  const acadPlan=useMemo(()=>academyWeeks9({logged:acadLogged,ownPre:OWN_PRE,ownDone,nowW,ctx:{acadPT,status,gradT,testsD,H},peak:isGrad9({gradT})}),[acadLogged,ownDone,nowW,acadPT,status,gradT,testsD,H]);
   const nextTest=useMemo(()=>{const t=todayMid();const nx=testDates.find(x=>x.d>=t);return nx?{...nx,days:daysBetween(t,nx.d)}:null;},[testDates,todayKey]);
   const daysToTest=nextTest?nextTest.days:null;
 
@@ -496,9 +685,9 @@ function App(){
   },[runLog,measuredOwn,acadWeek,week,dtf,acadPlan,acadPT,nowW]);
 
   const screenDone=!!screen;
-  const puMax=useMemo(()=>{const r=[...scores].reverse().find(x=>x.pushups!=null);return r?r.pushups:PU_BASE;},[scores]);
-  const suMax=useMemo(()=>{const r=[...scores].reverse().find(x=>x.situps!=null);return r?r.situps:SU_BASE;},[scores]);
-  const puLogged=scores.some(x=>x.pushups!=null), suLogged=scores.some(x=>x.situps!=null);
+  const puMax=useMemo(()=>{const r=[...scores].reverse().find(x=>x.pushups!=null&&!x.capped?.pushups);return r?r.pushups:PU_BASE;},[scores]);
+  const suMax=useMemo(()=>{const r=[...scores].reverse().find(x=>x.situps!=null&&!x.capped?.situps);return r?r.situps:SU_BASE;},[scores]);
+
 
   const run15=useMemo(()=>{
     const nowW=weekOfDate(todayMid());
@@ -577,6 +766,7 @@ function App(){
     }
     return caps;
   },[ctxLite,nowTrend,runLog,status,runAct,subs,twiceNow,todayKey]);
+  const shortDays=useMemo(()=>effectiveShort11(H,preferences),[H,preferences]);
   const ctx=useMemo(()=>({...ctxLite,H,today:todayMid(),shortDays,readiness:ready,scores10:scores,screenDone,programDays,recentTT,sub:subs[B(week,dow)]||null,rtr,dtf,acadHard,acadHardWk,acadHardAny,acadPu,acadJumps,mock15,last15,...runHist,status,runCaps}),
     [ctxLite,H,todayKey,shortDays,ready,scores,screenDone,programDays,recentTT,subs,week,dow,rtr,dtf,acadHard,acadHardWk,acadHardAny,acadPu,acadJumps,mock15,last15,runHist,status,runCaps]);
 
@@ -587,7 +777,8 @@ function App(){
     const L=[...f.am.map((x,i)=>[x,`${k}-am-${i}`]),...f.pm.map((x,i)=>[x,`${k}-pm-${i}`])].filter(([x])=>!x.opt),R=L.filter(([x])=>RUNIDS.includes(x.id)||x.id==="pz"),all=Q=>Q.length>0&&Q.every(([,q])=>done[q]);
     return all(R)||all(L)?f:null;};
 
-  const liveDay=(w,d)=>{const old=built[B(w,d)];if(w<V10_FROM&&old&&(old._sub||null)===(subs[B(w,d)]||null))return old;const c=closed(w,d);if(c)return c;const k=B(w,d),f=built[k],p=buildDay(w,d,dtf(w,d),{...ctx,sub:subs[k]||null,trend:trendFor(H,w,d,tdy)});
+  const liveDay=(w,d)=>{const old=built[B(w,d)];if(w<V10_FROM&&old&&(old._sub||null)===(subs[B(w,d)]||null))return old;const c=closed(w,d);if(c&&!coachDate11(w,d))return c;const k=B(w,d),f=built[k],p=buildDay(w,d,dtf(w,d),{...ctx,sub:subs[k]||null,trend:trendFor(H,w,d,tdy)});
+    if(coachDate11(w,d)&&f&&w===tdy.week&&d===tdy.dow&&started11(H,k))return locked11(H,k,f,p);
     if(w>=V10_FROM&&f&&w===tdy.week&&d===tdy.dow&&(f._sub||null)===(subs[k]||null))return p.assessment?p:preserve10(k,f,p,done);
     if(!isV9(w)||w!==tdy.week||d!==tdy.dow||!f||(f._sub||null)!==(subs[k]||null)||runMinOf(p)>=runMinOf(f))return p;
     return ["am","pm"].every(s=>f[s].every((x,i)=>!RUNIDS.includes(x.id)||done[`${k}-${s}-${i}`]))?f:p;};
@@ -607,7 +798,7 @@ function App(){
       const day=dateOf(w,d);
       if(day>today||!course&&w>=ACADEMY_WK)break;
       const k=B(w,d),isToday=day.getTime()===today.getTime(),sub=subs[k]||null,have=built[k];
-      if(have&&(!isToday||w<V10_FROM)&&(have._sub||null)===sub)continue;
+      if(have&&(!isToday||coachDate11(w,d)&&started11(H,k)||w<V10_FROM&&(have._sub||null)===sub))continue;
       const p=liveDay(w,d);
       if(p.pre)continue;
       const rec=JSON.parse(JSON.stringify({...p,_sub:sub}));
@@ -619,6 +810,13 @@ function App(){
   const plan=useMemo(()=>planOf(week,dow),[week,dow,dtf,ctx,built,subs,done,pmPain,pmShape,amPain,flags,todayKey]);
   const tracks=useMemo(()=>keysOf(week,dow),[week,dow,dtf,ctx,built,subs,done,pmPain,pmShape,amPain,flags,todayKey]);
   const b=B(week,dow);
+  const coaching=coachDate11(week,dow),started=started11(H,b);
+  const mark=(name,value)=>{
+    if((name==="longest"||name==="extra")&&value!==""&&(runValue9(value)==null||/e/i.test(value))){
+      window.alert("Use 0 to 1440 minutes, or leave the field blank. The previous value was kept.");return;
+    }
+    setCoach11(prev=>({...prev,[b]:{...prev[b],[name]:value,...(name==="longest"?{easy:false}:{})}}));
+  };
   const ph=plan.ph||getPhase(week);
 
   const pmVal=pmPain[b]??null, amVal=amPain[b]??null, shapeVal=pmShape[b]??null;
@@ -635,41 +833,12 @@ function App(){
     activeHold?null:shinVerdict(pmVal,shapeVal,amVal,flagsHit);
   const shin=(activeHold||flagsHit>0||trend>=3||twice14||rtr!=null||iGate.k==="stop"||mGate.k==="back"||(sVerdict&&sVerdict.k==="stop"))?"flare":(trend>0||holds>0||mGate.k==="hold")?"symptomatic":"clear";
   const effortsUsed=efforts.filter(e=>e.week>=1&&e.week<ACADEMY_WK).length;
-  const testInWindow=nextTest!=null&&nextTest.days<=(nextTest.d>=dateOf(ACADEMY_WK,0)?ACAD_TAPER_WINDOW:TAPER_WINDOW);
-
   const realWk=weekOfDate(todayMid());
-  const testInWindow14=(nextTest!=null&&nextTest.days<=14)||(()=>{const n=daysBetween(todayMid(),gradT);return n>=0&&n<=14;})();
   const exAge=body.exAt?daysBetween(parseISO(body.exAt),todayMid()):null;
   const exStale=exAge==null||!(exAge>=0&&exAge<=14)||!(+body.ex>0);
 
   const sleepAge=body.sleepAt?daysBetween(parseISO(body.sleepAt),todayMid()):null;
   const sleepFresh=sleepAge!=null&&sleepAge>=0&&sleepAge<=14;
-
-  const last7=useMemo(()=>{const t=todayMid(),o=[];for(let i=0;i<7;i++){const d=new Date(t);d.setDate(d.getDate()-i);const w=weekOfDate(d),dd=(daysBetween(START,d)%7+7)%7;const r=ready[B(w,dd)];if(r)o.push(r);}return o;},[ready]);
-  const sleepMean=useMemo(()=>{const v=last7.map(r=>parseFloat(r.sleep)).filter(x=>x>0);return v.length>=3?v.reduce((a,b)=>a+b,0)/v.length:null;},[last7]);
-  const sleepUse=sleepMean!=null?sleepMean:(sleepFresh?parseFloat(body.sleep):null);
-
-  const clean14=useMemo(()=>{let w=weekOfDate(todayMid()),d=(daysBetween(START,todayMid())%7+7)%7;for(let i=0;i<14;i++){const k=B(w,d);if(Math.max(pmPain[k]??0,amPain[k]??0)>0)return false;d--;if(d<0){d=6;w--;}}return true;},[pmPain,amPain]);
-  const greenDays=last7.filter(r=>readinessOf(r).k==="green").length;
-
-  const trendSamples10=[...new Set(weights.filter(x=>x?.bw>0&&x.iso&&x.iso<=todayKey&&daysBetween(parseISO(x.iso),todayMid())<=28).map(x=>x.iso))].sort();
-  const stable10=trendSamples10.length>=6&&daysBetween(parseISO(trendSamples10[0]),parseISO(trendSamples10.at(-1)))>=14&&daysBetween(parseISO(trendSamples10.at(-1)),todayMid())<=7;
-  const loggedWeeks10=Object.keys(acadLogged).filter(i=>+i>=13&&+i<realWk&&ptOf9(+i,ctx).length&&
-    ptOf9(+i,ctx).every(d=>acadLogged[i].byDay?.[d]?.complete)).length;
-  const fuelReady10=realWk>=18&&loggedWeeks10>=3&&stable10&&body.bwAt<=todayKey&&body.bfAt<=todayKey&&!!body.bwAt&&daysBetween(parseISO(body.bwAt),todayMid())<=7&&!!body.bfAt&&daysBetween(parseISO(body.bfAt),todayMid())<=35&&!exStale&&sleepUse>=7&&
-    ["pushups","situps","t300"].every(k=>scores.some(x=>+x[k]>0&&x.iso&&x.iso<=todayKey&&daysBetween(parseISO(x.iso),todayMid())<=56))&&runAnchor9(scores,todayMid())?.fresh&&
-    !shinHold9(H,todayMid())?.active&&!load10(tdy.week,tdy.dow,ctx).over10;
-  const gateOK=clean14&&shin==="clear"&&(realWk<V10_FROM||fuelReady10);
-
-  const weakNow=suMax<38||puMax<30||!(runAnchor9(scores,todayMid())?.sec<=780)||
-    !(+([...scores].reverse().find(x=>x.t300&&x.iso<=todayKey)?.t300)<=59);
-  const carbs=carbDays9(ptOf9(realWk,{acadPT}).length);
-
-  const carbEve=testDates.map(t=>daysBetween(dateOf(realWk,0),t.d)-1).find(n=>n>=0&&n<=6&&!ptOf9(realWk,{acadPT}).includes(n));
-  const carbHi=carbEve==null?5:carbEve, carbLo=carbEve===6?5:6;
-  const nutri=useMemo(()=>!fuelReady10?null:nutrition(parseFloat(body.bw),parseFloat(body.bf),parseFloat(body.ex),(NEAT.find(x=>x.k===body.neat)||NEAT[1]).m,
-    {shin,phase:getPhase(Math.max(1,realWk)).id,wk:realWk,taper:testInWindow14,neatK:body.neat,exStale,sleep:sleepUse,gateOK,weak:weakNow}),[fuelReady10,body,shin,realWk,testInWindow14,exStale,sleepUse,gateOK,weakNow]);
-  const warnPct=nutri?nutri.warnPct:0.7;
 
   const wt=useMemo(()=>weightTrend(weights,[START,dateOf(ACADEMY_WK+2,0)]),[weights]);
 
@@ -719,7 +888,9 @@ function App(){
       if(effortsUsed>=MAX_300_EFFORTS&&!window.confirm(`You have already spent both full-effort 300m tokens before the academy (${effortsUsed}/${MAX_300_EFFORTS}). Bone fatigue life falls exponentially with strain magnitude, which is why the cap exists. Log this anyway?`))return;
       setEfforts(p=>[...p,{...st,t300}]);
     }
-    setScores(p=>[...p,{...st,pushups:pu,situps:su,run15,t300,puSp,suSp}]);
+    setScores(p=>[...p,{...st,pushups:pu,situps:su,run15,t300,puSp,suSp,
+      capped:{situps:!!su&&!!capped.situps,pushups:!!pu&&!!capped.pushups}}]);
+    setCapped({});
     setLogPU("");setLogSU("");setLogRun("");setLog300("");setLogPUsp("");setLogSUsp("");
   };
   const addWeight=()=>{
@@ -750,6 +921,7 @@ function App(){
     if(dateOf(week,dow)>todayMid())return;
     const f=acadForm;
     if(!f.dur&&!f.run)return;
+    if([f.dur,f.run,f.rpe,f.dt,f.pu,f.jumps].some(x=>!Number.isFinite(+x)||+x>1440)){window.alert("Check the minutes and counts before saving.");return;}
     if([f.dur,f.run,f.rpe,f.dt,f.pu,f.jumps].some(x=>+x<0)||+f.rpe>10||(+f.dur>0&&+f.run>+f.dur)){window.alert("Check total and run minutes, and use 0–10 for effort.");return;}
     setAcad(p=>({...p,[b]:[...(p[b]||[]),{type:f.type,dur:+f.dur||0,run:f.run===""?null:+f.run||0,rpe:+f.rpe||0,dt:+f.dt||0,pu:+f.pu||0,jumps:+f.jumps||0,shoes:f.shoes}]}));
     setAcadForm(x=>({...x,dur:"",run:"",rpe:"",dt:"",pu:"",jumps:""}));
@@ -760,7 +932,7 @@ function App(){
     const txt=JSON.stringify(snap()), name=`blue-line-prep-backup-${isoOf(todayMid())}.json`;
     try{
       const file=new File([txt],name,{type:"application/json"});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Blue Line Prep backup"});setBackupMsg("Backup shared — save it to Files or email it to yourself.");return;}
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Blue Line Prep backup"});setBackupMsg("Backup shared. Keep a secure copy in private storage.");return;}
     }catch(e){if(e&&e.name==="AbortError")return;}
     try{
       const url=URL.createObjectURL(new Blob([txt],{type:"application/json"}));
@@ -770,7 +942,7 @@ function App(){
     }catch{setBackupMsg("Could not save a file here — use Copy instead.");}
   };
   const copyData=async()=>{
-    try{await navigator.clipboard.writeText(JSON.stringify(snap()));setBackupMsg("Copied. Paste it into a note or an email to yourself.");}
+    try{await navigator.clipboard.writeText(JSON.stringify(snap()));setBackupMsg("Copied. Keep the backup in a private, secure location.");}
     catch{setBackupMsg("Copy was blocked by the browser — use Export instead.");}
   };
   const importData=file=>{
@@ -809,7 +981,7 @@ function App(){
     if(!window.confirm("Wipe all progress? This can't be undone."))return;
     setDone({});setPmPain({});setPmShape({});setAmPain({});setFlags({});setScores([]);setWeights([]);setScreen(null);setSubs({});setRtr(null);setEfforts([]);
     setLifts([]);setAcad({});setShortDays({});setTests([...COURSE_TESTS]);setRunLog({...SEED_RUNLOG});
-    setReady({});setStatus({});setRunAct({});setAcadPT({});setShinRelease(null);
+    setCoach11({});setReady({});setStatus({});setRunAct({});setAcadPT({});setShinRelease(null);
     // Replace only after the full state has been serialized successfully.
   };
 
@@ -855,7 +1027,7 @@ function App(){
   const draftId=nextUp?nextUp.k+"-"+nextUp.item.id:null;
   const isNow=isoOf(dayDate)===todayKey;
   const dayClosed=["sick","skipped","done"].includes(status[b]);
-  const paused=!!(activeHold||blockedForImpact||acadDayBlocked||plan.impactHold||calisHit||screenWall||plan.am.concat(plan.pm).some(x=>x.id==="assessmentHold"));
+  const paused=!!(plan.stop11||activeHold||blockedForImpact||acadDayBlocked||plan.impactHold||calisHit||screenWall||plan.am.concat(plan.pm).some(x=>x.id==="assessmentHold"));
   const dateView=tab==="today"||tab==="plan";
   const focusDate=dateView?dayDate:todayMid();
   const jumpToday=()=>{const t=weekOfToday();setWeek(t.week);setDow(t.dow);window.scrollTo(0,0)};
@@ -864,22 +1036,22 @@ function App(){
   const headline=tab==="today"?(plan.rest?(plan.sun==="range"?"Range day":"Rest day"):plan.label||"Training"):tab==="plan"?"Training plan":tab==="fuel"?"Fuel & recovery":"Records";
   const info=plan.taper===0?"Test day":plan.taper!=null?"Taper · "+plan.taper+" days out":plan.rest?"Recovery":acd&&plan.cls==="pt"?"Academy PT":acd&&plan.cls==="class"?"Class day":ph.name;
   const preview=dayDate>todayMid();
-  const canLogSet=week>=V10_FROM&&isNow&&nextUp&&!plan.rest&&!paused&&!dayClosed&&["bench","ohp","squat","dl","calfSol"].includes(nextUp.item.id);
+  const canLogSet=week>=V10_FROM&&isNow&&nextUp&&!plan.rest&&!paused&&!dayClosed&&!(nextUp.item.id==="bench"&&nextUp.item.coachName)&&["bench","ohp","squat","dl","calfSol"].includes(nextUp.item.id);
   const tools=<>
     <div className="tools10">
       {canLogSet&&<button className="btn-ghost record-action" aria-expanded={logQuick===draftId} onClick={()=>{
         if(logQuick!==draftId){setQuick({wt:"",reps:"",left:""});setQuickSaved(null)}
         setLogQuick(logQuick===draftId?null:draftId);
       }}><Ink name="log" size={17}/>Log last set</button>}
-      {week>=V10_FROM&&(isNow||preview)&&!dayClosed&&!paused&&((personal10(plan).length>0&&!plan.short10&&(plan.minutes10>15||plan.label.includes("instead of bike")))||shortDays[b])&&
-        <button className="btn-ghost" aria-pressed={!!shortDays[b]} onClick={()=>setShortDays(p=>({...p,[b]:!p[b]}))}><Ink name="short"/>{shortDays[b]?"Restore plan":"Short"}</button>}
+      {week>=V10_FROM&&!(coaching&&started)&&(isNow||preview)&&!dayClosed&&!paused&&((personal10(plan).length>0&&!plan.short10&&(plan.minutes10>15||plan.label.includes("instead of bike")))||shortDays[b])&&
+        <button className="btn-ghost" aria-pressed={!!shortDays[b]} onClick={()=>setShortDays(p=>({...p,[b]:!shortDays[b]}))}><Ink name="short"/>{shortDays[b]?(week===12&&dow===1?"Show Full":"Restore plan"):"Short"}</button>}
       {isPastOrToday&&<button className="btn-ghost alert10" onClick={toShins10}><Ink name="pain"/>Shin pain</button>}
     </div>
     {canLogSet&&logQuick===draftId&&<div className="quick10">
       {[["wt","Weight (lb)","decimal"],["reps","Reps","numeric"],["left","Reps left","numeric"]].map(([field,label,mode])=><label key={field} className="lab">{label}
         <input className="inp" inputMode={mode} type="number" placeholder={field==="left"?"0–5":"—"} value={quick[field]} onChange={e=>{const value=e.target.value;setQuick(p=>({...p,[field]:value}));setQuickSaved(null)}}/>
       </label>)}
-      <button className="btn" onClick={()=>addLift(nextUp.item.id==="calfSol"?"sol":nextUp.item.id)}>{quickSaved===draftId?"Saved":"Save set"}</button>
+      <button className="btn" onClick={()=>addLift(nextUp.item.id==="calfSol"?"sol":nextUp.item.id)}>{quickSaved===draftId&&saveState==="saved"?"Saved":"Save set"}</button>
       <div className="hint10" style={{gridColumn:"1/-1"}}>Main lift only. Enter reps left from 0 to 5. Use Records to correct a log.</div>
     </div>}
     {undo10&&undo10.b===b&&done[undo10.k]&&plan[undo10.s]?.[undo10.i]?.id===undo10.id&&
@@ -949,7 +1121,7 @@ function App(){
               <Note color="var(--warn)">
                 <strong className="k" style={{color:"var(--warn)"}}>Shin hold since {activeHold.at}.</strong>
                 {" "}No running, jumps, loaded leg work or impact warm-up. Tell staff before PT or an assessment.
-                {" "}{activeHold.clinical?"Seek prompt sports-medicine assessment. A clinician must clear your return.":"Wait for pain-free walking and first steps. Get checked for persistent or recurring symptoms."}
+                {" "}{activeHold.clinical||coaching?"Seek sports-medicine assessment. A clinician must clear your return.":"Wait for pain-free walking and first steps. Get checked for persistent or recurring symptoms."}
                 {" "}A scheduled test gives no clearance. Review Shins below.
               </Note>
             </div>
@@ -1002,7 +1174,7 @@ function App(){
             </div>
           )}
 
-          {plan.taper!=null&&(
+          {plan.taper!=null&&!plan.coach&&(
             <div>
               <Note>
                 <strong className="k" style={{color:"var(--test)"}}>Taper active — the written day is suspended.</strong> Nothing you add now produces adaptation; it produces fatigue. <strong style={{color:"var(--tx)"}}>The taper is not the last chance to get fitter. It is the only chance to arrive un-tired.</strong>{isAcademy(week)?<> Inside the academy the taper only cuts <em>your</em> work — the academy's PT still happens and still counts.</>:<> Volume comes down; <strong style={{color:"var(--tx)"}}>frequency and intensity do not.</strong></>}<br/><br/>
@@ -1027,7 +1199,14 @@ function App(){
             </div>
           )}
 
-          {!!plan.why10?.length&&<div className="why"><strong>Why today changed</strong>{plan.why10.join(" ")}</div>}
+          {coaching&&(isNow||preview)&&<CoachDay11 key={"adjust"+b} w={week} d={dow} ctx={ctx} plan={plan} update={mark} locked={started} paused={paused}/>}
+          {plan.assessment&&plan.coach&&!paused&&<div className="coach-call"><strong>Follow the caller.</strong> Touch both ends on sit-ups. Let the pack go on lap one. Check the test card under Plan and record the staff result in Records.</div>}
+          {plan.coach&&preview&&(plan.cls==="pt"||plan.assessment)&&<Fold id={"extra"+b} f={F} title="ADDITIONAL RUNNING" sum="Reserve a known increase before class">
+            <label className="lab">Minutes beyond the current academy estimate
+              <input className="inp" inputMode="decimal" type="number" min="0" max="1440" value={coach11[b]?.extra??""} onChange={e=>mark("extra",e.target.value)}/>
+            </label><div className="fine">Only add known extra running. Actual minutes replace the estimate when logged.</div>
+          </Fold>}
+          {!!plan.why10?.length&&!(week===12&&dow===1&&plan.manual10&&plan.label==="Easy spin")&&<div className="why"><strong>Why today changed</strong>{plan.why10.join(" ")}</div>}
           {dayClosed&&<div className="status-day"><strong>Marked {status[b]}</strong>{week>=NEW_FROM&&!plan.rest&&<button className="inline-link" onClick={()=>document.getElementById("day-status")?.scrollIntoView()}>Review status</button>}</div>}
           {plan.rest?(
             <>
@@ -1054,7 +1233,7 @@ function App(){
             </>
           ):(
             <>
-              {nextUp&&!dayClosed&&!paused?(()=>{
+              {nextUp&&!plan.recorded11&&!dayClosed&&!paused?(()=>{
                 const ex=strengthHow10(nextUp.item),d=doseParts(nextUp.item.sr||ex.sr),kd=kindOf(nextUp.item.id),hk="how:"+nextUp.k,op=!!openItems[hk];
                 return(
                   <section className="next" aria-label={preview?"Session preview":isNow?"Next exercise":"Review exercise"}>
@@ -1103,7 +1282,7 @@ function App(){
               </div>
 
               {(()=>{
-                if(activeHold||dayClosed||(!isNow&&!preview))return null;
+                if(activeHold||dayClosed||coaching&&started||(!isNow&&!preview))return null;
                 const rd=buildDay(week,dow,dtf(week,dow),{...ctx,sub:null,trend:trendFor(H,week,dow,tdy)});
                 const isRunDay=[...rd.am,...rd.pm].some(x=>RUNIDS.includes(x.id));
                 const cur=subs[b]||null;
@@ -1121,7 +1300,7 @@ function App(){
                               }
                               setSubs(x=>({...x,[b]:o.k}));
                             }}
-                              className={"opt"+(on?" on":"")}>{o.n}</button>;
+                              aria-pressed={!!on} className={"opt"+(on?" on":"")}>{o.n}</button>;
                           })}
                         </div>
                         <div className="fine" style={{marginTop:12}}>
@@ -1133,14 +1312,14 @@ function App(){
                 );
               })()}
 
-              {isPastOrToday&&isAcademy(week)&&(plan.cls!=="off"||(acad[b]||[]).length>0)&&(
+              {isPastOrToday&&isAcademy(week)&&(
                 <div>
                   <Block label="Academy PT · Quick Log" color="var(--tx-2)" badge={(acad[b]||[]).length?`${(acad[b]||[]).length} LOGGED`:null}>
                     <div className="pad">
                       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6,marginBottom:10}}>
                         {ACAD_TYPES.map(t=>{const on=acadForm.type===t;return(
                           <button key={t} onClick={()=>setAcadForm(x=>({...x,type:t}))}
-                            className={"opt"+(on?" on":"")}>{t}</button>);})}
+                            aria-pressed={!!on} className={"opt"+(on?" on":"")}>{t}</button>);})}
                       </div>
                       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
                         <div><label className="lab" htmlFor="blp-field-1">DT / mat min</label><input id="blp-field-1" className="inp" type="number" inputMode="numeric" value={acadForm.dt} onChange={e=>setAcadForm(x=>({...x,dt:e.target.value}))} placeholder="0"/></div>
@@ -1149,7 +1328,7 @@ function App(){
                       </div>
                       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6,margin:"8px 0"}}>
                         {["PT shoes","Boots","Other"].map(t=>{const on=acadForm.shoes===t;return(
-                          <button key={t} onClick={()=>setAcadForm(x=>({...x,shoes:t}))} className={"opt"+(on?" on":"")}>{t}</button>);})}
+                          <button key={t} onClick={()=>setAcadForm(x=>({...x,shoes:t}))} aria-pressed={!!on} className={"opt"+(on?" on":"")}>{t}</button>);})}
                       </div>
                       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
                         <div><label className="lab" htmlFor="blp-field-4">Session min</label><input id="blp-field-4" className="inp" type="number" inputMode="numeric" value={acadForm.dur} onChange={e=>setAcadForm(x=>({...x,dur:e.target.value}))} placeholder="min"/></div>
@@ -1172,8 +1351,8 @@ function App(){
                         {(acad[b]||[]).length>0&&(()=>{const L=acad[b]||[],r=Math.max(...L.map(x=>+x.rpe||0)),mat=L.some(x=>(+x.dt||0)>0||x.type==="Defensive tactics");
                           const[c,t]=r>=9?["var(--warn)","9/10 or harder: rest tonight."]
                             :r>=8?["var(--caution)",plan.cls==="pt"?"8/10 or harder on a PT evening: do nothing more tonight.":"8/10 or harder today. No additional workout."]
-                            :mat?["var(--caution)","Mat day: lift as written, nothing to failure, stop at 45 minutes. A sore neck, shoulder or elbow: rest tonight."]
-                            :["var(--ok)","Evening as written."];
+                            :mat?["var(--caution)","Mat work counts. Finish here and recover."]
+                            :["var(--ok)","Class work logged. No catch-up work."];
                           return<><br/><strong style={{color:c}}>{t}</strong></>;})()}
                         {(()=>{
 
@@ -1194,7 +1373,7 @@ function App(){
                       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6}}>
                         {[["done","Done"],["partial","Partial"],["skipped","Skipped"],["sick","Sick"]].map(([v,n])=>{const on=status[b]===v;return(
                           <button key={v} onClick={()=>setStatus(p=>{const x={...p};if(x[b]===v)delete x[b];else x[b]=v;return x;})}
-                            className={"opt"+(on?" on":"")}>{n}</button>);})}
+                            aria-pressed={!!on} className={"opt"+(on?" on":"")}>{n}</button>);})}
                       </div>
                       {!plan.assessment&&(
                         <div style={{marginTop:10}}>
@@ -1205,7 +1384,7 @@ function App(){
                       )}
                       <div className="fine" style={{marginTop:10}}>
                         {status[b]==="sick"
-                          ?<>Sick days never count as a deload. Come back only when you are ready to resume under staff and medical guidance; chest pain, palpitations or unusual breathlessness need a doctor first. Your first week back is scaled down automatically.</>
+                          ?<>Sick days never count as a deload. Come back only when you are ready to resume under staff and medical guidance; chest pain, palpitations or unusual breathlessness need a doctor first. Use a gradual return after clearance.</>
                           :status[b]==="skipped"
                             ?<>{week===12?"Missed work drops. Do not double up. Next week's running is set from what you actually ran.":isAcademy(week)?"Missed work drops. Keep the next session in its own slot. No extra sets or make-up runs.":"Past plan. No extra work today."}</>
                             :<>Mark missed sessions here. Unmarked days remain unknown. No catch-up runs.</>}
@@ -1217,6 +1396,7 @@ function App(){
             </>
           )}
 
+          {coaching&&isPastOrToday&&<CoachLog11 key={"notes"+b} m={coach11[b]||{}} update={mark} valid={recordedLongest11(H,b)} past={!isNow} assessment={plan.assessment}/>}
           {unresolved.length>0&&week<V10_FROM&&(
             <div>
               <Note color="var(--tx)">
@@ -1232,7 +1412,7 @@ function App(){
             </div>
           )}
 
-          {daysToTest!=null&&daysToTest>=(isV9(week)?8:0)&&daysToTest<=21&&plan.taper==null&&(
+          {!coaching&&daysToTest!=null&&daysToTest>=(isV9(week)?8:0)&&daysToTest<=21&&plan.taper==null&&(
             <div>
               <Note>
                 <strong className="k" style={{color:"var(--test)"}}>{nextTest.label} in {daysToTest} days ({fmtDate(nextTest.d)}).</strong> {week>=30&&+nextTest.d===+gradT?<>The last month is written day by day, so follow each day. No max effort of any event inside 10 days.</>:<>The taper fires {nextTest.d>=dateOf(ACADEMY_WK,0)?`${ACAD_TAPER_WINDOW}`:`${TAPER_WINDOW}`} days out on its own. Until then, train as written — and no max effort of any event inside 10 days.</>}
@@ -1248,15 +1428,15 @@ function App(){
             const isTodayView=isoOf(dayDate)===todayKey;
             const release=()=>{
               if(!activeHold||activeHold.elapsed<activeHold.minDays||!isTodayView)return;
-              if(!window.confirm((activeHold.clinical?"A clinician has cleared my graded return after this episode. ":"")+"I have no pain or focal tenderness, including walking and at first steps. I understand the app cannot clear me for PT or testing."))return;
-              setShinRelease({date:todayKey,episode:activeHold.episode,clinical:activeHold.clinical,confirmed:true});
+              if(!window.confirm((activeHold.clinical||coaching?"A clinician has cleared my graded return after this episode. ":"")+"I have no pain or focal tenderness, including walking and at first steps. I understand the app cannot clear me for PT or testing."))return;
+              setShinRelease({date:todayKey,episode:activeHold.episode,clinical:coaching||activeHold.clinical,confirmed:true});
               setRtr(1);
             };
             const painRow=(val,set,amber)=>(
               <div className="pain">
                 {Array.from({length:11},(_,n)=>{
                   const on=val===n;
-                  return<button key={n} onClick={()=>{if(n>=val||!val||correction())set(n);}} aria-pressed={on} className={"opt"+(on?(n===0?" on":n<=amber?" on soft":" on hard"):"")}>{n}</button>;
+                  return<button key={n} onClick={()=>{if(n>=val||!val||correction())set(n);}} aria-pressed={!!on} className={"opt"+(on?(n===0?" on":n<=amber?" on soft":" on hard"):"")}>{n}</button>;
                 })}
               </div>);
             const clearToday=()=>{
@@ -1280,7 +1460,7 @@ function App(){
                       <>
                         {activeHold&&<div style={{marginBottom:14}}>
                           <Gate info={{c:"var(--warn)",h:activeHold.clinical?"STOP · CLINICAL CLEARANCE REQUIRED":"IMPACT ON HOLD",m:"Reported "+activeHold.at+". Stop impact and leg loading. Tell staff. Sudden severe pain needs emergency care. No automatic clearance. "+(activeHold.elapsed<activeHold.minDays?"The minimum pause has "+(activeHold.minDays-activeHold.elapsed)+" days remaining.":"Use the button on today’s date only after recovery.")}}/>
-                          {isTodayView&&activeHold.elapsed>=activeHold.minDays&&<button className="btn wide" style={{marginTop:10}} onClick={release}>{activeHold.clinical?"RECORD CLINICIAN CLEARANCE":"CONFIRM PAIN-FREE RECOVERY"}</button>}
+                          {isTodayView&&activeHold.elapsed>=activeHold.minDays&&<button className="btn wide" style={{marginTop:10}} onClick={release}>{activeHold.clinical||coaching?"RECORD CLINICIAN CLEARANCE":"CONFIRM PAIN-FREE RECOVERY"}</button>}
                         </div>}
                         <div className="sublab" style={{marginBottom:7}}>DURING OR AFTER IMPACT · {fmtDate(dayDate)} (0–10)</div>
                         {painRow(pmVal,n=>setPmPain(p=>({...p,[b]:n})),3)}
@@ -1291,7 +1471,7 @@ function App(){
                               {[["settles","Faded",""],["plateau","Stayed"," soft"],["climbs","Got worse"," hard"]].map(([k,lbl,c])=>{
                                 const on=shapeVal===k;
                                 return <button key={k} onClick={()=>{if(on||shapeVal!=="climbs"||correction())setPmShape(x=>({...x,[b]:k}));}}
-                                  className={"opt"+(on?" on"+c:"")}>{lbl}</button>;
+                                  aria-pressed={!!on} className={"opt"+(on?" on"+c:"")}>{lbl}</button>;
                               })}
                             </div>
                           </div>
@@ -1373,7 +1553,7 @@ function App(){
                       <div><label className="lab" htmlFor="blp-field-9">Soreness 0–10</label><input id="blp-field-9" className="inp" type="number" inputMode="numeric" value={(ready[b]||{}).sore??""} onChange={e=>setReady(p=>({...p,[b]:{...(p[b]||{}),sore:e.target.value,base:rhrBase}}))} placeholder="—"/></div>
                     </div>
                     {rdy.k!=="unrated"&&<div style={{marginTop:12}}><Gate info={rdy}/></div>}
-                    <div className="fine" style={{marginTop:12}}>Not required. If you log it: sleep 7.5 h+, resting heart rate within 3 beats of your average ({rhrBase}) and soreness 3 or less is green. {isV9(week)?"Three nights under 6.5 hours is a bad week: the order to cut in is on the Plan tab.":"The rule that matters: two hard sessions in a row that feel worse at the same power, or three nights under 6.5 hours, and the threshold ride becomes an easy ride that week."} Protect sleep and fuel class work.</div>
+                    <div className="fine" style={{marginTop:12}}>Optional only. One night under seven hours means Short without extra impact. Two in a row means rest. If drowsy, avoid driving and tell staff.</div>
                   </>
                 )}
               </div>
@@ -1391,12 +1571,9 @@ function App(){
             <div className="eyebrow"><Ink name="test" size={16}/>Next assessment<span>{daysToTest===0?"Today":daysToTest===1?"Tomorrow":daysToTest+" days"}</span></div>
             <h2>{nextTest.label} · {fmtDate(nextTest.d)}</h2>
             <div className="events">{["Sit-ups","300 m","Push-ups","1.5 mile"].map((label,i)=><div key={label}><small>{label}</small><b>{["35","62.1 s","26","13:16"][i]}</b></div>)}</div>
-            <p className="fine">Male 18–29 minimums in test order. Confirm your age band on test day. A date never clears symptoms.</p>
+            <p className="fine">State example for men 18–29. The college pre-test lists 13:08. Confirm the in-class cutoff and age band with staff. A date never clears symptoms.</p>
             {activeHold&&<p className="note warn" role="alert">Shin hold active. Tell staff before participating.</p>}
           </section>}
-          <Fold id="progress10" f={F} title="HOW TO PROGRESS" sum="Full, short or skip · simple weekly check">
-            <div className="body">{PROGRESS10}<br/><br/>{SKILL10}<br/><br/>Use Short when work would cost study or sleep. Skip when sick, in pain, exhausted, or after 8/10 PT. Never stack missed days. Log PT after dismissal, including zero run minutes for circuits. Blank means unknown.<br/><br/>Every three logged weeks compare your actual running, hardest day, clean practice reps and next-morning symptoms. Restore routine work first. Add only one training variable after two comfortable repeat sessions. Ask staff about a gap in running practice before adding anything.</div>
-          </Fold>
           <h2 className="grp">This week</h2>
           <Fold id="f6" f={F} def sum={(()=>{const w=weekSummary(week,{...ctx,planOf});return `${w.total} min planned · ${w.bike} min bike + rower`;})()} title={<>THIS WEEK'S RUNNING BUDGET</>}>
             {(()=>{
@@ -1412,14 +1589,15 @@ function App(){
                 </div>
                 {over&&<Gate info={{c:"var(--warn)",h:"NO EXTRA IMPACT",m:"The weekly plan reaches the ceiling. Tell staff about the load and report symptoms. Recovery comes first."}}/>}
                 <div className="fine" style={{marginTop:8}}>
-                  Recent longest recorded running session · {runHist.longest==null?"unknown":runHist.longest+" min"}. A tick confirms a run, not its duration. Add minutes under the day you ran. Forecasts beyond 14 days are conditional and rechecked as they approach.
+                  A tick records exposure only. Use the one-minute log to verify continuous easy segments. Future opportunities are conditional and rechecked against actuals.
+                  {plan.window11&&<><br/>Tightest window for {fmtDate(dayDate)} ends {fmtDate(dateOf(week,dow+plan.window11.end))}. {plan.window11.school} min of academy work, {plan.window11.limit} min ceiling. {plan.window11.left<0?-plan.window11.left+" min over":plan.window11.left+" min left before a proposed run"}.</>}
                 </div>
                 <div style={{marginTop:10,display:"flex",gap:7,flexWrap:"wrap"}}>
                   {[["Own run days",ws.runDays],["Lifting",ws.strength],["Push-up days",ws.pu],["Sit-up days",ws.su],["Core",ws.core],["Bike + rower",ws.bike+" min"]].map(([k,v])=><div key={k} className="chipw">{k} <strong style={{color:"var(--tx)"}}>{v}</strong></div>)}
                 </div>
               </>);
             })()}
-            <div className="fine" style={{marginTop:12}}>Weekly and seven-day limits include academy running. Keep your next run within 10% of the longest recent distance, even if the minute allowance is higher. If PT is mostly circuits, log zeros, keep the next eligible personal run and use the track. If two weeks pass without a run, use the graded return in Shins. Never make up missed mileage.</div>
+            <div className="fine" style={{marginTop:12}}>Every seven-day window includes academy work. Leave a clear day either side of optional impact. Check a real break of two weeks or more before resuming. Missing logs alone do not establish a layoff. Never make up missed miles.</div>
           </Fold>
           <Fold id="f7" f={F} sum={load.collapsed?"CHECK RECENT DROP":load.spike?"SPIKE WARNING":`${load.cur==null?"—":load.cur+" min"} this week · ${load.prev==null?"—":load.prev+" min"} last week`} title={<>LOGGED RUNNING</>}>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
@@ -1438,7 +1616,7 @@ function App(){
           </Fold>
           <h2 className="grp">Calendar</h2>
           <Fold id="f2" f={F} sum={testDates.length?`${testDates.length} entered`:"None entered"} title={<>FITNESS TEST DATES</>}>
-            <div className="fine" style={{marginBottom:10}}>Fitness assessments only. Do not add exams or the obstacle course. The last month counts down to the one with “final” in its name. The taper fires {ACAD_TAPER_WINDOW} days before each one inside the academy ({TAPER_WINDOW} before anything earlier), cutting only your own work.</div>
+            <div className="fine" style={{marginBottom:10}}>Fitness assessments only. Do not add exams or the obstacle course. Use “final” in the name of the last assessment. Moving it moves the recovery days. The taper fires {ACAD_TAPER_WINDOW} days before each one inside the academy ({TAPER_WINDOW} before anything earlier), cutting only your own work.</div>
             {testDates.length>0&&(
               <div style={{marginBottom:12}}>
                 {testDates.map((t,i)=>{const n=daysBetween(todayMid(),t.d);return(
@@ -1457,9 +1635,6 @@ function App(){
           <Fold id="phase" f={F} title="CURRENT PHASE" sum={`${ph.id} · ${ph.name} · ${wkLabel(week)}`}>
             <PhCard phase={ph.name}
               weeksArr={Array.from({length:ph.w[1]-ph.w[0]+1},(_,i)=>ph.w[0]+i)} current={week} tip={ph.id==="C"?"Log PT after dismissal. The next assessment card follows your entered dates. Count easy, fast and warm-up minutes once. Prioritize valid test reps, then the written lift. Keep the rest of the evening free after hard class work.":ph.owns}/>
-          </Fold>
-          <Fold id="f3" f={F} title={<>EXIT CRITERIA — PHASE {ph.id}</>}>
-            <div className="body">{ph.exit}</div>
           </Fold>
           <Fold id="f4" f={F} title={<>PHASE MAP</>}>
             {PHASES.map(p=>(
@@ -1485,7 +1660,7 @@ function App(){
             <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:6}}>
               {DAYS.slice(0,5).map((d,i)=>{const on=L.includes(i);return(
                 <button key={d} disabled={past} aria-pressed={on} onClick={()=>{const n=on?L.filter(x=>x!==i):[...L,i].sort();set([w],n.join()===[...calOf(w).pt].sort().join()?null:n);}}
-                  className={"opt"+(on?" on":"")}>{d}</button>);})}
+                  aria-pressed={!!on} className={"opt"+(on?" on":"")}>{d}</button>);})}
             </div>
             {past?<div className="fine" style={{marginTop:10}}>This week is finished, so its days are fixed.</div>:(
               <div style={{display:"grid",gap:8,marginTop:10}}>
@@ -1495,110 +1670,21 @@ function App(){
               </div>
             )}
             <div className="fine" style={{marginTop:10}}>
-              Follow each date above. Each upper day stands on its own. High PT, late classes, exams and consecutive days reduce extra work. A missed day stays missed. The final date controls the peak.
+              Follow each date above. Each upper day stands on its own. High PT, late classes, exams and consecutive days reduce extra work. A missed day stays missed. Confirm assessments with staff. Recovery moves with the dates.
             </div>
           </Fold>);
           })()}
-          <h2 className="grp">Standards and targets</h2>
-          <Fold id="f1" f={F} sum={daysToAcademy>0?`${daysToAcademy} days out`:null} title={<>ACT 120 · DAY ONE · {fmtDate(dateOf(ACADEMY_WK,0))}</>}>
-            <div className="body">
-              {daysToAcademy>0?<><strong style={{color:"var(--tx)"}}>{daysToAcademy} days out.</strong> </>:null}
-              The entrance test is behind you. The job now is to <strong style={{color:"var(--tx)"}}>hold every standard with real buffer for six months</strong> — the state requires the 30th percentile be maintained until completion, with a final fitness assessment and an obstacle course to graduate — and to arrive with shins that survive formation runs and drill in boots.<br/><br/>
-              Measured results are shown only when you record them on this device.
-              {(latest("pushups")!=null||latest("situps")!=null||latest("run15"))&&<><br/><br/><strong style={{color:"var(--ok)"}}>Latest logged:</strong> {[["PU",latest("pushups")],["SU",latest("situps")],["1.5 mi",latest("run15")||null],["300 m",latest("t300")||null]].filter(x=>x[1]!=null).map((x,i)=><React.Fragment key={x[0]}>{i?" · ":""}{x[0]} <strong style={{color:"var(--tx)"}}>{x[1]}</strong></React.Fragment>)}</>}
-            </div>
-          </Fold>
-          <Fold id="f8" f={F} sum={EVENTS.map(e=>e.pass).join(" · ")} title={<>MPOETC STANDARDS · MALE 18–29</>}>
-            <div className="lrow" style={{alignItems:"center",gap:11,paddingTop:0}}>
-              <div style={{width:22}}/><div className="sublab" style={{flex:1}}>EVENT</div>
-              <div className="sublab">PASS</div>
-              <div className="sublab" style={{minWidth:80,textAlign:"right",color:"var(--tx)"}}>GOAL</div>
-            </div>
-            {EVENTS.map((e,i)=>(
-              <div key={i} className="lrow" style={{alignItems:"center",gap:11}}>
-                <div className="num" style={{width:22,flexShrink:0,color:"var(--test)"}}>{i+1}</div>
-                <div style={{flex:1,fontSize:14.5,fontWeight:600,minWidth:0}}>{e.n}</div>
-                <div className="num" style={{fontSize:13,color:"var(--tx-2)",textAlign:"right",flexShrink:0,fontWeight:500}}>{e.pass}</div>
-                <div className="num" style={{fontSize:14,textAlign:"right",flexShrink:0,minWidth:80}}>{e.goal}</div>
-              </div>
-            ))}
-            <div className="fine" style={{marginTop:12}}>
-              <strong style={{color:"var(--tx-2)"}}>Pass</strong> is the 30th percentile — the entry standard AND the one you must <em>maintain through the academy</em>: there are periodic assessments, and falling below the line removes you until you meet it again. To graduate you also complete a final fitness assessment and pass the state obstacle course within three attempts (car exit belted, low 6-inch obstacles, 5 ft solid wall, 36 in obstacle, 165 lb dummy drag, 25 lb carry). <strong style={{color:"var(--tx-2)"}}>Goal</strong> is yours: 48+ sit-ups, 43+ push-ups, the 300 in 55 s or faster, and 12:00 or faster by graduation. Order is fixed: sit-ups → 300 m → push-ups → 1.5 mile, at least 5 min between, all inside two hours, and each event must pass. Follow staff instructions if an event is missed. In a pass/fail test an event can be stopped once you reach the number.<br/><br/>
-              <strong style={{color:"var(--tx)"}}>State chart · 13:16.</strong> MPOETC and its 2024 chart give 13:16 for males aged 18–29. Confirm local instructions. Check any stricter local standard. Age on the day determines the category (32 / 63.0 s / 20 / 13:46 for men 30–39).
-            </div>
-          </Fold>
-          <Fold id="f9" f={F} title={<>TESTS AND TARGETS</>}>
-            {[...TARGETS.filter(t=>!t.t.startsWith("Academy")).map(t=>({...t,d:"Plan · "+t.d})),...testDates.map(t=>({...TARGETS[/final/i.test(t.label||"")?12:/mid/i.test(t.label||"")?7:5],t:t.label||"Scheduled assessment",d:t.date}))].map((t,i)=>(
-              <div key={i} className="lrow" style={{alignItems:"flex-start"}}>
-                <span className="lkey k-test" style={{minWidth:86}}>{t.d}</span>
-                <span className="lval"><strong style={{color:"var(--tx)"}}>{t.t}</strong>
-                  {(t.pu||t.su||t.m300||t.run)&&<span className="lsub" style={{color:"var(--tx-2)"}}>{[t.pu&&`push-ups ${t.pu}`,t.su&&`sit-ups ${t.su}`,t.m300&&`300 m ${t.m300}`,t.run&&`1.5 mile ${t.run}`].filter(Boolean).join(" · ")}</span>}
-                </span>
-              </div>
-            ))}
-            <div className="fine" style={{marginTop:12}}>
-              <strong style={{color:"var(--tx-2)"}}>Training goals.</strong> These are checkpoints. Record test-order scores separately from fresh efforts. The academy sets the pass line. No estimate predicts a pass.<br/><br/>
-              <strong style={{color:"var(--tx-2)"}}>If you miss.</strong> Check valid reps, pacing, sleep and PT load first. No extra intervals, mileage or calorie cuts. If a score falls twice under similar conditions, take a lighter week and review it with staff.
-            </div>
-          </Fold>
-          <Fold id="f10" f={F} sum={runAnchor9(scores,todayMid())?.fresh?"Recent track reference":"Run by effort"} title={<>PACING TARGETS</>}>
-            <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>PUSH-UPS</span><span className="lval">Reference {puMax}{puLogged?" (logged)":" (floor)"}. After eight weeks use the lower training reference in Today. {week>=V9_FROM?"your timed sets":"Monday's intervals"} run at {puRate(puMax)} a minute, the rate the next target needs. In the test, open near that rate and take the locked-arm rest early and briefly. Chest to the fist, back straight, rest only at the top.</span></div>
-            <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>SIT-UPS</span><span className="lval">Reference {suMax}{suLogged?" (logged)":" (floor)"}. After eight weeks use the lower training reference in Today. {week>=11?`your 30-second sets run at ${suRate9(suMax)}`:`Monday's set runs at ${suRate(suMax)}`} a minute. Feet held, fingers interlocked behind the head, elbows to knees, shoulder blades to the mat, hips down, rest only sitting up. There is no evidence that even pacing beats a fast start on a fixed-time rep test — follow your own Friday splits.</span></div>
-            <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>1.5-MILE</span><span className="lval">
-              {(()=>{const r=runAnchor9(scores,todayMid());return r&&r.fresh?`Last dated result · ${mmss(r.sec)} on ${r.date}. Even pace is ${r.lap}/400 m or ${r.half}/half mile. Use only a comparable course and effort.`:"No result in the past eight weeks. Use even, controlled effort. The entry result is historical.";})()}
-              {" "}Track references for 1.5 miles (2,414 m) · 12:30 ≈ 2:04/400 m, 12:15 ≈ 2:02, 12:00 ≈ 1:59. Six 400 m laps fall about 14 m short. Use course markings or called splits. The goals are examples, not training orders.<br/>
-              TrueForm · conversational 3–4/10 easy, 6–7/10 for controlled intervals. Count every running minute. No belt conversion, maximal sprint or measured test on it.
-            </span></div>
-            <div className="lrow"><span className="lkey k-test" style={{minWidth:68}}>300 M</span><span className="lval">Stay relaxed from a smooth acceleration. A 55–56 s goal averages 18.3–18.7 s per 100 m. Practise with short, controlled builds and full walking recovery only inside eligible runs. Stop if symptoms or form change.</span></div>
-          </Fold>
-          <h2 className="grp">Shins</h2>
-          <Fold id="f11" f={F} title={<>SHIN RULES · REPORT SYMPTOMS ONLY</>}>
-            {[["Stop","Report any pain during, after or the morning following impact. Stop running and jumping. No loaded leg work while symptoms are unresolved."],
-              ["Refer","Seek prompt evaluation for focal tenderness, pain walking, at rest or at night, swelling or worsening pain. Severe sudden pain or new numbness or weakness needs urgent care. A self-test cannot rule out bone injury."],
-              ["Academy","Tell staff before PT or a test and follow the injury pathway. The schedule never gives medical clearance."],
-              ["Return","The app waits for your explicit report of recovery. Warning signs, pain of 5/10 or higher, worsening pain or recurring reports require clinician clearance. Minimum pauses are coaching rules. A clinician may require longer."],
-              ["Progress","Walk pain free first. Progress on alternate days from walk-jog to easy running. Increase minutes before speed. Stop for recurrent symptoms, including the next morning. Record actual durations."]].map(([k,v])=>(
-              <div key={k} className="lrow"><span className="lkey" style={{minWidth:62}}>{k}</span><span className="lval">{v}</span></div>
-            ))}
-          </Fold>
-          <Fold id="f12" f={F} title={<>SHINS · WHAT THE EVIDENCE SUPPORTS</>}>
-            <div className="body">Frandsen and colleagues (2025) linked a single run over 10% longer in distance than the longest of the prior 30 days with more injuries. This was observational. Running minutes are an imperfect proxy, especially at speed. Check distance too when possible.<br/><br/>
-            Buist and colleagues (2008) found no prevention benefit from a weekly 10% rule. Our weekly ceilings, minimum pauses and readiness checks are coaching guardrails. No threshold guarantees safety.<br/><br/>
-            George and colleagues (2024) support individual assessment, pain-free walking and a gradual return, with distance before speed. Evidence is limited. Calf and hip work build capacity. They cannot guarantee prevention. Boots, marching, jumping and mat days all add load.</div>
-          </Fold>
-
-          <h2 className="grp">When it gets hard</h2>
-          <Fold id="f31" f={F} title={<>HARD DAYS, BAD WEEKS, SORE BACK</>}>
-            {[["Hard PT","At 8/10 or harder, end personal work. Tell staff about symptoms before training."],
-              ["Bad week","Three short nights or two hard academy days in seven trigger a reduction. If the same lifts feel harder twice, use Short. Skip if ill."],
-              ["Cut in order","Protect sleep and study. Drop extras, use Short, then skip. No debt carries forward."],
-              ["Keep","Keep clean test practice, one press, a vertical pull and a row when recovered. Restore a normal upper day before accessories or speed."],
-              ["Back","Low back or front-of-hip pain 3/10 or more during sit-ups or the next morning: for 7 days do half the sit-up sets, no knee raises or carries. Pain or numbness down a leg: stop and see a clinician."],
-              ["Elbow, shoulder","Stop painful lifts. Skip pressing if it hurts. Ask a clinician about persistent or recurring symptoms."]].map(([k,v])=>(
-              <div key={k} className="lrow"><span className="lkey" style={{minWidth:86}}>{k}</span><span className="lval">{v}</span></div>
-            ))}
-          </Fold>
-          <h2 className="grp">Test day</h2>
-          <Fold id="f13" f={F} title={<>TEST-DAY PLAYBOOK</>}>
-            {[["48h out","No lifting, and no hard running beyond what the day says. Sleep 8+ both nights. Maintenance calories or slightly above."],
-              ["Morning of","The original three appointments are afternoon tests. Confirm the current start with staff. Eat a familiar breakfast and pack food for permitted breaks."],
-              ["Warm-up","Whatever they allow: easy jog, dynamic work, a few ascending strides, a few easy reps to prime — not to fatigue."],
-              ["Sit-ups","Feet held. Interlock fingers behind the head without pulling. Elbows to knees, shoulder blades to mat, hips down. Rest only at the top."],
-              ["300m","Use smooth acceleration and relaxed shoulders. A 55–56 s goal averages about 37 s through 200 m. Follow instructor timing."],
-              ["Push-ups","Full extension. Straight back, chest to fist or elbows to 90 degrees. Rest only at the top, hands and feet planted."],
-              ["1.5-mile","Follow course markings or called splits. Choose a sustainable first lap from a recent comparable result, stay even through the middle and finish strongly if symptom free."]].map(([k,v])=>(
-              <div key={k} className="lrow"><span className="lkey" style={{minWidth:68}}>{k}</span><span className="lval">{v}</span></div>
-            ))}
-          </Fold>
+          <CoachGuide11/>
         </div>
       )}
 
       { }
       {tab==="fuel"&&(
         <div className="pane" key="fuel">
-          <div className="fuel-focus"><div className="eyebrow"><Ink name="food"/>Today’s priority</div><strong>{!fuelReady10||!gateOK||!nutri?"Fuel for maintenance.":"Check recovery before changing intake."}</strong> Eat regular meals. Bring a chicken and rice bowl, fruit and Greek yogurt for permitted breaks. Add an easy carb snack on PT or mat days. Keep portions steady through the first assessment and three fully logged PT weeks. A calculator requires recent weight, sleep, training estimates and all four scores. No wearable needed.</div>
-          <Fold id="f14" f={F} def={!nutri||exStale} sum={[body.bw&&`${body.bw} lb`,body.bf&&`${body.bf}%`,body.ex&&`${body.ex} kcal/day`].filter(Boolean).join(" · ")} title={<>BODY STATS</>}>
-            <div className="fine" style={{marginBottom:12}}>Numbers are estimates. A weigh-in updates bodyweight only. Recheck body fat every 4–5 weeks if you use the calculator.</div>
+          <div className="fuel-focus"><div className="eyebrow"><Ink name="food"/>Today’s priority</div><strong>Fuel for maintenance.</strong> Protect meals, practice and sleep. Pack carbs, protein and water for permitted breaks. Keep portions steady through the first assessment and three fully logged PT weeks.</div>
+          <CoachFuel11/>
+          <Fold id="f14" f={F} sum={[body.bw&&`${body.bw} lb`,body.bf&&`${body.bf}%`,body.ex&&`${body.ex} kcal/day`].filter(Boolean).join(" · ")} title={<>BODY STATS</>}>
+            <div className="fine" style={{marginBottom:12}}>Numbers are estimates. A weigh-in updates bodyweight only. Use consistent conditions. Body composition and burn estimates are optional.</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               <div><label className="lab" htmlFor="blp-field-12">Bodyweight</label><input id="blp-field-12" className="inp" value={body.bw} onChange={e=>setBody(p=>({...p,bw:e.target.value,bwAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="lbs"/></div>
               <div><label className="lab" htmlFor="blp-field-13">Body fat</label><input id="blp-field-13" className="inp" value={body.bf} onChange={e=>setBody(p=>({...p,bf:e.target.value,bfAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="%"/></div>
@@ -1614,7 +1700,7 @@ function App(){
             <div style={{marginTop:10}}>
               <label className="lab" htmlFor="blp-field-15">Sleep — average hours a night, last 7 days</label>
               <input id="blp-field-15" className="inp" value={body.sleep||""} onChange={e=>setBody(p=>({...p,sleep:e.target.value,sleepAt:isoOf(todayMid())}))} type="number" inputMode="decimal" placeholder="h"/>
-              <div className="fine" style={{marginTop:8}}>Under 7 hours, stay at maintenance. Aim for 7–9 hours. Recheck every couple of weeks{body.sleep&&!sleepFresh?<strong style={{color:"var(--caution)"}}> — your entry is over 14 days old and is being ignored until you update it</strong>:""}.</div>
+              <div className="fine" style={{marginTop:8}}>Under 7 hours, stay at maintenance. Aim for 7–9 hours. Recheck every couple of weeks{body.sleep&&!sleepFresh?<strong style={{color:"var(--caution)"}}> — your entry is over 14 days old and may no longer reflect your routine</strong>:""}.</div>
             </div>
             <div style={{marginTop:12}}>
               <label className="lab">Daily movement outside training</label>
@@ -1638,86 +1724,17 @@ function App(){
             </Note>
           </div>
 
-          {!nutri?(
-            <Note>Use your normal intake. Protect breakfast, carbs around PT and a protein source at each meal. The calculator waits for six weigh-ins over at least 14 days within the last 28, updated measurements, sleep and recent scores. Never guess a burn number to unlock it.</Note>
-          ):(
-            <>
-              <Fold id="f15" f={F} def title={<>DAILY TARGETS</>}>
-                <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8,marginBottom:12}}>
-                  <div className="stat">
-                    <div className="stat-l">INTAKE</div>
-                    <div className="stat-v">{nutri.intakeLo===nutri.intakeHi?nutri.intakeLo:`${nutri.intakeLo}–${nutri.intakeHi}`}</div>
-                  </div>
-                  <div className="stat">
-                    <div className="stat-l">PROTEIN</div>
-                    <div className="stat-v">{nutri.proteinLo}–{nutri.proteinHi} g</div>
-                  </div>
-                  <div className="stat">
-                    <div className="stat-l">CARBS · FAT</div>
-                    <div className="stat-v">~{nutri.carbG} · ≥{nutri.fatG} g</div>
-                  </div>
-                  <div className="stat">
-                    <div className="stat-l">EXPECTED LOSS</div>
-                    <div className="stat-v">{nutri.lossLo===nutri.lossHi?nutri.lossHi:`${nutri.lossLo}–${nutri.lossHi}`} lb/wk</div>
-                  </div>
-                </div>
-                <div className="fine">Est. TDEE {Math.round(nutri.tdee)} kcal (incl. {nutri.exKcal} from training) · fat-free mass {nutri.ffmLb.toFixed(0)} lb · deficit {nutri.defLo===nutri.defHi?nutri.defHi:`${nutri.defLo}–${nutri.defHi}`} kcal/day · {nutri.pctHi}% bodyweight per week · energy availability {nutri.eaLo.toFixed(0)}–{nutri.eaHi.toFixed(0)} kcal/kg FFM · protein {nutri.gPerKgFfm} g/kg FFM. Carbs are what is left after protein and the fat floor{realWk>=V9_FROM?"":`: put more of them on run, PT and test days (~${nutri.carbHard} g there) and fewer on rest days`}.</div>
-                <div className="fine" style={{marginTop:8}}><strong style={{color:"var(--tx-2)"}}>Carbs by day{realWk>=V9_FROM?" this week":" type"}:</strong> {realWk>=V9_FROM?<>{realWk>=ACADEMY_WK&&carbs.pt>0?"PT days and ":""}{DAYS_LONG[carbHi]}{carbEve!=null?" (the day before the test)":""} {nutri.carbG+carbs.hi} g · {DAYS_LONG[carbLo]} {Math.max(0,nutri.carbG+carbs.sun)} g · other days {nutri.carbG+carbs.other} g. The week adds up to your daily number.</>:<>double session or hard run day {nutri.carbTiers.double[0]}–{nutri.carbTiers.double[1]} g · academy PT day {nutri.carbTiers.pt[0]}–{nutri.carbTiers.pt[1]} g · single training day {nutri.carbTiers.train[0]}–{nutri.carbTiers.train[1]} g · rest day {nutri.carbTiers.rest[0]}–{nutri.carbTiers.rest[1]} g.</>} Protein in 4 × ~43 g plus ~40 g casein before bed.</div>
-              </Fold>
-
-              <div style={{marginBottom:12}}>
-                <Note>
-                  <strong className="k">Binding constraint: {nutri.binding}</strong>{" "}
-                  {nutri.override?null:nutri.capped
-                    ? <>The honest rate is <strong style={{color:"var(--tx)"}}>{nutri.lossHi} lb/week</strong>. 30 kcal/kg fat-free mass is a conservative floor — male thresholds are probably lower and less certain — but a bone-stress history earns the margin, and a stress fracture costs you the class while slow fat loss does not.<br/><br/><strong style={{color:"var(--tx)"}}>The counter-intuitive part:</strong> training harder does not shrink this cap and training less does not widen it — exercise cancels out of the energy-availability equation. The only lever is movement <em>outside</em> training. Your ceiling at this floor: <strong style={{color:"var(--tx)"}}>{nutri.tierPct[body.neat]}%/week</strong> at your current steps · {nutri.tierPct.target}% at 8–10k · {nutri.tierPct.active}% at 10–12k · {nutri.tierPct.high}% at 12k+. Anything from 0.4% up is a good rate.</>
-                    : <>Energy availability stays above the floor, so the {nutri.wantPct}%/week target governs.</>}
-                </Note>
-              </div>
-
-              <Fold id="f16" f={F} title={<>HOW TO ACTUALLY EAT IT</>}>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>SPLIT</span><span className="lval">Four meals of roughly {nutri.proteinMeal} g protein — or four of ~{Math.round((nutri.proteinLo+nutri.proteinHi)/2/4-10)} g plus ~40 g of slow protein (Greek yogurt, cottage cheese, casein) before bed.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>MEAT</span><span className="lval">93/7 ground or leaner. Fattier grinds are the fastest way to eat the calorie budget without adding protein.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>CARBS</span><span className="lval">Protect them around runs, hard sessions and academy PT. Never diet hard the day before a test.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>BONE</span><span className="lval">Include calcium-rich foods. Ask a clinician about suspected deficiencies or bone pain.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>FLUIDS</span><span className="lval">Bring water. Drink regularly according to thirst and conditions. Follow staff guidance in heat.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>CAFFEINE</span><span className="lval">Protect sleep. Do not introduce a stimulant on assessment day.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>IRON</span><span className="lval">No iron supplement without a blood test (ferritin + CBC) — men can overload.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>ALCOHOL</span><span className="lval">Avoid alcohol before training, assessments and recovery nights.</span></div>
-              </Fold>
-
-              <Fold id="f17" f={F} title={<>ACADEMY DAYS · EATING WHEN YOU DON'T CONTROL THE DAY</>}>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>BEFORE</span><span className="lval">Lunch is your pre-PT meal (~80 g carbs, ~40 g protein). A banana or other fast carbs, 30–50 g, on the last break before PT.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>PACKED</span><span className="lval">Two ready-to-drink protein shakes, jerky, Greek yogurt, fruit, milk. Eat on every break you get.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>EVENING</span><span className="lval">A protein + carb meal within 2 h of the evening session.</span></div>
-                <div className="lrow"><span className="lkey" style={{minWidth:62}}>RULE</span><span className="lval">Never make up a weekday of under-eating with a weekend deficit. If the week ran short, the weekend is maintenance.</span></div>
-              </Fold>
-            </>
-          )}
-
           <Fold id="f18" f={F} def sum={wt&&wt.pts.length>=2?`${wt.trend.toFixed(1)} lb trend`:null} title={<>BODYWEIGHT TREND</>}>
             {wt&&wt.pts.length>=2?(
               <>
                 <div style={{display:"flex",alignItems:"baseline",gap:12,marginBottom:8}}>
                   <span className="big">{wt.trend.toFixed(1)}</span>
-                  <span className="fine">lb trend{wt.pctWk!=null&&<> · <strong style={{color:wt.pctWk<-warnPct?"var(--warn)":wt.pctWk<0?"var(--ok)":"var(--caution)"}}>{wt.pctWk>=0?"+":""}{wt.pctWk.toFixed(2)}%/wk</strong> ({wt.lbWk>=0?"+":""}{wt.lbWk.toFixed(1)} lb/wk, last 21 days)</>}</span>
+                  <span className="fine">lb trend{wt.pctWk!=null&&<> · <strong style={{color:"var(--tx)"}}>{wt.pctWk>=0?"+":""}{wt.pctWk.toFixed(2)}%/wk</strong> ({wt.lbWk>=0?"+":""}{wt.lbWk.toFixed(1)} lb/wk, last 21 days)</>}</span>
                 </div>
                 <Spark pts={wt.pts}/>
-                <div className="fine" style={{marginTop:8}}>The line is the trend; the dots are the daily readings it smooths. {wt.pctWk==null
-                  ?"The rate appears once you have 6+ weigh-ins across at least two weeks — early water and glycogen loss would make any verdict wrong."
-                  :wt.pctWk<-warnPct&&nutri&&nutri.defHi===0
-                    ?"You are on maintenance now, but the last 21 days still include your previous deficit — give it two weeks before reading this rate."
-                  :wt.pctWk<-warnPct
-                    ?<strong style={{color:"var(--warn)"}}>Faster than {warnPct}%/week, which is too fast for this phase — refuel and review the trend with a sports dietitian.</strong>
-                    :wt.pctWk>0?"The trend is up — check the intake before the training. (After a deficit ends, 1–3 lb of water and glycogen comes back in the first week. That is not fat.)":"On target. Judge the rate over two weeks, never a single morning."}</div>
+                <div className="fine" style={{marginTop:8}}>Check comparable weeks, energy, uniform fit and lifting performance together. If recovery or performance drops, restore food and review load before any deficit.</div>
               </>
-            ):<div className="fine">Log at least two weigh-ins on the Records tab and the trend appears here. Weigh every morning, same conditions — more readings make a faster, truer trend.</div>}
-          </Fold>
-
-          <Fold id="f19" f={F} title={<>WHY THIS IS THE PERFORMANCE LEVER</>}>
-            <div className="body">
-              Prioritize training quality. Compare performance at a similar effort before changing food intake.
-              Rate matters more than size: in lean athletes, 0.7%/week built lean mass and lost more fat than 1.4%/week, which did not gain lean mass (Garthe 2011). Slower is not the cautious option — it is the better one.
-            </div>
+            ):<div className="fine">If useful, log two to four morning weights per week in Records. Compare several weeks before changing portions.</div>}
           </Fold>
 
           <Note>
@@ -1735,15 +1752,25 @@ function App(){
               const x=[...scores].reverse().find(z=>z[key]!=null&&z[key]!=="");
               const dated=x?.iso&&validIso(x.iso), t=dated?parseISO(x.iso):null;
               return <div key={key}><span>{["Sit-ups","300 m","Push-ups","1.5 mile"][i]}</span><b>{x?x[key]+(i===1?" s":""):"—"}</b>
-                <small>{!x?"No result":dated?fmtDate(t)+(daysBetween(t,todayMid())>56?" · Historical":""):"Undated"}</small></div>;
+                <small>{!x?"No result":dated?fmtDate(t)+(daysBetween(t,todayMid())>56?" · Historical":""):"Undated"}{x?.capped?.[key]?" · capped":""}</small></div>;
             })}</div>
           </section>
+          {(()=>{
+            const x=[...scores].reverse().find(s=>s.situps>0&&s.pushups>0&&s.t300>0&&parseMMSS(s.run15)>0&&validIso(s.iso)&&s.iso<=todayKey);
+            if(!x)return <div className="coach-call">The latest marks may come from different days. Log all four results together to see one assessment’s margins.</div>;
+            const delta=(n,unit)=>n===0?"at line":Math.abs(Math.round(n*10)/10)+" "+unit+(n>0?" inside":" short");
+            const time=parseMMSS(x.run15);
+            return <Fold id="margin11" f={F} title="LAST COMPLETE SCORECARD" sum={fmtDate(parseISO(x.iso))+" · one recorded set"}>
+              <p className="fine">Compared with the provisional state row for men 18–29. Only staff can confirm a pass. A capped count is a lower bound.</p>
+              {coachRows11(["Sit-ups",delta(x.situps-35,"reps")+(x.capped?.situps?" · capped":"")],["300 m",delta(62.1-x.t300,"s")],["Push-ups",delta(x.pushups-26,"reps")+(x.capped?.pushups?" · capped":"")],["1.5 miles",delta(796-time,"s")+" at 13:16. "+delta(788-time,"s")+" against the 13:08 pre-test."])}
+            </Fold>;
+          })()}
           <h2 className="grp">Log · {fmtDate(todayMid())}</h2>
           <Fold id="f22" f={F} def sum={lifts.length?(x=>`${(LIFTS.find(L=>L.k===x.k)||{n:x.k}).n.split(" (")[0]} ${x.wt} lb × ${x.reps}`)(lifts[lifts.length-1]):"Nothing logged"} title={<>LIFT LOG · e1RM</>}>
             <div className="fine" style={{marginBottom:12}}>Log the last main set and how many good reps remained. Estimates are references only. Increase the smallest step after two full sessions at the top of the range. Keep alternative lifts separate.</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6,marginBottom:10}}>
               {LIFTS.map(L=>{const on=liftK===L.k;return(
-                <button key={L.k} onClick={()=>setLiftK(L.k)} className={"opt"+(on?" on":"")}>{L.n}</button>);})}
+                <button key={L.k} onClick={()=>setLiftK(L.k)} aria-pressed={!!on} className={"opt"+(on?" on":"")}>{L.n}</button>);})}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
               <input className="inp" style={{flex:1}} aria-label="Weight in pounds" value={liftWt} onChange={e=>setLiftWt(e.target.value)} type="number" inputMode="decimal" placeholder="lb"/>
@@ -1764,7 +1791,7 @@ function App(){
                 );
               })}
             </div>
-            {liftSaved>0&&<div style={{marginTop:10,fontSize:12.5,fontWeight:700,color:"var(--ok)"}}>Saved ✓</div>}
+            {liftSaved>0&&saveState==="saved"&&<div style={{marginTop:10,fontSize:12.5,fontWeight:700,color:"var(--ok)"}}>Saved ✓</div>}
             {lifts.length>0&&(
               <div style={{marginTop:14}}>
                 <div className="sublab" style={{marginBottom:6}}>RECENT LOGS</div>
@@ -1793,7 +1820,10 @@ function App(){
                 </div>
               ))}
             </div>
-            <div className="fine" style={{marginBottom:12}}>Log every retest, mock and academy test. <strong style={{color:"var(--tx-2)"}}>If the staff stopped you when you reached the pass number, leave that event blank: it is not your max.</strong> Your most recent push-up and sit-up numbers drive every calisthenics dose — currently <strong style={{color:"var(--tx-2)"}}>{puMax} push-ups</strong>{puLogged?"":" (planning floor)"} and <strong style={{color:"var(--test)"}}>{suMax} sit-ups</strong>{suLogged?"":" (planning floor)"}. Log honestly but never a sandbagged effort.<br/><br/>Splits are the four running totals at 15, 30, 45 and 60 seconds — <em>cumulative</em>, not per-quarter.</div>
+            <div className="coach-fields">
+              <div className="fine">Record the caller’s accepted count. If stopped at the required number, mark it capped. It stays on record without setting a new maximum.</div>
+              {[["situps","Sit-ups capped"],["pushups","Push-ups capped"]].map(([key,name])=><label key={key} className="toggle11"><input type="checkbox" checked={!!capped[key]} onChange={e=>setCapped(old=>({...old,[key]:e.target.checked}))}/>{name}</label>)}
+            </div>
             <button className="btn wide" onClick={addScore}>SAVE SCORE</button>
           </Fold>
           <Fold id="f26" f={F} sum={weights.length?`${weights[weights.length-1].bw} lb`:"Nothing logged"} title={<>LOG BODYWEIGHT</>}>
@@ -1824,7 +1854,7 @@ function App(){
             <Fold id="f28" f={F} sum={`${scores.length} logged`} title={<>SCORE HISTORY</>}>
               {[...scores].reverse().map((e,i)=>(
                 <div key={i} style={{padding:"11px 0",borderBottom:i<scores.length-1?"1px solid var(--line)":"none"}}>
-                  <div className="sublab" style={{marginBottom:8}}>{e.week!=null&&e.week>=1?`WK ${e.week} · `:""}{e.date}</div>
+                  <div className="sublab" style={{marginBottom:8}}>{e.week!=null&&e.week>=1?`WK ${e.week} · `:""}{e.date}{e.capped?.pushups?" · PU capped":""}{e.capped?.situps?" · SU capped":""}</div>
                   <div style={{display:"flex",gap:16,flexWrap:"wrap"}}>
                     {e.pushups!=null&&<div style={{display:"flex",alignItems:"baseline",gap:4}}><span className="sublab" style={{color:"var(--test)"}}>PU</span><span className="num" style={{fontSize:24,lineHeight:1,color:e.pushups>=GOAL.pu?"var(--ok)":e.pushups>=PASS.pu?"var(--tx)":"var(--warn)"}}>{e.pushups}</span>{e.pushups>=GOAL.pu&&<span className="sublab">goal ✓</span>}{e.pushups<PASS.pu&&<span className="sublab" style={{color:"var(--warn)"}}>below</span>}</div>}
                     {e.situps!=null&&<div style={{display:"flex",alignItems:"baseline",gap:4}}><span className="sublab" style={{color:"var(--test)"}}>SU</span><span className="num" style={{fontSize:24,lineHeight:1,color:e.situps>=GOAL.su?"var(--ok)":e.situps>=PASS.su?"var(--tx)":"var(--warn)"}}>{e.situps}</span>{e.situps>=GOAL.su&&<span className="sublab">goal ✓</span>}{e.situps<PASS.su&&<span className="sublab" style={{color:"var(--warn)"}}>below</span>}</div>}
@@ -1844,7 +1874,7 @@ function App(){
                 </div>
               ))}
             </div>
-            <div className="fine" style={{marginTop:12}}>Your goals. The pass line is 26 / 35 / 13:16 / 62.1 s — and it has to hold for six months, not one morning. The dated targets are on the Plan tab.</div>
+            <div className="fine" style={{marginTop:12}}>These stretch goals are optional. See Plan for provisional pass lines and staged practice targets. Use staff results from a single assessment to judge a pass.</div>
           </Fold>
           {Object.keys(pmPain).length+Object.keys(amPain).length>0&&(
             <Fold id="f29" f={F} title={<>SHIN LOG (last 12)</>}>
@@ -1925,7 +1955,7 @@ function App(){
           </Fold>
           <h2 id="data-heading" className="grp">Your data</h2>
           <Fold id="f30" f={F} title={<>BACK UP YOUR DATA</>}>
-            <div className="fine" style={{marginBottom:12}}>Everything you have logged lives in this browser on this device and nowhere else. Clearing Safari's data, or a lost phone, takes it with it. Export a backup now and then — it is one file.</div>
+            <div className="fine" style={{marginBottom:12}}>Backups include your private schedule, coaching notes and history. Keep downloads and clipboard copies private. Automatic saves stay in this browser. Clearing browser data or losing the phone can erase your local copy. Keep a recent backup.</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
               <button className="btn" onClick={exportData}>EXPORT BACKUP</button>
               <button className="btn-ghost" onClick={copyData}>Copy to clipboard</button>

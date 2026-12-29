@@ -33,3 +33,13 @@ Use a disposable browser origin. Verify clean startup, returning progress, misma
 Preserve pre-academy arrival work without a new test, maximum or taper. Use the actual logged duration and a recent measured result for progression. Weekly minutes do not establish a continuous run. Reserve academy work first. Distinguish a confirmed zero from an unknown. Treat running limits as ceilings. Do not add catch-up intervals after missed sessions. Preserve symptom-triggered holds and graded return. Keep fatigue and short-session options, and protect recovery after hard training or late classes. Do not add mandatory daily pain ratings.
 
 Align assessment and taper logic with local test settings. Keep graduation tentative until confirmed. Retest moved dates, overloaded and overlapping PT days, missed workouts, illness, low readiness and the end of the program. The private profile contains schedule-dependent data, including historical reference values for reproducing past sessions. Never commit a personalized daily spec.
+
+## 15. Adaptive coaching
+
+Keep V11_FROM at 13. The preceding week's Tuesday uses an existing Short variant by default only for an untouched day. Explicit preferences and saved checklists win. The display can overlay a new safety stop while preserving started snapshots and check positions. The original dated history is never a prescription to repeat work.
+
+The relative training menu represents opportunities. The local schedule supplies actual dates, tests and attendance. A PT day or assessment supersedes personal work. Reserve 30 minutes or more for unknown PT and 25 once for a test. Check each containing seven-day window, including across week boundaries. Separate actual minutes and the longest continuous segment. A tick is not a duration. Keep clinician, staff and symptom holds ahead of training choices.
+
+The optional coach11 map uses the existing day key. Rep and easy stages carry forward by effective day. Speed and recovery confirmations apply only to their date. Evidence of two separated easy segments and a stable recovery confirmation are required for speed. Keep original scores, including staff-capped counts. Exclude capped counts from max estimates. Never infer missing recovery history.
+
+Run the coaching suite with the other public suites. Include the whole started week in check.sh. Verify a returning profile both with and without a local schedule, first save, both existing Tuesday variants, a started partial, minutes before the tick, a moved weekend test, graded return, restore and stale-tab behavior on a disposable origin. Avoid publishing private profile contents or failure excerpts.
